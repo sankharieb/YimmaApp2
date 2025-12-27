@@ -1,53 +1,49 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
+// constants/theme.ts
+export type Palette = {
+  background: string;
+  text: string;
+  border: string;
+  card: string;
+  muted: string;
+  tabIconSelected: string;
+  tabIconDefault: string;
+  success: string;
+  danger: string;
+  warning: string;
+  info: string;
+};
 
-import { Platform } from 'react-native';
-
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
-
-export const Colors = {
+export const Colors: { light: Palette; dark: Palette } = {
   light: {
-    text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
+    background: "#FFFFFF",
+    text: "#111827",
+    border: "#E5E7EB",
+    card: "#F9FAFB",
+    muted: "#6B7280",
+    tabIconSelected: "#007AFF",
+    tabIconDefault: "#8E8E93",
+    success: "#16A34A",
+    danger: "#DC2626",
+    warning: "#D97706",
+    info: "#0EA5E9",
   },
   dark: {
-    text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
+    background: "#000000",
+    text: "#F9FAFB",
+    border: "#303030",
+    card: "#111827",
+    muted: "#9CA3AF",
+    tabIconSelected: "#0A84FF",
+    tabIconDefault: "#8E8E93",
+    success: "#22C55E",
+    danger: "#EF4444",
+    warning: "#F59E0B",
+    info: "#38BDF8",
   },
 };
 
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-    serif: "Georgia, 'Times New Roman', serif",
-    rounded: "'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif",
-    mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
-  },
-});
+
+
+
+
+

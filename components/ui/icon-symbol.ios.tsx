@@ -1,32 +1,14 @@
-import { SymbolView, SymbolViewProps, SymbolWeight } from 'expo-symbols';
-import { StyleProp, ViewStyle } from 'react-native';
+// app/components/ui/icon-symbol.tsx
+import React from "react";
+import { Text, TextStyle } from "react-native";
 
-export function IconSymbol({
-  name,
-  size = 24,
-  color,
-  style,
-  weight = 'regular',
-}: {
-  name: SymbolViewProps['name'];
-  size?: number;
-  color: string;
-  style?: StyleProp<ViewStyle>;
-  weight?: SymbolWeight;
-}) {
-  return (
-    <SymbolView
-      weight={weight}
-      tintColor={color}
-      resizeMode="scaleAspectFit"
-      name={name}
-      style={[
-        {
-          width: size,
-          height: size,
-        },
-        style,
-      ]}
-    />
-  );
+/** Simple placeholder icon component that renders an emoji or symbol text. */
+export function IconSymbol({ name, size = 18, color = "#111827", style }: { name: string; size?: number; color?: string; style?: TextStyle }) {
+  return <Text style={[{ fontSize: size, color, includeFontPadding: false }, style]}>{name}</Text>;
 }
+
+
+
+
+
+
