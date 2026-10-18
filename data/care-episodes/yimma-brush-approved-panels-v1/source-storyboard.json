@@ -1,0 +1,394 @@
+{
+  "version": 1,
+  "status": "reviewable_briefs_only_missing_art_not_completed",
+  "providerCalls": 0,
+  "newArtworkProduced": 0,
+  "episodeChanges": 0,
+  "priority": "instructional panels before travel and decoration",
+  "routine": {
+    "profileId": "synthetic-expanded-b",
+    "synthetic": true,
+    "source": "lib/care-episodes/expandedBrushHair.js expandedProfiles().facts",
+    "facts": {
+      "hairTool": {
+        "value": "Caregiver-selected soft-bristle hairbrush",
+        "status": "caregiver_confirmed",
+        "source": "synthetic_caregiver_fixture",
+        "date": "2026-10-03T00:00:00.000Z"
+      },
+      "hairPreparation": {
+        "value": "No added preparation in this synthetic example",
+        "status": "caregiver_confirmed",
+        "source": "synthetic_caregiver_fixture",
+        "date": "2026-10-03T00:00:00.000Z"
+      },
+      "hairCondition": {
+        "value": "Loose hair; small sections with knots near ends",
+        "status": "caregiver_confirmed",
+        "source": "synthetic_caregiver_fixture",
+        "date": "2026-10-03T00:00:00.000Z"
+      },
+      "hairStrokePath": {
+        "value": "Support a small section above its ends; short gentle passes from the lower part toward ends; move higher only after lower hair untangles",
+        "status": "caregiver_confirmed",
+        "source": "synthetic_caregiver_fixture",
+        "date": "2026-10-03T00:00:00.000Z"
+      },
+      "hairAssistance": {
+        "value": "Familiar helper asks and waits for agreement before supporting hair; stop, clear brush, ask for help or break at resistance",
+        "status": "caregiver_confirmed",
+        "source": "synthetic_caregiver_fixture",
+        "date": "2026-10-03T00:00:00.000Z"
+      }
+    },
+    "scope": "Synthetic Profile B example, also watched by synthetic A. Not a universal technique or a real learner prescription. Exact physical stroke length is not specified; preserve the original short section."
+  },
+  "style": "Existing polished, rounded coherent 3D-looking illustrated references. No 3D modeling, primitive replacement, flat cutout or character redesign.",
+  "continuity": [
+    "Fixed camera side; child right hand holds brush, adult left hand supports above ends.",
+    "Hair root, short overall length, original free tips, brush scale and identity stay fixed across contact/pass/clearance.",
+    "Adult support stays stationary during the gentle pass; releases only intentionally during the stopped break branch.",
+    "Name changes dialogue only. Friend appearance stays unchanged; no learner likeness or performance claims.",
+    "Full portrait art is contained in existing player. Keep complete contact corridor, connected hand/wrist, tool and original tips within the art; do not crop them for phone fill.",
+    "Output: text-free PNG, 720\u00d71280 or larger matching portrait aspect. UI captions/controls remain separate. Current player inspected on the unfolded Motorola 1080\u00d72640 main screen: contained artwork sits between controls and captions with intentional letterboxing. Each new panel still needs individual phone review."
+  ],
+  "presentation": {
+    "mode": "ordered static storyboard illustrations; no movement simulated",
+    "narration": "Existing warm native Yimma voice. Wait for actual speech completion before silent holds.",
+    "quiet": {
+      "A": 14000,
+      "B": 8000
+    },
+    "participation": "A watches only; B invitations are optional and never block progression.",
+    "integration": "Not integrated; proposed added branch dialogue requires Michel review. Existing twelve-scene review retained."
+  },
+  "excluded": [
+    {
+      "source": "data/care-episodes/moon-garden/images/05_brush_contact.png",
+      "reason": "Forehead/crown contact without supported lower section; wrong routine for this teaching sequence."
+    },
+    {
+      "source": "data/care-episodes/brushing-shot-close-review-v3/end-storyboard.png",
+      "reason": "Rejected inconsistent hair length/section; cannot supply clearance or result."
+    },
+    {
+      "source": "Rejected Runway motion studies and primitive 3D trials",
+      "reason": "Rejected, not instructional media."
+    }
+  ],
+  "references": {
+    "contact": {
+      "source": "data/care-episodes/brushing-shot-close-review-v3/start-storyboard.png",
+      "file": "references/contact.png",
+      "sha256": "edda250445a0fd7fa1952e65b541772f56e4287c845a04815f1546737605b6b0",
+      "width": 941,
+      "height": 1672
+    },
+    "permission": {
+      "source": "data/care-episodes/brushing-shot-3d-review-v1/start-before-assistance-v1.png",
+      "file": "references/permission.png",
+      "sha256": "d7b9b597a50281ad28f8fe28e5df32f9be31617c7408d66166a04ca1bf64b598",
+      "width": 1254,
+      "height": 1254
+    },
+    "grip": {
+      "source": "data/care-episodes/illustrated-brush-review-v3/images/grip.png",
+      "file": "references/grip.png",
+      "sha256": "c05ff14ad13921a31e2bda816934f860bb8d8a7c2eb77b650bc2fe665cecf1a9",
+      "width": 310,
+      "height": 550
+    },
+    "tool": {
+      "source": "assets/environments/hygiene/object_hair_brush_v2.png",
+      "file": "references/tool.png",
+      "sha256": "d0743aac207f1535ed32f039e581a1c89583addfa2003bc19531752407b4d819",
+      "width": 1024,
+      "height": 1024
+    },
+    "handle": {
+      "source": "data/care-episodes/illustrated-brush-review-v3/images/handle.png",
+      "file": "references/handle.png",
+      "sha256": "aaaf3fe4b8cca82c753c8016b20e15b9f333ac13d1cd46b466eacfc9f4ad3974",
+      "width": 300,
+      "height": 470
+    },
+    "pins": {
+      "source": "data/care-episodes/illustrated-brush-review-v3/images/pins.png",
+      "file": "references/pins.png",
+      "sha256": "8c36fdbd1d5f25e69ecd3882c89c2c263daf28c44079241a739fda21292e6293",
+      "width": 480,
+      "height": 530
+    },
+    "mirror": {
+      "source": "data/care-episodes/moon-garden/images/04_helper_grip.png",
+      "file": "references/mirror.png",
+      "sha256": "e1a7ce3c48b45ef68dfdbb6a9260b57ed69fbfe403ab43a33dab2cb8d3e7bc77",
+      "width": 1254,
+      "height": 1254
+    },
+    "help": {
+      "source": "data/care-episodes/moon-garden/images/07_help_request.png",
+      "file": "references/help.png",
+      "sha256": "43f3b882a86443f98deef39ae582b1975a9e7d0f250c2cac02f76ed758084b96",
+      "width": 1254,
+      "height": 1254
+    },
+    "rest": {
+      "source": "data/care-episodes/moon-garden/images/06_brush_release.png",
+      "file": "references/rest.png",
+      "sha256": "f76fb2a7b9f63d944f53c9de74564bee3f36d2c4a82d6b79722c4eaaab78ec3a",
+      "width": 1254,
+      "height": 1254
+    }
+  },
+  "panels": [
+    {
+      "id": "K1",
+      "section": 1,
+      "title": "The friend notices the knot",
+      "episodeScenes": [
+        2
+      ],
+      "status": "new_artwork_required",
+      "existingAsset": null,
+      "brief": "Medium mirror view in the established cream/teal spaceship with blue ocean window. Same short brown hair, yellow shirt, rounded face and pink Yimma. The friend gently indicates the loose section at their left temple, camera right, without tugging it. Show a small, ordinary knot near the existing ends. Yimma watches with hands away from the head. Brush rests visibly on the counter; no helper touch yet. Calm concern, no shame or exaggerated messy-hair effect.",
+      "cue": "Friend: \u201cMy hair has a knot.\u201d Yimma: \u201cWe can take our time. The ship can wait.\u201d",
+      "acceptance": "Knot belongs to the same attached section later shown in P2. No new hair length, dirt, pain caricature or automatic touch."
+    },
+    {
+      "id": "K2",
+      "section": 1,
+      "title": "Why brushing helps",
+      "episodeScenes": [
+        3
+      ],
+      "status": "new_artwork_required",
+      "existingAsset": null,
+      "brief": "Close-up of that same naturally attached section, with enough temple and ear visible to establish attachment. Several real strands cross and catch near their original tips. Keep the original hairstyle length and density. Bristles are nearby but clear of hair, offering context. The picture explains caught hairs without implying damaged or dirty hair. Do not draw a huge rope knot or a magically smooth replacement. Save this camera and exact crop for R1.",
+      "cue": "A: \u201cA knot is hair caught together. Gentle brushing can help it untangle and feel more comfortable.\u201d B: \u201cA knot is hair caught together. Brushing small sections gently can help them untangle, so our hair feels more comfortable and is arranged how we like.\u201d",
+      "acceptance": "Caught-strand area is visibly legible at phone size. R1 must show this same area, camera, root and free-tip length."
+    },
+    {
+      "id": "T1",
+      "section": 2,
+      "title": "Tool, handle and pins",
+      "episodeScenes": [
+        4
+      ],
+      "status": "existing_reuse_candidate",
+      "existingAsset": "tool",
+      "brief": "Reuse the established whole brush. Use the existing handle and pin crops as separate static cuts. The blue handle, pink cushion, oval head and rounded lavender pins remain the same tool throughout. No rotating or sliding image is presented as an action.",
+      "cue": "\u201cHere is our hairbrush.\u201d \u2192 handle explanation \u2192 bristles explanation. A: \u201cHere is the handle again.\u201d B: optional invitation to look at their own handle.",
+      "acceptance": "Handle and pins remain unobscured. Do not claim material softness can be determined from the image."
+    },
+    {
+      "id": "T2",
+      "section": 2,
+      "title": "Handle-first offer",
+      "episodeScenes": [
+        5
+      ],
+      "status": "new_artwork_required",
+      "existingAsset": null,
+      "brief": "Hand-level close-up on the same camera side. Yimma offers the brush with its handle facing the friend and the pins safely away from the friend\u2019s face. Yimma holds near the head/neck without obscuring the handle; friend\u2019s receiving hand stays open and connected through wrist and forearm to the yellow-shirted body. Both connected arms and the entire tool remain visible. No transfer yet.",
+      "cue": "Yimma: \u201cWould you like to hold it?\u201d",
+      "acceptance": "Receiving hand has a reachable empty handle, not the bristle head. No floating hands or tool."
+    },
+    {
+      "id": "T3",
+      "section": 2,
+      "title": "Agreement, then the receiving grip",
+      "episodeScenes": [
+        5
+      ],
+      "status": "new_artwork_required",
+      "existingAsset": null,
+      "brief": "Match T2 camera, faces, arm positions, tool scale and lighting. After the friend agrees, their right fingers and thumb close comfortably around the blue handle. Yimma still supports the brush until the grip is established. Both hands are connected to their bodies. Show fingers wrapping behind the handle and thumb opposing them without fusing or extra digits.",
+      "cue": "Friend: \u201cYes.\u201d Then the grip explanation.",
+      "acceptance": "Friend agreement precedes contact/transfer. Yimma has not released before the friend has a secure grip."
+    },
+    {
+      "id": "T4",
+      "section": 2,
+      "title": "Yimma releases",
+      "episodeScenes": [
+        5
+      ],
+      "status": "new_artwork_required",
+      "existingAsset": null,
+      "brief": "Match T3 exactly except Yimma\u2019s offering hand has withdrawn a small visible distance and the friend alone holds the brush. Preserve the same brush orientation and receiving grip. Show an air gap between Yimma\u2019s hand and tool so ownership is unambiguous.",
+      "cue": "Quiet observation; no new instruction.",
+      "acceptance": "A three-picture offer \u2192 supported grip \u2192 release sequence, not a jump directly to a held tool."
+    },
+    {
+      "id": "T5",
+      "section": 2,
+      "title": "Connected comfortable grip",
+      "episodeScenes": [
+        5
+      ],
+      "status": "existing_reuse_candidate",
+      "existingAsset": "grip",
+      "brief": "Reuse the actual grip crop from 04_helper_grip.png. This supports the final grip only, not the transfer. Match its connected wrist/forearm and established handle proportions when authoring T2\u2013T4. If its grip orientation cannot match the new handoff plates, replace it with a matching grip plate rather than pretend continuity.",
+      "cue": "\u201cA steady hold. Your hand can stay comfortable.\u201d",
+      "acceptance": "No detached wrist, hidden thumb or bristle-head grip. Existing crop is a reuse candidate pending sequence review."
+    },
+    {
+      "id": "P1",
+      "section": 3,
+      "title": "Permission before assistance",
+      "episodeScenes": [
+        6
+      ],
+      "status": "existing_reuse_candidate",
+      "existingAsset": "permission",
+      "brief": "Reuse the existing before-assistance pose: clearly mature teal helper nearby, support hand clear of the friend\u2019s head and hair. Hold it for the question and the friend\u2019s agreement. The friend holds the brush but no adult touch is shown before agreement.",
+      "cue": "Yimma asks whether the friend wants help. Friend: \u201cHelp, please.\u201d",
+      "acceptance": "An adult hand shown near the hair must still be visibly clear during the permission question."
+    },
+    {
+      "id": "P2",
+      "section": 3,
+      "title": "Starting contact",
+      "episodeScenes": [
+        6
+      ],
+      "status": "existing_reuse_candidate",
+      "existingAsset": "contact",
+      "brief": "Reuse the exact approved start-storyboard.png without repainting it. Child right hand owns the brush; adult left hand supports the small attached section above its ends. The working pins engage the lower part of the section. Capture root, support location, free tips, brush scale, grip and camera as invariants for P3/P4. This is one static starting pose, not evidence of a completed pass.",
+      "cue": "A: \u201cStart near the ends of this small section.\u201d B: \u201cWe\u2019ll begin near the ends of this little section.\u201d",
+      "acceptance": "Exact source SHA-256 edda250445a0fd7fa1952e65b541772f56e4287c845a04815f1546737605b6b0. Review contact legibility in the actual player; approval is not motion approval."
+    },
+    {
+      "id": "P3",
+      "section": 3,
+      "title": "Gentle pass toward original ends",
+      "episodeScenes": [
+        6
+      ],
+      "status": "new_artwork_required",
+      "existingAsset": null,
+      "brief": "Produce a matched middle-of-pass still from P2. Lock camera, friend face, short hair silhouette, root attachment, mature helper and supporting hand at the same image location. Move only the child\u2019s connected brush-holding arm/wrist/hand naturally down the lower supported section toward its original free tips. Same upright blue/pink brush; pins stay visibly in the section. Hair does not travel toward a stationary brush, grow, shorten or pull sideways taut. Keep the full path readable and anatomy connected.",
+      "cue": "\u201cBristles into the hair. Gently toward the ends.\u201d Then silence.",
+      "acceptance": "Distinct brush displacement along the same free section, continuous grip and plausible elbow/wrist position. No head or camera shift used as brush travel."
+    },
+    {
+      "id": "P4",
+      "section": 3,
+      "title": "Clear the original tips and stop",
+      "episodeScenes": [
+        6
+      ],
+      "status": "new_artwork_required",
+      "existingAsset": null,
+      "brief": "Match P2/P3 camera and stationary adult support. Position the same brush below every original free hair tip, then just outward, with a small visible air gap between all working pins and the tips. The child retains the same grip and connected arm, naturally articulated. Keep the original hair length and attachment. The brush stops; no second pass, magical shortening or support movement. Do not use the rejected end-storyboard.png.",
+      "cue": "Silent observation. A: 14 seconds; B: 8 seconds after the illustrated sequence.",
+      "acceptance": "Actual visible clearance of all pins from unchanged original tips; compare P2/P3/P4 side by side. Stills explain phases, not continuous motion."
+    },
+    {
+      "id": "S1",
+      "section": 4,
+      "title": "Resistance noticed",
+      "episodeScenes": [
+        7
+      ],
+      "status": "new_artwork_required",
+      "existingAsset": null,
+      "brief": "Start a separate matched attempt using the same support/contact geometry. Show a small caught-strand area where pins meet the lower section; the friend notices it with a subtle attentive expression. No violent bend, stretch, scalp tension or pulling. Brush movement is not illustrated beyond the point of resistance.",
+      "cue": "Friend: \u201cIt\u2019s stuck.\u201d",
+      "acceptance": "Same roots/tips/tool. A knot encounter is distinguishable from a successful pass without exaggerated distress."
+    },
+    {
+      "id": "S2",
+      "section": 4,
+      "title": "Immediate stop",
+      "episodeScenes": [
+        7
+      ],
+      "status": "new_artwork_required",
+      "existingAsset": null,
+      "brief": "Match S1 brush/contact/support locations exactly. The brush-holding hand is at rest and the friend relaxes their shoulders; do not advance the brush deeper or downward through the caught hairs. Adult support stays steady. Leave the caught area visible.",
+      "cue": "Yimma: \u201cPause. No pulling.\u201d",
+      "acceptance": "S1/S2 compare at the same brush position; subsequent clearance must not imply pulling through resistance."
+    },
+    {
+      "id": "S3",
+      "section": 4,
+      "title": "Clear without forcing through the knot",
+      "episodeScenes": [
+        7
+      ],
+      "status": "new_artwork_required",
+      "existingAsset": null,
+      "brief": "From S2 show the friend disengaging the brush from the section along the entry direction, away from the scalp and hair, with the brush visibly clear. Do not use P4: that would imply a successful trip through the caught knot to the ends. Support stays at its established position until the friend chooses help or a break. Same brush, grip, section and hair length.",
+      "cue": "Yimma: \u201cYou can ask for help. You can take a break.\u201d",
+      "acceptance": "No pulling through a snag, no vanished knot. Clear brush and unchanged section are both visible."
+    },
+    {
+      "id": "S4",
+      "section": 4,
+      "title": "Ask for help",
+      "episodeScenes": [
+        7
+      ],
+      "status": "new_artwork_required",
+      "existingAsset": null,
+      "brief": "Keep the brush clear and supported section readable. The friend addresses the familiar adult, with Yimma nearby listening. Their free hand may be open, but the right hand retains the brush. The adult listens and does not seize the tool or begin a new stroke. Use 07_help_request.png only as an expression/conversation reference; it lacks the adult and supported-section continuity.",
+      "cue": "Friend: \u201cHelp, please.\u201d",
+      "acceptance": "Request is visible as a conversation, no claim the viewer asked or performed anything."
+    },
+    {
+      "id": "S5",
+      "section": 4,
+      "title": "A real break option",
+      "episodeScenes": [
+        7
+      ],
+      "status": "new_artwork_required",
+      "existingAsset": null,
+      "brief": "Alternate branch after S3: same space, friend rests with brush on the counter and both hands relaxed; adult has released support gently and keeps hands away. The attached hair remains the same length and can still have the knot. Yimma sits nearby without urging participation. No sad/failure symbolism or reward gate.",
+      "cue": "Proposed reviewable line: \u201cWe can rest. The spaceship can wait.\u201d Follow with 14 seconds A / 8 seconds B of quiet.",
+      "acceptance": "A break is visibly different from an active contact pose. Releasing adult support here is intentional after stopping, not during the pass."
+    },
+    {
+      "id": "S6",
+      "section": 4,
+      "title": "Help still follows permission",
+      "episodeScenes": [
+        7
+      ],
+      "status": "new_artwork_required",
+      "existingAsset": null,
+      "brief": "After the help request, show the adult offering help with an open hand clear of hair and brush. Friend agrees before the adult supports or takes a turn. Keep original short hair and tool visible. If a later helper-held stroke is requested, it needs its own matched handoff/contact/pass/clearance plates; this picture alone does not complete assistance.",
+      "cue": "Proposed reviewable exchange: Helper: \u201cWould you like me to help with this section?\u201d Friend: \u201cYes, please.\u201d",
+      "acceptance": "No touch or brush takeover before agreement. Optional branch stays separate from the successful P2\u2013P4 sequence."
+    },
+    {
+      "id": "R1",
+      "section": 5,
+      "title": "The same lower section is untangled",
+      "episodeScenes": [
+        8,
+        10
+      ],
+      "status": "new_artwork_required",
+      "existingAsset": null,
+      "brief": "Match K2 crop exactly after appropriate gentle assistance/passes. Same root attachment, short hairstyle outline, free-tip endpoints and section density. Show fewer caught crossings in the lower section, strands separated without deleting them. Brush rests clear. No straightening makeover, glossy transformation or sudden growth. The before/after establishes the local result, not instant success after the resistance branch.",
+      "cue": "\u201cWhen the lower part is untangled, we can start a little higher.\u201d Do not show a higher starting pass until this result is established.",
+      "acceptance": "K2/R1 matched comparison: same section and length, a legible change in tangling only. A new picture is required; a generic happy portrait proves no result."
+    },
+    {
+      "id": "R2",
+      "section": 5,
+      "title": "Result connected to comfort",
+      "episodeScenes": [
+        10
+      ],
+      "status": "new_artwork_required",
+      "existingAsset": null,
+      "brief": "Same medium mirror composition as K1. Friend gently looks at the now untangled lower section with a relaxed expression; brush rests on the counter. Adult and Yimma respect the friend\u2019s space. Hair keeps its identity, volume and length. Include the same visible section so the comfort statement connects to the explanation, not an unexplained before/after makeover.",
+      "cue": "Yimma asks how the hair feels; Friend: \u201cComfortable.\u201d Recap describes the fictional friend only.",
+      "acceptance": "Use 06_brush_release.png as a calm-expression reference only. It lacks a matched knot/result and brush put-down."
+    }
+  ]
+}

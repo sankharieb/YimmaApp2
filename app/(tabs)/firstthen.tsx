@@ -1,7 +1,5 @@
 // app/(tabs)/firstthen.tsx
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import * as Speech from "expo-speech";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Alert,
   ScrollView,
@@ -12,317 +10,307 @@ import {
   View,
 } from "react-native";
 
-import { awardCompletion } from "@ai/rewards";
-import { emitEvent } from "@data/events";
+import { emitEvent } from "@domain/events";
 
-const KEY = "yimma.firstthen.v1";
-
-type FTState = {
-  firstLabel: string;
-  thenLabel: string;
-  firstEmoji: string;
-  thenEmoji: string;
-  firstDone: boolean;
-  thenDone: boolean;
+type Step = {
+  title: string;
+  details?: string;
 };
 
-const PRESETS_FIRST = [
-  { label: "Brush teeth", emoji: "🪥" },
-  { label: "Homework 10 min", emoji: "📚" },
-  { label: "Put on shoes", emoji: "👟" },
-  { label: "Clean up toys", emoji: "🧸" },
+const DEFAULT_FIRST: Step = {
+  title: "Brush teeth",
+  details: "2 minutes",
+};
+
+const DEFAULT_THEN: Step = {
+  title: "iPad time",
+  details: "10 minutes",
+};
+
+const REWARDS = [
+  "Sticker",
+  "High five",
+  "Favorite song",
+  "Short video",
+  "Snack",
+  "Toy time",
+  "Coloring",
 ];
 
-const PRESETS_THEN = [
-  { label: "iPad 5 min", emoji: "📱" },
-  { label: "Stickers", emoji: "⭐" },
-  { label: "Snack", emoji: "🍎" },
-  { label: "Dance!", emoji: "💃" },
-];
+export default function FirstThenTab() {
+  const [firstTitle, setFirstTitle] = useState(DEFAULT_FIRST.title);
+  const [firstDetails, setFirstDetails] = useState(DEFAULT_FIRST.details ?? "");
+  const [thenTitle, setThenTitle] = useState(DEFAULT_THEN.title);
+  const [thenDetails, setThenDetails] = useState(DEFAULT_THEN.details ?? "");
 
-export default function FirstThen() {
-  const [s, setS] = useState<FTState>({
-    firstLabel: "Brush teeth",
-    thenLabel: "Stickers",
-    firstEmoji: "🪥",
-    thenEmoji: "⭐",
-    firstDone: false,
-    thenDone: false,
-  });
+  const [selectedReward, setSelectedReward] = useState<string>("Sticker");
+  const [doneFirst, setDoneFirst] = useState(false);
 
-  // Load saved state
+  const first: Step = useMemo(
+    () => ({ title: firstTitle.trim() || "First", details: firstDetails.trim() || undefined }),
+    [firstTitle, firstDetails]
+  );
+
+  const then: Step = useMemo(
+    () => ({ title: thenTitle.trim() || "Then", details: thenDetails.trim() || undefined }),
+    [thenTitle, thenDetails]
+  );
+
   useEffect(() => {
+    // screen opened
     (async () => {
-      const raw = await AsyncStorage.getItem(KEY);
-      if (raw) setS(JSON.parse(raw));
+      try {
+        await emitEvent({ type: "FIRSTTHEN_OPENED", ts: Date.now() });
+      } catch {}
     })();
   }, []);
 
-  const persist = async (next: FTState) => {
-    setS(next);
-    await AsyncStorage.setItem(KEY, JSON.stringify(next));
-  };
-
-  const say = (t: string) => {
+  const onSelectReward = async (r: string) => {
+    setSelectedReward(r);
     try {
-      Speech.stop();
-      Speech.speak(t, { rate: 0.98, pitch: 1.0, language: "en-US" });
+      await emitEvent({ type: "FIRSTTHEN_REWARD_SET", ts: Date.now(), reward: r });
     } catch {}
   };
 
-  const setFirst = (label: string, emoji: string) =>
-    persist({
-      ...s,
-      firstLabel: label,
-      firstEmoji: emoji,
-      firstDone: false,
-      thenDone: false,
-    });
-
-  const setThen = (label: string, emoji: string) =>
-    persist({
-      ...s,
-      thenLabel: label,
-      thenEmoji: emoji,
-      thenDone: false,
-    });
-
-  /* ---------------------- MARK FIRST DONE ---------------------- */
-  const markFirst = async () => {
-    if (s.firstDone) return;
-
-    const next = { ...s, firstDone: true };
-    await persist(next);
-
-    emitEvent({
-      type: "FIRST_DONE",
-      ts: Date.now(),
-      value: s.firstLabel,
-      meta: { emoji: s.firstEmoji },
-    });
-
-    say("Great job! First is done. Now it's time for Then!");
-  };
-
-  /* ---------------------- MARK THEN DONE ----------------------- */
-  const markThen = async () => {
-    if (!s.firstDone) {
-      say("We must do First before Then.");
+  const markFirstDone = async () => {
+    if (!first.title.trim()) {
+      Alert.alert("Missing First", "Please set the First activity.");
       return;
     }
-    if (s.thenDone) return;
-
-    const now = Date.now();
-
-    const next = { ...s, thenDone: true };
-    await persist(next);
-
-    // Log the completion event for analytics/brain
-    emitEvent({
-      type: "THEN_REWARD_GIVEN",
-      ts: now,
-      value: s.thenLabel,
-      meta: { first: s.firstLabel, reward: s.thenLabel, emoji: s.thenEmoji },
-    });
-
-    // Award tokens/streak/badges via rewards engine (single source of truth)
+    setDoneFirst(true);
     try {
-      await awardCompletion("first-then"); // virtual skill id for this routine
-    } catch (e: any) {
-      // Non-fatal; show a soft warning
-      console.warn("[FirstThen] awardCompletion failed:", e?.message || e);
-    }
-
-    say("Reward time! You earned it!");
-    Alert.alert("Yimma", "Reward time! 🎉");
+      await emitEvent({
+        type: "FIRSTTHEN_FIRST_DONE",
+        ts: Date.now(),
+        first: first.title,
+        then: then.title,
+        reward: selectedReward,
+      });
+    } catch {}
   };
 
   const reset = async () => {
-    await persist({ ...s, firstDone: false, thenDone: false });
+    setDoneFirst(false);
+    try {
+      await emitEvent({ type: "FIRSTTHEN_RESET", ts: Date.now() });
+    } catch {}
+  };
+
+  const celebrate = async () => {
+    try {
+      await emitEvent({
+        type: "FIRSTTHEN_CELEBRATE",
+        ts: Date.now(),
+        reward: selectedReward,
+        then: then.title,
+      });
+    } catch {}
+    Alert.alert("Nice job!", `Reward: ${selectedReward}\nThen: ${then.title}`);
   };
 
   return (
-    <View style={{ flex: 1, backgroundColor: "#fff", padding: 16 }}>
-      <Text style={styles.title}>First — Then</Text>
-      <Text style={styles.sub}>Pick a short task and a reward. Do First to unlock Then.</Text>
+    <ScrollView contentContainerStyle={styles.wrap}>
+      <Text style={styles.title}>First → Then</Text>
+      <Text style={styles.sub}>A simple visual plan: do the First task, then earn the Then reward.</Text>
 
-      {/* FIRST */}
+      {/* Preview cards */}
       <View style={styles.card}>
-        <Text style={styles.head}>First</Text>
+        <Text style={styles.head}>Visual Plan</Text>
+
+        <View style={styles.planRow}>
+          <View style={[styles.block, !doneFirst ? styles.blockActive : styles.blockDone]}>
+            <Text style={styles.blockLabel}>FIRST</Text>
+            <Text style={styles.blockTitle}>{first.title}</Text>
+            {!!first.details && <Text style={styles.blockSub}>{first.details}</Text>}
+            <Text style={styles.bigEmoji}>{doneFirst ? "✅" : "🧩"}</Text>
+          </View>
+
+          <Text style={styles.arrow}>→</Text>
+
+          <View style={[styles.block, doneFirst ? styles.blockActive : styles.blockLocked]}>
+            <Text style={styles.blockLabel}>THEN</Text>
+            <Text style={styles.blockTitle}>{then.title}</Text>
+            {!!then.details && <Text style={styles.blockSub}>{then.details}</Text>}
+            <Text style={styles.bigEmoji}>{doneFirst ? "🎉" : "🔒"}</Text>
+          </View>
+        </View>
+
+        <Text style={styles.muted}>
+          Reward selected: <Text style={styles.bold}>{selectedReward}</Text>
+        </Text>
+
+        <View style={[styles.row, { marginTop: 10 }]}>
+          {!doneFirst ? (
+            <Primary label="Mark First Done" onPress={markFirstDone} />
+          ) : (
+            <Primary label="Celebrate Then" onPress={celebrate} />
+          )}
+          <Ghost label="Reset" onPress={reset} />
+        </View>
+      </View>
+
+      {/* Editor */}
+      <View style={styles.card}>
+        <Text style={styles.head}>Edit Plan</Text>
+
+        <Text style={styles.label}>First</Text>
         <View style={styles.row}>
-          <Text style={styles.bigEmoji}>{s.firstEmoji}</Text>
           <TextInput
-            value={s.firstLabel}
-            onChangeText={(t) =>
-              persist({ ...s, firstLabel: t, firstDone: false, thenDone: false })
-            }
-            placeholder="What will we do first?"
-            placeholderTextColor="#94a3b8"
             style={styles.input}
+            value={firstTitle}
+            onChangeText={setFirstTitle}
+            placeholder="e.g., Brush teeth"
+            placeholderTextColor="#9CA3AF"
+          />
+        </View>
+        <View style={[styles.row, { marginTop: 8 }]}>
+          <TextInput
+            style={styles.input}
+            value={firstDetails}
+            onChangeText={setFirstDetails}
+            placeholder="Optional detail (e.g., 2 minutes)"
+            placeholderTextColor="#9CA3AF"
           />
         </View>
 
-        <ScrollChips
-          items={PRESETS_FIRST}
-          selectedLabel={s.firstLabel}
-          onPick={(it) => setFirst(it.label, it.emoji)}
-        />
-
-        <TouchableOpacity
-          style={[styles.btn, s.firstDone ? styles.done : styles.primary]}
-          onPress={markFirst}
-        >
-          <Text style={[styles.btnTxt, { color: "#fff" }]}>
-            {s.firstDone ? "First ✓" : "Mark First Done"}
-          </Text>
-        </TouchableOpacity>
-      </View>
-
-      {/* THEN */}
-      <View style={styles.card}>
-        <Text style={styles.head}>Then</Text>
+        <Text style={[styles.label, { marginTop: 14 }]}>Then</Text>
         <View style={styles.row}>
-          <Text style={styles.bigEmoji}>{s.thenEmoji}</Text>
           <TextInput
-            value={s.thenLabel}
-            onChangeText={(t) => persist({ ...s, thenLabel: t, thenDone: false })}
-            placeholder="What is the reward?"
-            placeholderTextColor="#94a3b8"
             style={styles.input}
+            value={thenTitle}
+            onChangeText={setThenTitle}
+            placeholder="e.g., iPad time"
+            placeholderTextColor="#9CA3AF"
+          />
+        </View>
+        <View style={[styles.row, { marginTop: 8 }]}>
+          <TextInput
+            style={styles.input}
+            value={thenDetails}
+            onChangeText={setThenDetails}
+            placeholder="Optional detail (e.g., 10 minutes)"
+            placeholderTextColor="#9CA3AF"
           />
         </View>
 
-        <ScrollChips
-          items={PRESETS_THEN}
-          selectedLabel={s.thenLabel}
-          onPick={(it) => setThen(it.label, it.emoji)}
-        />
+        <Text style={[styles.label, { marginTop: 14 }]}>Choose Reward</Text>
+        <View style={styles.chips}>
+          {REWARDS.map((r) => {
+            const on = r === selectedReward;
+            return (
+              <TouchableOpacity
+                key={r}
+                onPress={() => onSelectReward(r)}
+                style={[styles.chip, on && styles.chipOn]}
+              >
+                <Text style={[styles.chipTxt, on && styles.chipTxtOn]}>{r}</Text>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
 
-        <TouchableOpacity
-          style={[
-            styles.btn,
-            !s.firstDone ? styles.locked : s.thenDone ? styles.done : styles.success,
-          ]}
-          onPress={markThen}
-          disabled={!s.firstDone}
-        >
-          <Text style={[styles.btnTxt, { color: "#fff" }]}>
-            {!s.firstDone ? "Do First to Unlock" : s.thenDone ? "Reward ✓" : "Give Reward 🎉"}
-          </Text>
-        </TouchableOpacity>
-      </View>
-
-      {/* CONTROLS */}
-      <View style={{ flexDirection: "row", gap: 10, marginTop: 8 }}>
-        <TouchableOpacity style={[styles.btn, styles.ghost]} onPress={reset}>
-          <Text style={styles.ghostTxt}>Reset</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={[styles.btn, styles.outline]}
-          onPress={() => say(`First ${s.firstLabel}. Then ${s.thenLabel}.`)}
-        >
-          <Text style={styles.outlineTxt}>Speak Plan</Text>
-        </TouchableOpacity>
-      </View>
-
-      <View style={styles.footer}>
-        <Text style={styles.footerTxt}>
-          Tip: Keep “First” short (1–5 min) and “Then” fun and motivating.
+        <Text style={styles.muted}>
+          Tip: keep “First” short + specific. Then becomes the motivation.
         </Text>
       </View>
-    </View>
-  );
-}
 
-function ScrollChips({
-  items,
-  selectedLabel,
-  onPick,
-}: {
-  items: { label: string; emoji: string }[];
-  onPick: (it: { label: string; emoji: string }) => void;
-  selectedLabel: string;
-}) {
-  return (
-    <ScrollView
-      horizontal
-      showsHorizontalScrollIndicator={false}
-      contentContainerStyle={styles.chipsRow}
-    >
-      {items.map((it) => {
-        const on = it.label === selectedLabel;
-        return (
-          <TouchableOpacity
-            key={it.label}
-            onPress={() => onPick(it)}
-            style={[styles.chip, on && styles.chipOn]}
-          >
-            <Text style={[styles.chipTxt, on && styles.chipTxtOn]}>
-              {it.emoji} {it.label}
-            </Text>
-          </TouchableOpacity>
-        );
-      })}
+      <View style={{ height: 24 }} />
     </ScrollView>
   );
 }
 
-/* ---------------------- Styles ---------------------- */
+/* ---------------- UI Buttons ---------------- */
+
+function Primary({ label, onPress }: { label: string; onPress: () => void }) {
+  return (
+    <TouchableOpacity onPress={onPress} style={[styles.btn, styles.primary]}>
+      <Text style={[styles.btnTxt, { color: "#fff" }]}>{label}</Text>
+    </TouchableOpacity>
+  );
+}
+
+function Ghost({ label, onPress }: { label: string; onPress: () => void }) {
+  return (
+    <TouchableOpacity onPress={onPress} style={[styles.btn, styles.ghost]}>
+      <Text style={[styles.btnTxt, styles.ghostTxt]}>{label}</Text>
+    </TouchableOpacity>
+  );
+}
+
+/* ---------------- styles ---------------- */
+
 const styles = StyleSheet.create({
+  wrap: { padding: 16, backgroundColor: "#F3F4F6" },
+
   title: { fontSize: 22, fontWeight: "900", color: "#111827" },
-  sub: { color: "#6b7280", marginTop: 4, marginBottom: 12, fontWeight: "600" },
+  sub: { color: "#6B7280", marginTop: 4, marginBottom: 12, fontWeight: "600" },
+
   card: {
-    backgroundColor: "#f9fafb",
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: "#e5e7eb",
-    borderRadius: 12,
-    padding: 12,
-    marginTop: 10,
+    borderColor: "#E5E7EB",
+    borderRadius: 14,
+    padding: 14,
+    marginTop: 12,
   },
-  head: { fontSize: 16, fontWeight: "900", color: "#111827", marginBottom: 6 },
-  row: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 8 },
-  bigEmoji: { fontSize: 28 },
+
+  head: { fontSize: 16, fontWeight: "900", color: "#111827", marginBottom: 10 },
+
+  row: { flexDirection: "row", alignItems: "center", gap: 10 },
+
+  label: { fontWeight: "900", color: "#111827", marginBottom: 6 },
+
   input: {
     flex: 1,
     borderWidth: 1,
-    borderColor: "#e5e7eb",
-    borderRadius: 10,
-    padding: 10,
+    borderColor: "#E5E7EB",
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
     color: "#111827",
     backgroundColor: "#fff",
+    fontWeight: "700",
   },
-  chipsRow: {
-    flexDirection: "row",
-    gap: 8,
-    paddingVertical: 6,
-  },
-  chip: {
+
+  planRow: { flexDirection: "row", alignItems: "center", gap: 10 },
+  arrow: { fontSize: 22, fontWeight: "900", color: "#6B7280" },
+
+  block: {
+    flex: 1,
+    borderRadius: 16,
     borderWidth: 1,
-    borderColor: "#e5e7eb",
-    borderRadius: 999,
-    paddingVertical: 8,
+    padding: 12,
+    minHeight: 120,
+    justifyContent: "space-between",
+  },
+  blockLabel: { fontSize: 12, fontWeight: "900", letterSpacing: 1, color: "#6B7280" },
+  blockTitle: { fontSize: 16, fontWeight: "900", color: "#111827", marginTop: 6 },
+  blockSub: { color: "#6B7280", marginTop: 2, fontWeight: "700" },
+  bigEmoji: { fontSize: 30, marginTop: 8 },
+
+  blockActive: { borderColor: "#2563EB", backgroundColor: "#EFF6FF" },
+  blockLocked: { borderColor: "#E5E7EB", backgroundColor: "#F9FAFB" },
+  blockDone: { borderColor: "#10B981", backgroundColor: "#ECFDF5" },
+
+  chips: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 6 },
+  chip: {
     paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: "#E5E7EB",
     backgroundColor: "#fff",
-    marginRight: 8,
   },
-  chipOn: { backgroundColor: "#111827", borderColor: "#111827" },
-  chipTxt: { color: "#111827", fontWeight: "900" },
+  chipOn: { borderColor: "#111827", backgroundColor: "#111827" },
+  chipTxt: { fontWeight: "900", color: "#111827", fontSize: 12 },
   chipTxtOn: { color: "#fff" },
-  btn: {
-    paddingVertical: 12,
-    paddingHorizontal: 14,
-    borderRadius: 10,
-    alignItems: "center",
-  },
-  primary: { backgroundColor: "#2563eb" },
-  success: { backgroundColor: "#22c55e" },
-  locked: { backgroundColor: "#94a3b8" },
-  done: { backgroundColor: "#0ea5e9" },
-  ghost: { backgroundColor: "#fff", borderWidth: 1, borderColor: "#e5e7eb" },
-  ghostTxt: { color: "#111827", fontWeight: "900" },
-  outline: { backgroundColor: "#fff", borderWidth: 2, borderColor: "#2563eb" },
-  outlineTxt: { color: "#2563eb", fontWeight: "900" },
-  footer: { marginTop: 12 },
-  footerTxt: { color: "#6b7280" },
+
+  muted: { color: "#6B7280", marginTop: 10, fontWeight: "600" },
+  bold: { fontWeight: "900", color: "#111827" },
+
+  btn: { paddingVertical: 10, paddingHorizontal: 12, borderRadius: 12 },
+  btnTxt: { fontWeight: "900" }, // ✅ this fixes your "btnTxt missing" errors
+  primary: { backgroundColor: "#2563EB" },
+  ghost: { backgroundColor: "#fff", borderWidth: 1, borderColor: "#E5E7EB" },
+  ghostTxt: { color: "#111827" },
 });

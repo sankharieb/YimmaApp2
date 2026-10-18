@@ -1,0 +1,14 @@
+{
+  "target": "generated_clip",
+  "subjectLabel": "bird",
+  "input": {
+    "drawing": {
+      "signature": "bird-preview",
+      "subjectGuess": "bird",
+      "recognizedSubjects": ["bird"],
+      "strokes": [
+        { "color": "#334155", "width": 7, "path": [[0.18, 0.46], [0.28, 0.34], [0.38, 0.42], [0.48, 0.31], [0.59, 0.42], [0.7, 0.35], [0.82, 0.46]] }
+      ]
+    }
+  }
+}

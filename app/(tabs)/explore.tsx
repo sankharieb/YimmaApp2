@@ -1,15 +1,15 @@
-﻿// app/(tabs)/explore.tsx
-import { emitEvent } from "@data/events";
+// app/(tabs)/explore.tsx
+import { emitEvent } from "@domain/events";
 import { useState } from "react";
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 type EmotionId = "happy" | "sad" | "angry" | "calm";
 
 const EMOTIONS: { id: EmotionId; label: string; desc: string }[] = [
-  { id: "happy", label: "😊 Happy", desc: "Feeling good, excited, or joyful." },
-  { id: "sad", label: "😢 Sad", desc: "Feeling down or wanting comfort." },
-  { id: "angry", label: "😡 Angry", desc: "Feeling upset or frustrated." },
-  { id: "calm", label: "😌 Calm", desc: "Feeling relaxed or peaceful." },
+  { id: "happy", label: "?? Happy", desc: "Feeling good, excited, or joyful." },
+  { id: "sad", label: "?? Sad", desc: "Feeling down or wanting comfort." },
+  { id: "angry", label: "?? Angry", desc: "Feeling upset or frustrated." },
+  { id: "calm", label: "?? Calm", desc: "Feeling relaxed or peaceful." },
 ];
 
 export default function ExploreScreen() {
@@ -18,7 +18,7 @@ export default function ExploreScreen() {
 
   async function pickEmotion(id: EmotionId) {
     setSelected(id);
-    setLogStatus("Logging…");
+    setLogStatus("Logging�");
     try {
       await emitEvent({
         type: "EMOTION",            // <-- unified event name

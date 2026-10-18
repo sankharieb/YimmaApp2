@@ -1,0 +1,13 @@
+{
+  "contractName": "ActionDefinition", "schemaVersion": "1.0.0",
+  "actionDefinitionId": "stabilize_primary_object", "actionSemantic": "STABILIZE_PRIMARY_OBJECT", "applicableSkillIds": ["*"],
+  "actorRequirements": { "participantId": "learner", "participantType": "LEARNER", "requiredBodyParts": ["left_hand"] },
+  "primaryObjectRequirement": { "objectId": "$PRIMARY_OBJECT", "objectType": "TEACHING_OBJECT" },
+  "motorComponents": [{ "componentId": "stabilize_primary_object", "participantId": "learner", "participantType": "LEARNER", "bodyPart": "left_hand", "primitive": "STABILIZE", "targetObjectId": "$PRIMARY_OBJECT", "path": { "from": "available", "to": "stable_open", "direction": "STATIONARY" }, "speed": "gentle", "offsetMs": 0, "durationMs": 2000, "synchronizationGroupId": "stabilization_group" }],
+  "objectRelationships": [{ "relationshipId": "primary_object_stabilized", "actorParticipantId": "learner", "actorBodyPart": "left_hand", "objectId": "$PRIMARY_OBJECT", "relationshipType": "STABILIZED_BY_ACTOR" }], "contactRequirements": [],
+  "startStateRequirements": ["primary_object_available"], "endStateRequirements": ["primary_object_stable_open"],
+  "observableSuccess": ["primary_object_remains_stable"], "commonErrors": ["primary_object_moves"],
+  "defaultMotionIntent": "STABILIZE_OBJECT", "sensoryTags": ["predictable_motion"], "ontologyVersion": "1.0.0",
+  "approvalStatus": "APPROVED", "productionEligible": true,
+  "approvalProvenance": { "source": "CONTROLLED_SHADOW_TEST_FIXTURE", "approvedBy": null, "approvedAt": null }
+}

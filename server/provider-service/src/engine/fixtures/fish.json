@@ -1,0 +1,15 @@
+{
+  "target": "generated_clip",
+  "subjectLabel": "fish",
+  "input": {
+    "drawing": {
+      "signature": "fish-preview",
+      "subjectGuess": "fish",
+      "recognizedSubjects": ["fish"],
+      "strokes": [
+        { "color": "#0f172a", "width": 8, "path": [[0.2, 0.52], [0.3, 0.42], [0.46, 0.38], [0.63, 0.45], [0.76, 0.54], [0.62, 0.63], [0.44, 0.66], [0.28, 0.6], [0.2, 0.52]] },
+        { "color": "#0f172a", "width": 6, "path": [[0.76, 0.54], [0.87, 0.45], [0.84, 0.61], [0.76, 0.54]] }
+      ]
+    }
+  }
+}

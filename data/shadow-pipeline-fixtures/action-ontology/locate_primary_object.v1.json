@@ -1,0 +1,13 @@
+{
+  "contractName": "ActionDefinition", "schemaVersion": "1.0.0",
+  "actionDefinitionId": "locate_primary_object", "actionSemantic": "LOCATE_PRIMARY_OBJECT", "applicableSkillIds": ["*"],
+  "actorRequirements": { "participantId": "learner", "participantType": "LEARNER", "requiredBodyParts": ["eyes"] },
+  "primaryObjectRequirement": { "objectId": "$PRIMARY_OBJECT", "objectType": "TEACHING_OBJECT" },
+  "motorComponents": [{ "componentId": "attend_to_primary_object", "participantId": "learner", "participantType": "LEARNER", "bodyPart": "eyes", "primitive": "TRANSLATE", "targetObjectId": "$PRIMARY_OBJECT", "path": { "from": "teaching_area", "to": "primary_object", "direction": "LATERAL" }, "speed": "gentle", "offsetMs": 0, "durationMs": 1600, "synchronizationGroupId": "attention_group" }],
+  "objectRelationships": [], "contactRequirements": [],
+  "startStateRequirements": ["teaching_area_visible"], "endStateRequirements": ["primary_object_attended"],
+  "observableSuccess": ["learner_attends_to_primary_object"], "commonErrors": ["wrong_object_selected"],
+  "defaultMotionIntent": "ATTEND_TO_PRIMARY_OBJECT", "sensoryTags": ["single_visual_target"], "ontologyVersion": "1.0.0",
+  "approvalStatus": "APPROVED", "productionEligible": true,
+  "approvalProvenance": { "source": "CONTROLLED_SHADOW_TEST_FIXTURE", "approvedBy": null, "approvedAt": null }
+}

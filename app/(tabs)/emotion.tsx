@@ -1,5 +1,6 @@
-﻿// app/(tabs)/emotion.tsx
-import { emitEvent } from "@data/events";
+// app/(tabs)/emotion.tsx
+import { emitEvent } from "@domain/events";
+
 import { useEffect, useState } from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
@@ -7,10 +8,10 @@ type EmotionUI = "happy" | "sad" | "mad" | "calm";
 type EmotionCore = "happy" | "sad" | "angry" | "calm";
 
 const EMOJI: Record<EmotionUI, string> = {
-  happy: "😊",
-  sad: "😢",
-  mad: "😡",
-  calm: "😌",
+  happy: "??",
+  sad: "??",
+  mad: "??",
+  calm: "??",
 };
 
 const toCore = (e: EmotionUI): EmotionCore => (e === "mad" ? "angry" : (e as EmotionCore));

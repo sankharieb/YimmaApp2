@@ -1,0 +1,61 @@
+"use strict";
+
+const assert = require("assert");
+const path = require("path");
+const { createLearningEvidence } = require("../../lib/adaptive-learning/contracts");
+const { assertValidEvidenceForRepository } = require("../../lib/adaptive-learning/evidence/evidenceValidators");
+const { reasonAboutMastery } = require("../../lib/adaptive-learning/mastery/masteryReasoningEngine");
+const { reasonAboutGeneralization } = require("../../lib/adaptive-learning/mastery/generalizationReasoningEngine");
+const { buildMasteryScenarios, buildMasteryEvidence, independent, dim } = require("../../lib/adaptive-learning/mastery/masteryFixtures");
+
+let passed = 0;
+function test(name, fn) { fn(); passed += 1; process.stdout.write(`PASS ${name}\n`); }
+const fixtures = buildMasteryScenarios();
+const generalize = (name, patch = {}) => reasonAboutGeneralization({ ...fixtures[name], ...patch });
+const master = (name, patch = {}) => reasonAboutMastery({ ...fixtures[name], ...patch });
+const patchedReport = (name, patch) => ({ ...fixtures[name].derivationReport, ...patch });
+
+test("1 exposure cannot create mastery", () => assert.equal(master("brushExposure").status, "NOT_EVALUABLE"));
+test("2 completion cannot create mastery", () => assert(master("brushExposure").evidenceExcluded.every((item) => item.reason === "NOT_MEANINGFUL_PERFORMANCE")));
+test("3 one success cannot create mastery", () => { const f = fixtures.brushPrompted; const r = master("brushPrompted", { evidence: f.evidence.slice(0, 1), derivationReport: patchedReport("brushPrompted", { consistency: "INSUFFICIENT_EVIDENCE", evidenceSufficiency: "LOW" }) }); assert.notEqual(r.status, "MASTERY_CANDIDATE"); });
+test("4 one independent success cannot create mastery", () => { const f = fixtures.brushContextBound; const r = master("brushContextBound", { evidence: f.evidence.slice(0, 1), derivationReport: patchedReport("brushContextBound", { consistency: "INSUFFICIENT_EVIDENCE", evidenceSufficiency: "LOW", retentionSignal: "NOT_TESTED" }) }); assert.equal(r.status, "EMERGING"); });
+test("5 repeated supported success remains supported", () => assert.equal(master("brushPrompted").status, "CONSISTENT_WITH_SUPPORT"));
+test("6 repeated independent success recognized", () => assert.equal(master("brushContextBound").status, "INDEPENDENT_CANDIDATE"));
+test("7 retention required where configured", () => { const r = master("brushContextBound", { goalMetadata: { retentionRequiredForMastery: true } }); assert.notEqual(r.status, "MASTERY_CANDIDATE"); assert(r.missingRequirements.some((item) => /Retained/.test(item))); });
+test("8 same-session repetition is not retention", () => assert.equal(fixtures.brushContextBound.derivationReport.retentionSignal, "INSUFFICIENT_INTERVAL"));
+test("9 prerequisite missing blocks mastery", () => { const r = master("algebra", { prerequisiteStates: [{ skillId: "fractions", status: "MISSING" }] }); assert.equal(r.status, "MASTERY_CANDIDATE_BLOCKED_BY_PREREQUISITE_INTEGRITY"); });
+test("10 prerequisite unstable cautions mastery", () => { const r = master("algebraPrerequisite"); assert.equal(r.requiresHumanReview, true); assert(r.reasonCodes.includes("PREREQUISITE_UNSTABLE")); });
+test("11 regression flag", () => assert.equal(master("regression").status, "REGRESSION_REVIEW_REQUIRED"));
+test("12 maintenance flag", () => assert.equal(master("maintenance").status, "MAINTENANCE_CANDIDATE"));
+test("13 generalization requires typed dimensions", () => assert.equal(generalize("brushContextBound").status, "CONTEXT_BOUND"));
+test("14 arbitrary contexts excluded", () => assert.deepEqual(generalize("brushContextBound").successfulDimensions, []));
+test("15 session IDs not generalization", () => assert.equal(generalize("brushContextBound").dimensionResults.every((item) => item.result === "NOT_TESTED"), true));
+test("16 one transfer success is emerging only", () => { const f = fixtures.brushContextBound; const item = buildMasteryEvidence(f.learningGoal, 9, { ...independent, generalizationDimensions: [dim("person", "NEW_PERSON")] }); const r = reasonAboutGeneralization({ ...f, evidence: [item] }); assert.equal(r.status, "EMERGING_TRANSFER"); });
+test("17 repeated dimension success", () => assert.equal(generalize("brushGeneralizing").dimensionResults.find((item) => item.dimension === "materials").result, "REPEATED_SUCCESS"));
+test("18 multiple dimensions", () => assert.equal(generalize("addition").status, "GENERALIZATION_CANDIDATE"));
+test("19 failed transfer retained explicitly", () => { const f = fixtures.brushContextBound; const item = buildMasteryEvidence(f.learningGoal, 8, { evidenceType: "GENERALIZATION_PROBE", correctness: "INCORRECT", completionQuality: "UNSUCCESSFUL", generalizationDimensions: [dim("environment", "SCHOOL")] }); const r = reasonAboutGeneralization({ ...f, evidence: [item] }); assert(r.failedDimensions.includes("environment")); assert(r.dimensionResults.find((x) => x.dimension === "environment").failedEvidenceIds.includes(item.evidenceId)); });
+test("20 context-bound state", () => assert.equal(generalize("brushContextBound").status, "CONTEXT_BOUND"));
+test("21 real-world evidence requirement", () => { const r = generalize("brushContextBound", { goalMetadata: { realWorldEvidenceRequired: true }, evidence: fixtures.brushContextBound.evidence.map((x) => ({ ...x, environment: "STRUCTURED_PRACTICE", context: "FIXTURE" })) }); assert.equal(r.requiresHumanReview, true); assert(r.reasonCodes.includes("REAL_WORLD_EVIDENCE_REQUIRED")); });
+test("22 safety-critical human review", () => assert.equal(generalize("addition", { goalMetadata: { safetyCritical: true } }).requiresHumanReview, true));
+test("23 brush exposure fixture", () => { assert.equal(master("brushExposure").status, "NOT_EVALUABLE"); assert.equal(generalize("brushExposure").status, "NOT_TESTED"); });
+test("24 brush prompted fixture", () => assert.equal(master("brushPrompted").status, "CONSISTENT_WITH_SUPPORT"));
+test("25 brush independent-retention fixture", () => { assert.equal(master("brushIndependentRetention").status, "MASTERY_CANDIDATE"); assert.equal(master("brushIndependentRetention").retentionSummary.state, "RETAINED"); });
+test("26 brush context-bound fixture", () => assert.equal(generalize("brushContextBound").status, "CONTEXT_BOUND"));
+test("27 brush generalizing fixture", () => assert.equal(generalize("brushGeneralizing").status, "GENERALIZATION_CANDIDATE"));
+test("28 addition fixture", () => assert.equal(master("addition").status, "MASTERY_CANDIDATE"));
+test("29 algebra fixture", () => assert.equal(master("algebra").status, "MASTERY_CANDIDATE"));
+test("30 algebra prerequisite fixture", () => assert.equal(master("algebraPrerequisite").status, "MASTERY_CANDIDATE_BLOCKED_BY_PREREQUISITE_INTEGRITY"));
+test("31 interview fixture", () => { assert.equal(generalize("interview").status, "GENERALIZATION_CANDIDATE"); assert(master("interview").reasonCodes.includes("REAL_WORLD_EVIDENCE_PRESENT")); });
+test("32 relationship fixture", () => { assert.equal(generalize("relationship").status, "GENERALIZATION_CANDIDATE"); assert.equal(master("relationship").requiresHumanReview, true); });
+test("33 regression fixture preserves history", () => { const r = master("regression"); assert.equal(r.status, "REGRESSION_REVIEW_REQUIRED"); assert.equal(r.regressionSummary.historyPreserved, true); });
+test("34 maintenance fixture", () => assert.equal(master("maintenance").status, "MAINTENANCE_CANDIDATE"));
+test("35 deterministic frozen outputs", () => { const a = master("algebra"); const b = master("algebra"); assert.deepStrictEqual(a, b); assert(Object.isFrozen(a)); assert(Object.isFrozen(a.contextBreadthSummary)); });
+test("36 no persistence", () => { const before = JSON.stringify(fixtures.addition); const r = master("addition"); assert.equal(JSON.stringify(fixtures.addition), before); assert.equal(r.persistencePerformed, false); assert.equal(r.stateChangeCommitted, false); assert.equal(r.productionActive, false); });
+test("37 no production imports", () => { master("addition"); assert.equal(Object.keys(require.cache).some((file) => /mission-runtime|lesson-brain|lesson-player|development-brain|growth-brain|experience-brain/i.test(file)), false); });
+test("38 no provider calls or imports", () => { master("addition"); assert.equal(Object.keys(require.cache).some((file) => /openai|provider-adapter|provider-manager/i.test(file)), false); });
+test("39 missing prompt never implies independence", () => { const f = fixtures.brushPrompted; const r = master("brushPrompted", { evidence: f.evidence.map((item) => ({ ...item, promptLevel: "NOT_APPLICABLE", independenceLevel: "NOT_OBSERVED" })) }); assert.notEqual(r.status, "INDEPENDENT_CANDIDATE"); });
+test("40 time transfer remains separate from context breadth", () => { const r = generalize("brushIndependentRetention"); assert.equal(r.status, "EMERGING_TRANSFER"); assert.deepEqual(r.successfulDimensions, ["time"]); });
+test("41 no final mastered or generalized commit", () => { const m = master("brushGeneralizing"); const g = generalize("brushGeneralizing"); assert.notEqual(m.status, "MASTERED"); assert.notEqual(g.status, "GENERALIZED"); });
+test("42 invalid session-valued dimension rejected", () => { const f = fixtures.brushContextBound; const raw = { ...f.evidence[0], evidenceId: "mastery_invalid_session_dimension", attemptId: "mastery_invalid_attempt", generalizationDimensions: [{ dimension: "environment", value: "session_44", isNovel: true }] }; assert.throws(() => assertValidEvidenceForRepository(createLearningEvidence(raw)), /LEARNING_EVIDENCE_REJECTED/); });
+
+process.stdout.write(`Mastery and generalization reasoning tests passed: ${passed}\n`);

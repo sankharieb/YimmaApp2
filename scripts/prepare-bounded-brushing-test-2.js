@@ -1,0 +1,23 @@
+"use strict";
+// Isolated preparation orchestrator; adapter owns all provider-specific translation.
+const fs=require('fs'),path=require('path');
+const {createBrushingActionPlan}=require('../lib/media-production/brushingActionPlan');
+const {sha}=require('../lib/media-production/localMedia');
+const {prepareBoundedBrushingRequest}=require('../lib/provider-adapters/runway/boundedBrushingPreparation');
+const root=path.resolve(__dirname,'..'),out=path.join(root,'data/media-production');
+const plan=createBrushingActionPlan();
+const old=JSON.parse(fs.readFileSync(path.join(root,'data/care-episodes/brushing-shot-portrait-review-v2/review-package.json')));
+for(const [p,h]of Object.entries(old.inputs.preserved))if(sha(fs.readFileSync(path.join(root,p)))!==h)throw Error('PROTECTED_INPUT_CHANGED');
+const prepared=prepareBoundedBrushingRequest(root,plan);
+if(prepared.requestSha256!=='15e408683df97fb40b52a481e8db7a55ef3f26330be0e074ed828d796404647d')throw Error('PREPARED_REQUEST_CHANGED');
+fs.mkdirSync(path.join(out,'plans'),{recursive:true});fs.writeFileSync(path.join(out,'plans/brushing-test-2.json'),JSON.stringify(plan,null,2)+'\n');
+fs.mkdirSync(path.join(out,'media'),{recursive:true});
+const prior=path.join(root,'data/care-episodes/brushing-shot-portrait-review-v2/authorized-run-1');
+const clip=fs.readFileSync(path.join(prior,'clip.mp4'));
+if(sha(clip)!=='1c0c33e84fe99acdba31783de51b0fec65d4c74d21ad1104ba571c984dab8545')throw Error('REJECTED_STUDY_CHANGED');
+fs.writeFileSync(path.join(out,'media/brushing-study-1.mp4'),clip);
+const media={schemaVersion:1,id:'brushing-study-1',productionId:'brushing-production-1',scope:{profileId:'synthetic-expanded-b',synthetic:true},status:'rejected_motion_study',file:'data/media-production/media/brushing-study-1.mp4',sha256:sha(clip),mediaType:'video',width:720,height:1280,durationSeconds:10.08,silent:true,technicalValidation:'PASS',motionApproved:false,childReleaseApproved:false,review:{reason:'Helper repeatedly moves section while brush remains nearly stationary; continuous pass, clean release and quiet hold absent'},archivePolicy:'Pin local file and hash. Missing media is an explicit error, never a regeneration request.'};
+fs.writeFileSync(path.join(out,'media/brushing-study-1.json'),JSON.stringify(media,null,2)+'\n');
+const privateDir=path.join(out,'adapter-private/runway/brushing-production-1');fs.mkdirSync(privateDir,{recursive:true});
+for(const f of ['task.json','submission-intent.json','validation.json'])fs.copyFileSync(path.join(prior,f),path.join(privateDir,f));
+console.log(JSON.stringify({neutralPlan:'data/media-production/plans/brushing-test-2.json',requestUnchanged:true,localStudyRetained:true,protectedInputsUnchanged:true,paidCalls:0,submissionEnabled:false}));

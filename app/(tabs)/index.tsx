@@ -1,327 +1,296 @@
 // app/(tabs)/index.tsx
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { type Href, useRouter } from "expo-router";
-import { useEffect, useState } from "react";
-import {
-  Platform,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
-import PandaHero from "../../components/ui/PandaHero";
+// FULL FILE - Home with hidden caregiver gate
+// Keeps 4 folders (Calm / Play / Create / Caregiver) + Today quick start
+// Uses the Yimma mascot on the home screen
+// Caregiver tile now routes to caregiver gate
+// Hidden caregiver unlock added on mascot tap
 
-const LAST_KEY = "yimma.regulation.last.v1";
-const EMO_KEY = "yimma.emotion.last.v1";
+import { useFocusEffect } from "@react-navigation/native";
+import { useRouter } from "expo-router";
+import { useCallback, useMemo, useRef, useState } from "react";
+import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
-type LastPath = "calm" | "active" | "creative";
-type Last = { path: LastPath; at: number } | null;
-
-function parseLast(v: string | null): Last {
-  if (!v) return null;
-  try {
-    const obj = JSON.parse(v);
-    const p = obj?.path as LastPath | undefined;
-    if (p !== "calm" && p !== "active" && p !== "creative") return null;
-    const at = typeof obj?.at === "number" ? obj.at : Date.now();
-    return { path: p, at };
-  } catch {
-    return null;
-  }
-}
-
-function labelForPath(p: LastPath) {
-  if (p === "calm") return "Calm";
-  if (p === "active") return "Active";
-  return "Creative";
-}
-
-// Emotion Mirror last state (saved by app/(tabs)/emotion-mirror.tsx)
-type EmoLast = {
-  path: "calm" | "active" | "creative";
-  mode: "help" | "try";
-  feeling: string;
-  at: number;
-} | null;
-
-function parseEmo(v: string | null): EmoLast {
-  if (!v) return null;
-  try {
-    const obj = JSON.parse(v);
-
-    const feeling = obj?.feeling ? String(obj.feeling) : "";
-    if (!feeling) return null;
-
-    const path =
-      obj?.path === "calm" || obj?.path === "active" || obj?.path === "creative"
-        ? obj.path
-        : "calm";
-
-    const mode = obj?.mode === "try" ? "try" : "help";
-    const at = typeof obj?.at === "number" ? obj.at : Date.now();
-
-    return { path, mode, feeling, at };
-  } catch {
-    return null;
-  }
-}
+import YimmaMascot from "../../components/ui/YimmaMascot";
+import { loadSharedChildProfile } from "../../domain/childProfileSpine";
+import type { YimmaChildProfile } from "../../domain/coreSpine";
 
 type TileProps = {
   title: string;
-  subtitle?: string;
-  to: Href;
+  sub: string;
+  onPress: () => void;
+  big?: boolean;
 };
 
-function Tile({ title, subtitle, to }: TileProps) {
-  const router = useRouter();
+type HomeSummary = {
+  childName: string;
+  greeting: string;
+  supportLine: string;
+  modeLabel: string;
+};
 
+function Tile({ title, sub, onPress, big }: TileProps) {
   return (
-    <TouchableOpacity
-      style={styles.tile}
-      onPress={() => router.push(to)}
-      activeOpacity={0.85}
-    >
-      <Text style={styles.tileTitle}>{title}</Text>
-      {subtitle ? <Text style={styles.tileSub}>{subtitle}</Text> : null}
-    </TouchableOpacity>
+    <Pressable style={[styles.tile, big ? styles.tileBig : null]} onPress={onPress}>
+      <Text style={[styles.tileTitle, big ? styles.tileTitleBig : null]}>{title}</Text>
+      <Text style={styles.tileSub}>{sub}</Text>
+    </Pressable>
   );
 }
 
-export default function HomeScreen() {
+function humanize(value: string) {
+  return String(value || "")
+    .trim()
+    .split(/[\s_-]+/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
+}
+
+function buildHomeSummary(profile: YimmaChildProfile | null): HomeSummary {
+  if (!profile) {
+    return {
+      childName: "friend",
+      greeting: "I'm here with you.",
+      supportLine: "We can start whenever you want.",
+      modeLabel: "Calm",
+    };
+  }
+
+  const childName = String(profile.displayName || "friend").trim() || "friend";
+  const calmingSupport = profile.regulationProfile.calmingSupports[0];
+  const favoriteTopic = profile.motivationProfile.favoriteTopics[0];
+  const motivator = profile.motivationProfile.motivators[0];
+
+  const greeting = `I'm here with you, ${childName}.`;
+
+  const supportLine = calmingSupport
+    ? `We can start gently with ${calmingSupport} whenever you want.`
+    : favoriteTopic
+      ? `We can start with ${favoriteTopic} whenever you want.`
+      : "We can start whenever you want.";
+
+  const modeLabel = motivator
+    ? humanize(motivator)
+    : favoriteTopic
+      ? humanize(favoriteTopic)
+      : "Calm";
+
+  return { childName, greeting, supportLine, modeLabel };
+}
+
+export default function HomeTab() {
   const router = useRouter();
-  const [last, setLast] = useState<Last>(null);
-  const [emo, setEmo] = useState<EmoLast>(null);
+  const caregiverTapCountRef = useRef(0);
+  const [childProfile, setChildProfile] = useState<YimmaChildProfile | null>(null);
 
-  useEffect(() => {
-    (async () => {
-      const [v, e] = await Promise.all([
-        AsyncStorage.getItem(LAST_KEY),
-        AsyncStorage.getItem(EMO_KEY),
-      ]);
-      setLast(parseLast(v));
-      setEmo(parseEmo(e));
-    })();
-  }, []);
-
-  const onPressRegulation = () => {
-    router.push("/regulation");
+  const openCaregiverGate = () => {
+    router.push("/caregiver/gate" as any);
   };
 
-  const continueToLast = () => {
-    if (!last) return;
-    const to =
-      last.path === "calm"
-        ? "/(tabs)/calm"
-        : last.path === "active"
-        ? "/(tabs)/games"
-        : "/(tabs)/drawing";
-    router.push(to);
+  const onSecretCaregiverTap = () => {
+    caregiverTapCountRef.current += 1;
+
+    if (caregiverTapCountRef.current >= 5) {
+      caregiverTapCountRef.current = 0;
+      openCaregiverGate();
+      return;
+    }
+
+    if (caregiverTapCountRef.current === 3) {
+      Alert.alert("Caregiver access", "Tap 2 more times to open caregiver access.");
+    }
   };
 
-  const continueToEmotion = () => {
-    router.push("/(tabs)/emotion-mirror");
-  };
+  useFocusEffect(
+    useCallback(() => {
+      let alive = true;
+
+      (async () => {
+        try {
+          const profile = await loadSharedChildProfile();
+          if (alive) setChildProfile(profile);
+        } catch {}
+      })();
+
+      return () => {
+        alive = false;
+      };
+    }, [])
+  );
+
+  const homeSummary = useMemo(() => buildHomeSummary(childProfile), [childProfile]);
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.h1}>Yimma</Text>
-      <Text style={styles.sub}>Your gentle co-pilot for daily life.</Text>
-
-      <View style={{ alignItems: "center", marginTop: 12, marginBottom: 8 }}>
-        <PandaHero />
-      </View>
-
-      {/* ✅ Emotion Mirror one-tap continue (only shows if used before) */}
-      {emo ? (
-        <TouchableOpacity
-          style={styles.continuePill}
-          activeOpacity={0.85}
-          onPress={continueToEmotion}
-        >
-          <Text style={styles.continuePillText}>
-            Continue: Emotion Mirror • {emo.feeling}
-          </Text>
-          <Text style={styles.continuePillSub}>One tap</Text>
-        </TouchableOpacity>
-      ) : null}
-
-      {/* Regulation Check-In card */}
-      <TouchableOpacity
-        style={styles.regCard}
-        onPress={onPressRegulation}
-        activeOpacity={0.85}
-      >
-        <Text style={styles.regTitle}>I’m here with you.</Text>
-        <Text style={styles.regSub}>We can start whenever you want.</Text>
-
-        {last ? (
-          <TouchableOpacity
-            style={styles.continuePill}
-            activeOpacity={0.85}
-            onPress={continueToLast}
-          >
-            <Text style={styles.continuePillText}>
-              Continue: {labelForPath(last.path)}
-            </Text>
-            <Text style={styles.continuePillSub}>One tap</Text>
-          </TouchableOpacity>
-        ) : null}
-
-        <View style={styles.regButtons}>
-          <View style={styles.regChip}>
-            <Text style={styles.regChipText}>Calm</Text>
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.content}
+      showsVerticalScrollIndicator={false}
+    >
+      <View style={styles.heroCard}>
+        <View style={styles.header}>
+          <View style={styles.headerTextWrap}>
+            <Text style={styles.h1}>{homeSummary.greeting}</Text>
+            <Text style={styles.h2}>{homeSummary.supportLine}</Text>
           </View>
-          <View style={styles.regChip}>
-            <Text style={styles.regChipText}>Active</Text>
+
+          <Pressable style={styles.mascotWrap} onPress={onSecretCaregiverTap}>
+            <YimmaMascot pose="idle" size={68} />
+          </Pressable>
+        </View>
+
+        <View style={styles.chipsRow}>
+          <View style={[styles.chip, styles.chipOn]}>
+            <Text style={[styles.chipTxt, styles.chipTxtOn]}>{homeSummary.modeLabel}</Text>
           </View>
-          <View style={styles.regChip}>
-            <Text style={styles.regChipText}>Creative</Text>
+          <View style={styles.chip}>
+            <Text style={styles.chipTxt}>Ready</Text>
+          </View>
+          <View style={styles.chip}>
+            <Text style={styles.chipTxt}>Create</Text>
           </View>
         </View>
-      </TouchableOpacity>
-
-      <Text style={styles.section}>Today</Text>
-
-      <View style={styles.grid}>
-        <Tile
-          title="Daily Check-in"
-          subtitle="How are things right now?"
-          to={"/(tabs)/daily"}
-        />
-        <Tile
-          title="Calm Kit"
-          subtitle="Breathing & soothing colors."
-          to={"/(tabs)/calm"}
-        />
-        <Tile
-          title="Life Skills"
-          subtitle="Step-by-step routines."
-          to={"/(tabs)/lifeskills"}
-        />
-        <Tile
-          title="Mini-games"
-          subtitle="Attention, memory, emotion."
-          to={"/(tabs)/games"}
-        />
-        <Tile
-          title="Draw & Animate"
-          subtitle="Turn doodles into motion."
-          to={"/(tabs)/drawing"}
-        />
-
-        <Tile
-          title="Emotion Mirror"
-          subtitle="Mirror + choose feelings (no guessing)."
-          to={"/(tabs)/emotion-mirror"}
-        />
-
-        <Tile
-          title="AI Story Seed"
-          subtitle="Pick Calm/Active/Creative + theme."
-          to={"/(tabs)/story-seed"}
-        />
-
-        <Tile
-          title="Insights"
-          subtitle="7-day snapshot for caregivers."
-          to={"/(tabs)/insights"}
-        />
-        <Tile
-          title="Profile"
-          subtitle="Who Yimma is caring for."
-          to={"/(tabs)/profile"}
-        />
-
-        {/* ✅ Settings is a TAB route in your project */}
-        <Tile
-          title="Settings"
-          subtitle="Sounds, reminders, account."
-          to={"/(tabs)/settings"}
-        />
-
-        <Tile title="Stories" subtitle="Read + quiz." to={"/(tabs)/stories"} />
-        <Tile title="Library" subtitle="Browse stories." to={"/(tabs)/library"} />
-        <Tile title="First Then" subtitle="Task then reward." to={"/(tabs)/firstthen"} />
-        <Tile title="Safe Chat" subtitle="Child/caregiver chat." to={"/(tabs)/safechat"} />
-        <Tile title="Sensory Room" subtitle="Breathe, colors, rain." to={"/(tabs)/sensory"} />
-        <Tile title="Rewards" subtitle="Stars & wins." to={"/(tabs)/rewards"} />
-        <Tile title="Speech" subtitle="Practice words." to={"/(tabs)/speech"} />
-        <Tile title="Care Plan" subtitle="Plan & notes." to={"/(tabs)/careplan"} />
-        <Tile title="Clinician" subtitle="Clinician mode." to={"/(tabs)/clinician"} />
-        <Tile title="About" subtitle="About Yimma." to={"/(tabs)/about"} />
       </View>
 
-      <View style={{ height: 24 }} />
-      <Text style={styles.envNote}>
-        {Platform.select({
-          ios: "iOS build",
-          android: "Android build",
-          default: "Web",
-        })}
-      </Text>
-      <View style={{ height: 12 }} />
+      <View style={styles.section}>
+        <Text style={styles.sectionLabel}>Today</Text>
+        <View style={styles.grid}>
+          <View style={styles.col}>
+            <Tile
+              title="Kids Daily"
+              sub={`${homeSummary.childName}'s missions for today.`}
+              onPress={() => router.push("/kids" as any)}
+            />
+          </View>
+          <View style={styles.col}>
+            <Tile
+              title="Emotion Mirror"
+              sub="Mirror feelings and choose together."
+              onPress={() => router.push("/emotion-mirror" as any)}
+            />
+          </View>
+        </View>
+      </View>
+
+      <View style={styles.section}>
+        <Text style={styles.sectionLabel}>Places To Go</Text>
+        <View style={styles.grid}>
+          <View style={styles.col}>
+            <Tile
+              big
+              title="Calm"
+              sub="Breathing, sensory, speech, safe chat"
+              onPress={() => router.push("/calm-folder" as any)}
+            />
+            <Tile
+              big
+              title="Create"
+              sub="Drawing, stories, imagination"
+              onPress={() => router.push("/create-folder" as any)}
+            />
+          </View>
+
+          <View style={styles.col}>
+            <Tile
+              big
+              title="Play"
+              sub="Games, rewards, first-then, trusted apps"
+              onPress={() => router.push("/play-folder" as any)}
+            />
+            <Tile
+              big
+              title="Caregiver"
+              sub="Settings and parent access"
+              onPress={openCaregiverGate}
+            />
+          </View>
+        </View>
+      </View>
+
+      <View style={styles.footerCard}>
+        <Text style={styles.hint}>
+          Caregiver tools stay inside Caregiver and Settings.
+        </Text>
+      </View>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { padding: 16, backgroundColor: "#F9FAFB" },
-  h1: { fontSize: 28, fontWeight: "900", color: "#111827" },
-  sub: { color: "#6B7280", marginTop: 4, fontWeight: "600" },
+  container: { flex: 1, backgroundColor: "#F6F7FB" },
+  content: { padding: 16, paddingBottom: 28, gap: 16 },
 
-  regCard: {
-    marginTop: 10,
-    marginBottom: 12,
+  heroCard: {
     backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: "#E5E7EB",
+    borderColor: "#E7EAF1",
+    borderRadius: 24,
+    padding: 16,
+    shadowColor: "#111827",
+    shadowOpacity: 0.04,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 6 },
+  },
+  header: { flexDirection: "row", alignItems: "center", gap: 12 },
+  headerTextWrap: { flex: 1, paddingRight: 4 },
+  h1: { fontSize: 20, fontWeight: "900", color: "#111827", lineHeight: 26 },
+  h2: { marginTop: 6, color: "#667085", fontWeight: "700", lineHeight: 20 },
+
+  mascotWrap: {
+    width: 78,
+    height: 78,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 22,
+    backgroundColor: "#F8FAFC",
+    borderWidth: 1,
+    borderColor: "#E7EAF1",
+  },
+
+  chipsRow: { flexDirection: "row", gap: 8, marginTop: 14, flexWrap: "wrap" },
+  chip: {
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 999,
+    backgroundColor: "#F4F6FA",
+    borderWidth: 1,
+    borderColor: "#E7EAF1",
+  },
+  chipOn: { backgroundColor: "#111827", borderColor: "#111827" },
+  chipTxt: { fontWeight: "900", color: "#111827" },
+  chipTxtOn: { color: "#FFFFFF" },
+
+  section: { gap: 10 },
+  sectionLabel: {
+    color: "#475467",
+    fontWeight: "900",
+    fontSize: 13,
+    textTransform: "uppercase",
+    letterSpacing: 0.8,
+    marginLeft: 2,
+  },
+
+  grid: { flexDirection: "row", gap: 12 },
+  col: { flex: 1, gap: 10 },
+
+  tile: {
+    backgroundColor: "#FFFFFF",
+    borderWidth: 1,
+    borderColor: "#E7EAF1",
     borderRadius: 18,
     padding: 14,
   },
-  regTitle: { fontSize: 18, fontWeight: "900", color: "#111827" },
-  regSub: { marginTop: 4, color: "#6B7280", fontWeight: "600" },
-  regButtons: { flexDirection: "row", gap: 8, marginTop: 10, flexWrap: "wrap" },
-  regChip: {
-    paddingVertical: 6,
-    paddingHorizontal: 10,
-    borderRadius: 999,
-    backgroundColor: "rgba(0,0,0,0.06)",
-  },
-  regChipText: { fontWeight: "800", color: "#111827" },
+  tileBig: { paddingVertical: 18, minHeight: 116 },
+  tileTitle: { fontSize: 15, fontWeight: "900", color: "#111827" },
+  tileTitleBig: { fontSize: 17 },
+  tileSub: { marginTop: 6, color: "#667085", fontWeight: "700", lineHeight: 19 },
 
-  continuePill: {
-    marginTop: 10,
-    borderRadius: 16,
-    paddingVertical: 10,
-    paddingHorizontal: 12,
-    backgroundColor: "rgba(0,0,0,0.06)",
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
-  continuePillText: { fontWeight: "900", color: "#111827" },
-  continuePillSub: { fontWeight: "700", color: "#6B7280", fontSize: 12 },
-
-  section: {
-    marginTop: 16,
-    marginBottom: 8,
-    fontSize: 14,
-    fontWeight: "800",
-    color: "#374151",
-    textTransform: "uppercase",
-  },
-
-  grid: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
-  tile: {
-    width: "48%",
-    backgroundColor: "#FFFFFF",
+  footerCard: {
+    borderRadius: 18,
+    backgroundColor: "#F9FAFB",
     borderWidth: 1,
-    borderColor: "#E5E7EB",
-    borderRadius: 16,
-    padding: 12,
+    borderColor: "#E7EAF1",
+    padding: 14,
   },
-  tileTitle: { fontWeight: "900", color: "#111827" },
-  tileSub: { color: "#6B7280", marginTop: 4, fontWeight: "600" },
-  envNote: { textAlign: "center", color: "#9CA3AF" },
+  hint: { color: "#667085", fontWeight: "700", lineHeight: 20 },
 });
+

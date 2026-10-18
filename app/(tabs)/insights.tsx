@@ -1,4 +1,4 @@
-ï»¿// app/(tabs)/insights.tsx
+// app/(tabs)/insights.tsx
 import { useEffect, useState } from "react";
 import {
   Alert,
@@ -9,8 +9,8 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { formatWeeklyReportText, getWeeklyReport, type WeeklyReport } from "../../domain/report";
-
+import type { WeeklyReport } from "../../domain/models";
+import { formatWeeklyReportText, getWeeklyReport } from "../../domain/report";
 export default function InsightsScreen() {
   const [rep, setRep] = useState<WeeklyReport | null>(null);
   const [loading, setLoading] = useState(true);
@@ -32,7 +32,7 @@ export default function InsightsScreen() {
   if (loading) {
     return (
       <View style={styles.center}>
-        <Text style={styles.muted}>Building your weekly snapshotâ€¦</Text>
+        <Text style={styles.muted}>Building your weekly snapshot…</Text>
       </View>
     );
   }
@@ -49,7 +49,7 @@ export default function InsightsScreen() {
     <ScrollView contentContainerStyle={styles.wrap}>
       <Text style={styles.title}>Weekly Snapshot</Text>
       <Text style={styles.sub}>
-        {rep.window.startISO} â†’ {rep.window.endISO}
+        {rep.window.startISO} ? {rep.window.endISO}
       </Text>
 
       <View style={styles.card}>
@@ -62,7 +62,7 @@ export default function InsightsScreen() {
         <Text style={styles.cardTitle}>By Day</Text>
         {rep.byDay.map((d) => (
           <Text key={d.dateISO} style={styles.item}>
-            {d.dateISO}: {d.events} events â€¢ {d.sessions} sessions
+            {d.dateISO}: {d.events} events • {d.sessions} sessions
           </Text>
         ))}
       </View>
@@ -72,7 +72,7 @@ export default function InsightsScreen() {
           <Text style={styles.cardTitle}>Top signals</Text>
           {rep.topSignals.slice(0, 5).map((s, i) => (
             <Text key={i} style={styles.item}>
-              {s.key} â€” {s.count}
+              {s.key} — {s.count}
             </Text>
           ))}
         </View>
@@ -82,7 +82,7 @@ export default function InsightsScreen() {
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Highlights</Text>
           {rep.highlights.map((h, i) => (
-            <Text key={i} style={styles.item}>â€¢ {h}</Text>
+            <Text key={i} style={styles.item}>• {h}</Text>
           ))}
         </View>
       )}
@@ -91,7 +91,7 @@ export default function InsightsScreen() {
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Recommendations</Text>
           {rep.recommendations.map((r, i) => (
-            <Text key={i} style={styles.item}>â€¢ {r}</Text>
+            <Text key={i} style={styles.item}>• {r}</Text>
           ))}
         </View>
       )}

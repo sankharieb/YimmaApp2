@@ -11,37 +11,85 @@ import Confetti from "../../components/ui/Confetti";
 import { SKILL_STEPS, type Step } from "../../data/skillSteps";
 
 const KEY_PREFIX = "yimma.skill.steps.v1.";
+const OV_PREFIX = "yimma.task.override.v1.";
+
+type TaskOverride = {
+  title: string;
+  steps: { id: string; text: string; hint?: string; durationSec?: number; prompt?: string }[];
+  reinforcement?: string[];
+};
+
+type UIStep = Step & {
+  prompt?: string;
+};
 
 export default function SkillTask() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
+
   const skillId = decodeURIComponent(id || "");
   const storageKey = KEY_PREFIX + skillId;
+  const overrideKey = OV_PREFIX + skillId;
 
   const [title, setTitle] = useState<string>("");
-  const [steps, setSteps] = useState<Step[]>([]);
+  const [steps, setSteps] = useState<UIStep[]>([]);
   const [checked, setChecked] = useState<Record<string, boolean>>({});
   const [reinforcement, setReinforcement] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [confetti, setConfetti] = useState(false);
 
+  const say = (text: string) => {
+    try {
+      Speech.stop();
+      Speech.speak(text, { language: "en-US", pitch: 1.04, rate: 1.04 });
+    } catch {}
+  };
+
   useEffect(() => {
     (async () => {
+      setLoading(true);
       try {
-        const skills = await loadSkills();
-        const skill = skills.find((s) => s.id === skillId);
-        const preset = SKILL_STEPS[skillId];
+        let overrideLoaded = false;
 
-        if (preset) {
-          setTitle(preset.title);
-          setSteps(preset.steps);
-          setReinforcement(preset.reinforcement || []);
-        } else {
-          setTitle(skill?.name || "Task");
-          setSteps([
-            { id: "start", text: "Discuss steps with caregiver" },
-            { id: "do", text: "Complete the task" },
-          ]);
+        const rawOv = await AsyncStorage.getItem(overrideKey);
+        if (rawOv) {
+          try {
+            const ov = JSON.parse(rawOv) as TaskOverride;
+            if (ov?.title && Array.isArray(ov.steps) && ov.steps.length) {
+              setTitle(ov.title);
+              setSteps(
+                ov.steps.map((s) => ({
+                  id: s.id,
+                  text: s.text,
+                  hint: s.hint,
+                  durationSec: s.durationSec,
+                  prompt: s.prompt,
+                }))
+              );
+              setReinforcement(Array.isArray(ov.reinforcement) ? ov.reinforcement : []);
+              overrideLoaded = true;
+            }
+          } catch {
+            // ignore bad JSON
+          }
+        }
+
+        if (!overrideLoaded) {
+          const skills = await loadSkills();
+          const skill = skills.find((s) => s.id === skillId);
+          const preset = SKILL_STEPS[skillId];
+
+          if (preset) {
+            setTitle(preset.title);
+            setSteps(preset.steps as UIStep[]);
+            setReinforcement(preset.reinforcement || []);
+          } else {
+            setTitle(skill?.name || "Task");
+            setSteps([
+              { id: "start", text: "Discuss steps with caregiver" },
+              { id: "do", text: "Complete the task" },
+            ]);
+          }
         }
 
         const raw = await AsyncStorage.getItem(storageKey);
@@ -52,25 +100,22 @@ export default function SkillTask() {
         setLoading(false);
       }
     })();
-  }, [skillId, storageKey]);
+  }, [skillId, storageKey, overrideKey]);
 
   const allDone = useMemo(
     () => steps.length > 0 && steps.every((s) => checked[s.id]),
     [steps, checked]
   );
 
-  const say = (text: string) => {
-    try {
-      Speech.stop();
-      Speech.speak(text, { language: "en-US", pitch: 1.04, rate: 1.04 });
-    } catch {}
-  };
-
-  const toggle = async (stepId: string, textForTTS: string) => {
-    const next = { ...checked, [stepId]: !checked[stepId] };
+  const toggle = async (step: UIStep) => {
+    const next = { ...checked, [step.id]: !checked[step.id] };
     setChecked(next);
     await AsyncStorage.setItem(storageKey, JSON.stringify(next));
-    if (next[stepId]) say(textForTTS + " — nice!");
+
+    if (next[step.id]) {
+      const spoken = step.prompt && String(step.prompt).trim() ? step.prompt : step.text;
+      say(spoken + " — nice!");
+    }
   };
 
   const reset = async () => {
@@ -120,33 +165,43 @@ export default function SkillTask() {
       <ScrollView contentContainerStyle={styles.wrap}>
         <Text style={styles.title}>{title}</Text>
         <Text style={styles.sub}>
-          Follow the steps. Tap to check off. Use “Coach” to hear the step.
+          Tap a step to check it off. Tap “Coach” to hear the prompt.
         </Text>
 
-        {steps.map((s) => (
-          <View key={s.id} style={styles.row}>
-            <TouchableOpacity
-              onPress={() => toggle(s.id, s.text)}
-              style={[styles.checkbox, checked[s.id] && styles.checkboxOn]}
-              accessibilityRole="checkbox"
-              accessibilityState={{ checked: !!checked[s.id] }}
-            >
-              {checked[s.id] && <Text style={styles.check}>✓</Text>}
-            </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => say("Hi! I am Yimma. Your voice is working. Let’s do this together.")}
+          style={[styles.btn, styles.ghost, { alignSelf: "flex-start", marginBottom: 8 }]}
+        >
+          <Text style={[styles.btnTxt, styles.ghostTxt]}>Test Voice</Text>
+        </TouchableOpacity>
 
-            <View style={{ flex: 1 }}>
-              <Text style={styles.stepTxt}>{s.text}</Text>
-              {!!s.hint && <Text style={styles.hint}>Hint: {s.hint}</Text>}
-              {!!s.durationSec && (
-                <Text style={styles.timerNote}>Suggested time: {s.durationSec}s</Text>
-              )}
+        {steps.map((s) => {
+          const spoken = s.prompt && String(s.prompt).trim() ? s.prompt : s.text;
+          return (
+            <View key={s.id} style={styles.row}>
+              <TouchableOpacity
+                onPress={() => toggle(s)}
+                style={[styles.checkbox, checked[s.id] && styles.checkboxOn]}
+                accessibilityRole="checkbox"
+                accessibilityState={{ checked: !!checked[s.id] }}
+              >
+                {checked[s.id] && <Text style={styles.check}>✓</Text>}
+              </TouchableOpacity>
+
+              <View style={{ flex: 1 }}>
+                <Text style={styles.stepTxt}>{s.text}</Text>
+                {!!s.hint && <Text style={styles.hint}>Hint: {s.hint}</Text>}
+                {!!s.durationSec && (
+                  <Text style={styles.timerNote}>Suggested time: {s.durationSec}s</Text>
+                )}
+              </View>
+
+              <TouchableOpacity onPress={() => say(spoken)} style={styles.coachBtn}>
+                <Text style={styles.coachTxt}>Coach</Text>
+              </TouchableOpacity>
             </View>
-
-            <TouchableOpacity onPress={() => say(s.text)} style={styles.coachBtn}>
-              <Text style={styles.coachTxt}>Coach</Text>
-            </TouchableOpacity>
-          </View>
-        ))}
+          );
+        })}
 
         <View style={{ height: 12 }} />
 

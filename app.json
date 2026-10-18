@@ -7,7 +7,10 @@
     "icon": "./assets/images/icon.png",
     "scheme": "yimmaapp2yms87a1fxzrcwyeckuo",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
+    "platforms": [
+      "android",
+      "ios"
+    ],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.michelbeit.yimmaapp2yms87ai1fxzcrwycekuo",
@@ -22,17 +25,12 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
       "package": "com.michelbeit.yimmaapp2yms87ai1fxzcrwycekuo",
       "permissions": [
         "android.permission.RECORD_AUDIO",
         "android.permission.MODIFY_AUDIO_SETTINGS"
       ]
-    },
-    "web": {
-      "output": "static",
-      "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
       "expo-router",
@@ -49,7 +47,13 @@
         }
       ],
       "expo-audio",
-      "expo-web-browser"
+      "expo-web-browser",
+      "expo-sqlite",
+      "expo-video",
+      "expo-asset",
+      "expo-font",
+      "expo-image",
+      "expo-sharing"
     ],
     "experiments": {
       "typedRoutes": true,
@@ -59,7 +63,10 @@
       "router": {},
       "eas": {
         "projectId": "c06bed81-2534-4171-b6fb-6c53dc8f1935"
-      }
+      },
+      "AI_ENABLED": true,
+      "AI_LOG": true,
+      "AI_STORE": true
     },
     "owner": "sankharieb"
   }

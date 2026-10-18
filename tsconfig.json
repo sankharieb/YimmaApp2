@@ -1,38 +1,10 @@
 {
-  "compilerOptions": {
-    "target": "esnext",
-    "module": "esnext",
-    "jsx": "react-jsx",
-    "strict": true,
-    "baseUrl": ".",
-    "paths": {
-      "@data/*": [
-        "data/*"
-      ],
-      "@domain/*": [
-        "domain/*"
-      ],
-      "@ai/*": [
-        "ai/*"
-      ],
-      "@ui/*": [
-        "components/ui/*"
-      ],
-      "@components/*": [
-        "components/*"
-      ]
-    }
-  },
+  "compilerOptions": {},
+  "extends": "expo/tsconfig.base",
   "include": [
-    "app",
-    "ai",
-    "data",
-    "domain",
-    "components",
-    "index.ts",
-    "index.tsx",
+    "**/*.ts",
+    "**/*.tsx",
     ".expo/types/**/*.ts",
     "expo-env.d.ts"
-  ],
-  "extends": "expo/tsconfig.base"
+  ]
 }

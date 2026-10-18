@@ -1,0 +1,4 @@
+"use strict";
+const path=require('path'),{chromium}=require('C:/Users/michb/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const dir=path.resolve(__dirname,'../data/care-episodes/brushing-shot-close-review-v3');
+(async()=>{const b=await chromium.launch({headless:true,executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'});try{const p=await b.newPage({viewport:{width:1200,height:1250},deviceScaleFactor:1});await p.goto('file:///'+path.join(dir,'review.html').replaceAll('\\','/'));await p.waitForFunction(()=>[...document.images].every(i=>i.complete&&i.naturalWidth===941));await p.screenshot({path:path.join(dir,'storyboard-path-preview.png')});console.log('Storyboard loaded; exact source images rendered with static review path. No motion or device preview.');}finally{await b.close();}})();

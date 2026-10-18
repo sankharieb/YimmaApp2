@@ -1,0 +1,10 @@
+# Isolated Intel XPU ControlNet qualification environment only.
+# This file records package versions observed in .venv-yimma-control-probe.
+accelerate==1.14.0
+diffusers==0.40.0
+huggingface_hub==1.28.0
+psutil==7.2.2
+safetensors==0.8.0
+torch==2.13.0+xpu
+torchvision==0.28.0+xpu
+transformers==5.15.1

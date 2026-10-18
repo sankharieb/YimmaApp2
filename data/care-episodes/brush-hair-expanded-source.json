@@ -1,0 +1,322 @@
+{
+  "contentId": "brush_hair_moon_garden_expanded_v1",
+  "contentVersion": 1,
+  "title": "Yimma and [Name]: Getting Ready for the Moon Garden",
+  "source": "User handoff, canonical expanded authoring source",
+  "sourceSha256": "acea14f2db49c9fdd6639e5eff48374ab43ee0e291903cb43282fd5e2e0c9481",
+  "estimatedRuntime": "Approximately 4–5 minutes; actual narration, demonstrations and profile pauses govern duration.",
+  "preamble": "Title:\nYimma and [Name]: Getting Ready for the Moon Garden\n\nEstimated duration:\nApproximately 4–5 minutes, subject to actual narration, demonstration\nlength and profile-specific pauses.\n\nCharacters:\nYimma, the illustrated friend [Name], and a familiar helper when needed.\n\nRoutine scope:\nThis example shows caregiver-approved brushing to gently detangle loose\nhair. Tool, preparation, hair condition, stroke path and assistance must\nmatch the selected learner’s confirmed routine.\n“Brush down” is not a universal instruction.\nAssistance involving touch must visibly follow permission before contact.",
+  "scenes": [
+    {
+      "sceneId": "expanded_01",
+      "order": 1,
+      "title": "A LITTLE PASSENGER",
+      "authoring": "Visual:\nBlue ocean outside the spaceship. Yimma carries a seed pot toward the open\nhatch. [Name] waits beside the ramp, hair tousled from the breeze.\n\nYimma:\n“Hello, [Name]. Our little seed is going to the moon garden.”\n\nYimma looks at the pot and spaceship.\n\nYimma:\n“A big trip for a little seed.”\n\nThe pot tips slightly. Yimma catches it and settles it into its blue box.\n\nYimma:\n“There. A snug place to ride.”",
+      "dialogue": [
+        {
+          "speaker": "Yimma",
+          "text": "Hello, [Name]. Our little seed is going to the moon garden.",
+          "variant": "both"
+        },
+        {
+          "speaker": "Yimma",
+          "text": "A big trip for a little seed.",
+          "variant": "both"
+        },
+        {
+          "speaker": "Yimma",
+          "text": "There. A snug place to ride.",
+          "variant": "both"
+        }
+      ]
+    },
+    {
+      "sceneId": "expanded_02",
+      "order": 2,
+      "title": "GETTING COMFORTABLE",
+      "authoring": "Visual:\nInside the ship, the friend notices their hair in the mirror.\nA brush rests nearby. The pretend helmet stays on the counter.\n\nYimma:\n“Our seed is ready. Let’s get comfortable, too.”\n\nThe friend touches a loose section of hair.\n\nFriend:\n“My hair has a knot.”\n\nYimma:\n“We can take our time. The spaceship can wait.”\n\nYimma moves beside the friend without reaching toward their head.",
+      "dialogue": [
+        {
+          "speaker": "Yimma",
+          "text": "Our seed is ready. Let’s get comfortable, too.",
+          "variant": "both"
+        },
+        {
+          "speaker": "Friend",
+          "text": "My hair has a knot.",
+          "variant": "both"
+        },
+        {
+          "speaker": "Yimma",
+          "text": "We can take our time. The spaceship can wait.",
+          "variant": "both"
+        }
+      ]
+    },
+    {
+      "sceneId": "expanded_03",
+      "order": 3,
+      "title": "WHY WE BRUSH",
+      "authoring": "Visual:\nShow the friend’s face and hair without exaggerated bad-hair effects or\nappearance shaming.\n\nYimma:\n“Brushing can help untangle our hair and arrange it how we like.”\n\nYimma:\n“Gently. We don’t need to pull.”\n\nQuiet moment:\nLet the friend look at the brush before continuing.",
+      "dialogue": [
+        {
+          "speaker": "Yimma",
+          "text": "Brushing can help untangle our hair and arrange it how we like.",
+          "variant": "both"
+        },
+        {
+          "speaker": "Yimma",
+          "text": "Gently. We don’t need to pull.",
+          "variant": "both"
+        }
+      ]
+    },
+    {
+      "sceneId": "expanded_04",
+      "order": 4,
+      "title": "MEET THE BRUSH",
+      "authoring": "Visual:\nYimma lifts the whole brush into view, then a close-up shows its parts.\n\nYimma:\n“Here’s our hairbrush.”\n\nYimma points to the handle.\n\nYimma:\n“This is the handle. It’s the part we hold.”\n\nTurn the brush to show the bristles.\n\nYimma:\n“These are the bristles. They help untangle the hair.”\n\nOptional-participation line:\n“If your brush is nearby, you can look at its handle.”\n\nWatching-only line:\n“Here is the handle again.”\n\nQuiet interval:\nApproximately eight seconds, adapted to the profile.\nNo required answer or tap.",
+      "dialogue": [
+        {
+          "speaker": "Yimma",
+          "text": "Here’s our hairbrush.",
+          "variant": "both"
+        },
+        {
+          "speaker": "Yimma",
+          "text": "This is the handle. It’s the part we hold.",
+          "variant": "both"
+        },
+        {
+          "speaker": "Yimma",
+          "text": "These are the bristles. They help untangle the hair.",
+          "variant": "both"
+        },
+        {
+          "speaker": "Yimma",
+          "text": "If your brush is nearby, you can look at its handle.",
+          "variant": "optional_brush"
+        },
+        {
+          "speaker": "Yimma",
+          "text": "Here is the handle again.",
+          "variant": "watch_only"
+        }
+      ]
+    },
+    {
+      "sceneId": "expanded_05",
+      "order": 5,
+      "title": "THE HANDOFF",
+      "authoring": "Visual:\nYimma offers the handle toward the friend. Both hands and the brush remain\nvisible throughout the transfer.\n\nYimma:\n“Would you like to hold it?”\n\nFriend:\n“Yes.”\n\nThe friend takes the handle. Yimma releases only after the friend has it.\n\nYimma:\n“Wrap your fingers around the handle. Let your thumb rest around it, too.”\n\nClose-up:\nComfortable grip, connected wrist and arm, bristles oriented toward hair.\n\nYimma:\n“A steady hold. Your hand can stay comfortable.”\n\nQuiet moment:\nHold the close-up without additional instructions.",
+      "dialogue": [
+        {
+          "speaker": "Yimma",
+          "text": "Would you like to hold it?",
+          "variant": "both"
+        },
+        {
+          "speaker": "Friend",
+          "text": "Yes.",
+          "variant": "both"
+        },
+        {
+          "speaker": "Yimma",
+          "text": "Wrap your fingers around the handle. Let your thumb rest around it, too.",
+          "variant": "both"
+        },
+        {
+          "speaker": "Yimma",
+          "text": "A steady hold. Your hand can stay comfortable.",
+          "variant": "both"
+        }
+      ]
+    },
+    {
+      "sceneId": "expanded_06",
+      "order": 6,
+      "title": "WATCH ONE GENTLE MOVEMENT",
+      "authoring": "Visual:\nA familiar helper joins the friend at the mirror.\n\nYimma:\n“Would you like some help with the knot?”\n\nFriend:\n“Help, please.”\n\nThe helper waits for agreement before touching the friend’s hair.\n\nFor this example:\nThe helper supports a small section above its ends.\nThe friend places the bristles into the lower part of that section and\nmakes a short gentle pass toward the ends.\n\nYimma:\n“We’ll begin near the ends of this little section.”\n\nShow one complete movement without narration.\nRepeat the same movement with a short cue.\n\nYimma:\n“Bristles into the hair. Gently toward the ends.”\n\nMedia requirement:\nActual continuous motion, showing grip, bristles, contact and stroke path\nin one uninterrupted shot. Before/after stills are insufficient.",
+      "dialogue": [
+        {
+          "speaker": "Yimma",
+          "text": "Would you like some help with the knot?",
+          "variant": "both"
+        },
+        {
+          "speaker": "Friend",
+          "text": "Help, please.",
+          "variant": "both"
+        },
+        {
+          "speaker": "Yimma",
+          "text": "We’ll begin near the ends of this little section.",
+          "variant": "both"
+        },
+        {
+          "speaker": "Yimma",
+          "text": "Bristles into the hair. Gently toward the ends.",
+          "variant": "both"
+        }
+      ]
+    },
+    {
+      "sceneId": "expanded_07",
+      "order": 7,
+      "title": "THE BRUSH MEETS A TANGLE",
+      "authoring": "Visual:\nThe brush stops moving easily. The friend immediately stops their hand.\nNo forceful pulling or exaggerated pain.\n\nFriend:\n“It’s stuck.”\n\nYimma:\n“Pause. No pulling.”\n\nThe friend lowers the brush clear of the hair.\n\nYimma:\n“You can ask for help. You can take a break.”\n\nFriend:\n“Help, please.”\n\nVisual:\nShow the helper supporting the section and gently helping through the\nends using the confirmed routine.\nDo not cut directly to smooth hair and omit the assistance.\n\nYimma:\n“Little movements. We can stop whenever we need.”\n\nBrief story beat:\nThe seed sits safely in its box. Nothing is rushing them.",
+      "dialogue": [
+        {
+          "speaker": "Friend",
+          "text": "It’s stuck.",
+          "variant": "both"
+        },
+        {
+          "speaker": "Yimma",
+          "text": "Pause. No pulling.",
+          "variant": "both"
+        },
+        {
+          "speaker": "Yimma",
+          "text": "You can ask for help. You can take a break.",
+          "variant": "both"
+        },
+        {
+          "speaker": "Friend",
+          "text": "Help, please.",
+          "variant": "both"
+        },
+        {
+          "speaker": "Yimma",
+          "text": "Little movements. We can stop whenever we need.",
+          "variant": "both"
+        }
+      ]
+    },
+    {
+      "sceneId": "expanded_08",
+      "order": 8,
+      "title": "ANOTHER SMALL SECTION",
+      "authoring": "Visual:\nStay on the same camera side.\nContinue through the section, moving the starting point higher only once\nthe lower part is untangled.\n\nYimma:\n“That part is easier now. We can start a little higher.”\n\nShow a gentle pass toward the ends.\n\nYimma:\n“Then another small section.”\n\nQuiet demonstration:\nLet the learner watch without continuous narration.\n\nThe friend relaxes their shoulders.\n\nFriend:\n“That feels better.”\n\nThis describes the fictional friend only, not the watching learner.",
+      "dialogue": [
+        {
+          "speaker": "Yimma",
+          "text": "That part is easier now. We can start a little higher.",
+          "variant": "both"
+        },
+        {
+          "speaker": "Yimma",
+          "text": "Then another small section.",
+          "variant": "both"
+        },
+        {
+          "speaker": "Friend",
+          "text": "That feels better.",
+          "variant": "both"
+        }
+      ]
+    },
+    {
+      "sceneId": "expanded_09",
+      "order": 9,
+      "title": "WE CAN TRY TOGETHER",
+      "authoring": "Visual:\nYimma gently faces the viewer. The friend’s brush is at rest.\nThe helper remains nearby.\n\nOptional-participation variant:\n\nYimma:\n“If you want, you can hold your brush.”\n\nPause.\n\nYimma:\n“Your helper can help you try one gentle movement. Or you can watch us.”\n\nAllow approximately 10–15 seconds of quiet, adapted to the profile.\nThe fictional friend demonstrates once more slowly.\n\nWatching-only variant:\n\nYimma:\n“You can watch us. There is no need to try.”\n\nAllow profile-appropriate quiet observation.\nThe fictional friend demonstrates once more slowly.\n\nBoth variants:\nNo countdown, repeated demand, success sound or automatic praise.\nContinue the story regardless of response.",
+      "dialogue": [
+        {
+          "speaker": "Yimma",
+          "text": "If you want, you can hold your brush.",
+          "variant": "optional_brush"
+        },
+        {
+          "speaker": "Yimma",
+          "text": "Your helper can help you try one gentle movement. Or you can watch us.",
+          "variant": "optional_brush"
+        },
+        {
+          "speaker": "Yimma",
+          "text": "You can watch us. There is no need to try.",
+          "variant": "watch_only"
+        }
+      ]
+    },
+    {
+      "sceneId": "expanded_10",
+      "order": 10,
+      "title": "READY IN OUR OWN WAY",
+      "authoring": "Visual:\nThe friend looks in the mirror. Hair is arranged comfortably, without a\ndramatic beauty makeover.\n\nYimma:\n“How does your hair feel?”\n\nFriend:\n“Comfortable.”\n\nYimma:\n“Is it how you like it?”\n\nThe friend nods.\n\nYimma:\n“Then our brush can rest here.”\n\nThe friend puts the brush beside the mirror.\n\nYimma:\n“Our friend showed how to hold the handle, move gently, and stop for help.”\n\nRecap refers to the modeled actions, never assumed viewer performance.\nNo quiz.",
+      "dialogue": [
+        {
+          "speaker": "Yimma",
+          "text": "How does your hair feel?",
+          "variant": "both"
+        },
+        {
+          "speaker": "Friend",
+          "text": "Comfortable.",
+          "variant": "both"
+        },
+        {
+          "speaker": "Yimma",
+          "text": "Is it how you like it?",
+          "variant": "both"
+        },
+        {
+          "speaker": "Yimma",
+          "text": "Then our brush can rest here.",
+          "variant": "both"
+        },
+        {
+          "speaker": "Yimma",
+          "text": "Our friend showed how to hold the handle, move gently, and stop for help.",
+          "variant": "both"
+        }
+      ]
+    },
+    {
+      "sceneId": "expanded_11",
+      "order": 11,
+      "title": "THE DELIVERY",
+      "authoring": "Visual:\nThe friend settles into the spaceship. The seed remains secure.\nYimma checks the box and smiles.\n\nYimma:\n“Our little passenger is ready.”\n\nThe ship travels smoothly toward the blue moon garden.\n\nFriend:\n“A place for the seed?”\n\nYimma:\n“Right here.”\n\nYimma plants the seed. A tiny leaf appears.\n\nYimma:\n“A little leaf opens in our pretend story.”\n\nTravel, planting and the leaf are distinct visible events.\nDelivery occurs regardless of learner participation.",
+      "dialogue": [
+        {
+          "speaker": "Yimma",
+          "text": "Our little passenger is ready.",
+          "variant": "both"
+        },
+        {
+          "speaker": "Friend",
+          "text": "A place for the seed?",
+          "variant": "both"
+        },
+        {
+          "speaker": "Yimma",
+          "text": "Right here.",
+          "variant": "both"
+        },
+        {
+          "speaker": "Yimma",
+          "text": "A little leaf opens in our pretend story.",
+          "variant": "both"
+        }
+      ]
+    },
+    {
+      "sceneId": "expanded_12",
+      "order": 12,
+      "title": "A QUIET REST",
+      "authoring": "Visual:\nYimma and the friend rest beside the garden. The ship is parked behind\nthem. The little leaf moves gently.\n\nYimma:\n“We took our time. We helped each other.”\n\nQuiet pause.\n\nYimma:\n“Now we can rest.”\n\nHold the peaceful ending.\nOffer Watch again and My stories.\nDo not automatically open caregiver management or observations.",
+      "dialogue": [
+        {
+          "speaker": "Yimma",
+          "text": "We took our time. We helped each other.",
+          "variant": "both"
+        },
+        {
+          "speaker": "Yimma",
+          "text": "Now we can rest.",
+          "variant": "both"
+        }
+      ]
+    }
+  ]
+}

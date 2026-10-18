@@ -1,0 +1,11 @@
+export type ConceptNodeType = "CONCEPT" | "DISCRIMINATION" | "ASSOCIATION" | "LOCATION" | "ACTION" | "SEQUENCE" | "PROCEDURE" | "RECALL" | "APPLICATION" | "REASONING" | "JUDGMENT" | "COMMUNICATION" | "SOCIAL_SKILL";
+export type NodeLearnerStatus = "UNASSESSED" | "BLOCKED" | "DEVELOPING" | "ESTABLISHED" | "INDEPENDENTLY_DEMONSTRATED";
+export declare function buildBrushHairConceptGraph(): Readonly<Record<string, unknown>>;
+export declare function buildBasicAdditionConceptGraph(): Readonly<Record<string, unknown>>;
+export declare function buildAlgebraConceptGraph(): Readonly<Record<string, unknown>>;
+export declare function buildJobInterviewConceptGraph(): Readonly<Record<string, unknown>>;
+export declare function buildRelationshipConceptGraph(): Readonly<Record<string, unknown>>;
+export declare function validateConceptGraph(graph: unknown): { valid: boolean; errors: Array<Record<string, unknown>>; value: unknown };
+export declare function deriveNodeLearnerStates(input: Record<string, unknown>): ReadonlyArray<Readonly<Record<string, unknown>>>;
+export declare function recommendConceptTarget(input: Record<string, unknown>): Readonly<Record<string, unknown>>;
+export declare function summarizeParentGoal(input: Record<string, unknown>): Readonly<Record<string, unknown>>;

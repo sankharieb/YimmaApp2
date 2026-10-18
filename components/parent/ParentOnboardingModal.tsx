@@ -20,37 +20,37 @@ const SLIDES = [
   {
     title: "For parents & guardians",
     body:
-      "Yimma was built for the moments you can’t always be there.\n\n" +
-      "It’s a gentle companion that helps kids express feelings, build routines, and feel supported—one small step at a time.",
+      "Yimma was built for the moments you can't always be there.\n\n" +
+      "It's a gentle companion that helps kids express feelings, build routines, and feel supported, one small step at a time.",
   },
   {
-    title: "“When I’m gone, who looks after him?”",
+    title: '"When I\'m gone, who looks after him?"',
     body:
       "That question is the heart of Yimma.\n\n" +
-      "We’re building an AI-guided support system that helps children with unique needs navigate daily life with calm, structure, and confidence.",
+      "We're building an AI-guided support system that helps children with unique needs navigate daily life with calm, structure, and confidence.",
   },
   {
     title: "What your child can do here",
     bullets: [
-      "Create & animate drawings to express ideas",
+      "Create and animate drawings to express ideas",
       "Explore emotions with Emotion Mirror (Beta)",
       "Calm down with a simple sensory mode",
       "Practice routines through guided prompts (coming next)",
     ],
   },
   {
-    title: "Your child’s safety matters",
+    title: "Your child's safety matters",
     bullets: [
       "No ads. No social feed. No public chat.",
-      "We don’t sell personal data—ever.",
-      "You stay in control of what’s used on the device.",
+      "We don't sell personal data, ever.",
+      "You stay in control of what's used on the device.",
     ],
   },
   {
     title: "About the camera",
     body:
       "The camera is used only for Emotion Mirror.\n\n" +
-      "You can choose not to use it and still enjoy Yimma’s creative and calming features.",
+      "You can choose not to use it and still enjoy Yimma's creative and calming features.",
   },
 ];
 
@@ -90,14 +90,13 @@ export default function ParentOnboardingModal({
               <View style={{ marginTop: 10 }}>
                 {slide.bullets.map((b, i) => (
                   <View key={i} style={styles.bulletRow}>
-                    <Text style={styles.bulletDot}>•</Text>
+                    <Text style={styles.bulletDot}>�</Text>
                     <Text style={styles.bulletText}>{b}</Text>
                   </View>
                 ))}
               </View>
             ) : null}
 
-            {/* ✅ Child Safety & Privacy (launch readiness / reviewer-friendly) */}
             <View style={styles.safetyCard}>
               <Text style={styles.safetyTitle}>Child Safety & Privacy</Text>
               <Text style={styles.safetyText}>
@@ -202,8 +201,6 @@ const styles = StyleSheet.create({
     lineHeight: 21,
     opacity: 0.9,
   },
-
-  // ✅ Safety copy styles
   safetyCard: {
     marginTop: 14,
     padding: 14,
@@ -224,7 +221,6 @@ const styles = StyleSheet.create({
     color: "#374151",
     lineHeight: 20,
   },
-
   linksRow: {
     flexDirection: "row",
     gap: 12,

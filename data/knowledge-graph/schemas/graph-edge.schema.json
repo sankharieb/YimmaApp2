@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yimma.dev/schemas/graph-edge.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "fromNodeId",
+    "toNodeId",
+    "relationshipType",
+    "strength",
+    "status",
+    "rationale",
+    "metadata"
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "fromNodeId": { "type": "string", "minLength": 1 },
+    "toNodeId": { "type": "string", "minLength": 1 },
+    "relationshipType": { "type": "string", "minLength": 1 },
+    "strength": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "unknown"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "deprecated", "draft"]
+    },
+    "rationale": { "type": "string", "minLength": 1 },
+    "metadata": { "type": "object" },
+    "migrationNote": { "type": "string" },
+    "deprecatedAt": { "type": "string" }
+  }
+}

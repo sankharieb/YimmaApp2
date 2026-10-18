@@ -8,8 +8,9 @@ import {
   View,
 } from "react-native";
 
-// ‚≠ê Add this to connect about page to Yimma Brain
-import { emitEvent } from "@data/events";
+// ? Add this to connect about page to Yimma Brain
+import { emitEvent } from "@domain/events";
+
 
 
 export default function About() {
@@ -37,20 +38,20 @@ export default function About() {
 
       <View style={styles.card}>
         <Text style={styles.h}>How Yimma Works</Text>
-        <Text style={styles.p}>‚Ä¢ Emotion Mirror: gentle reflection and self-awareness</Text>
-        <Text style={styles.p}>‚Ä¢ Speech Coach: practice words and sounds with audio prompts</Text>
-        <Text style={styles.p}>‚Ä¢ Safe Chat: supervised, filtered messaging</Text>
-        <Text style={styles.p}>‚Ä¢ Sensory Room: calming visual modes (breathe, colors, rain)</Text>
-        <Text style={styles.p}>‚Ä¢ Life Skills: practice plans with AI ‚ÄúToday‚Äôs Plan‚Äù and weekly tuning</Text>
-        <Text style={styles.p}>‚Ä¢ Insights: caregiver dashboard for progress and next steps</Text>
+        <Text style={styles.p}>ï Emotion Mirror: gentle reflection and self-awareness</Text>
+        <Text style={styles.p}>ï Speech Coach: practice words and sounds with audio prompts</Text>
+        <Text style={styles.p}>ï Safe Chat: supervised, filtered messaging</Text>
+        <Text style={styles.p}>ï Sensory Room: calming visual modes (breathe, colors, rain)</Text>
+        <Text style={styles.p}>ï Life Skills: practice plans with AI ìTodayís Planî and weekly tuning</Text>
+        <Text style={styles.p}>ï Insights: caregiver dashboard for progress and next steps</Text>
       </View>
 
       <View style={styles.card}>
         <Text style={styles.h}>What Makes Yimma Different</Text>
         <Text style={styles.p}>
-          ‚Ä¢ On-device adaptive coaching (explainable suggestions){"\n"}
-          ‚Ä¢ Simple, encouraging UI that reduces cognitive load{"\n"}
-          ‚Ä¢ Designed with caregivers in mind ‚Äî progress you can show
+          ï On-device adaptive coaching (explainable suggestions){"\n"}
+          ï Simple, encouraging UI that reduces cognitive load{"\n"}
+          ï Designed with caregivers in mind ó progress you can show
         </Text>
       </View>
 
@@ -63,13 +64,13 @@ export default function About() {
 
       <View style={styles.card}>
         <Text style={styles.h}>Contact</Text>
-        <Text style={styles.p}>BeitElevate LLC ‚Äî Fresno, CA</Text>
+        <Text style={styles.p}>BeitElevate LLC ó Fresno, CA</Text>
         <TouchableOpacity onPress={() => Linking.openURL("mailto:micheldm78@yahoo.com")}>
           <Text style={[styles.p, styles.link]}>micheldm78@yahoo.com</Text>
         </TouchableOpacity>
       </View>
 
-      <Text style={styles.footer}>¬© {new Date().getFullYear()} Yimma by BeitElevate</Text>
+      <Text style={styles.footer}>© {new Date().getFullYear()} Yimma by BeitElevate</Text>
     </ScrollView>
   );
 }

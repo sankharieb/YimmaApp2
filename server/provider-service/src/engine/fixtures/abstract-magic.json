@@ -1,0 +1,15 @@
+{
+  "target": "generated_clip",
+  "subjectLabel": "abstract_magic",
+  "input": {
+    "drawing": {
+      "signature": "abstract-magic-preview",
+      "subjectGuess": "abstract_magic",
+      "recognizedSubjects": ["abstract_magic"],
+      "strokes": [
+        { "color": "#4338ca", "width": 8, "path": [[0.18, 0.28], [0.44, 0.52], [0.2, 0.76], [0.54, 0.36], [0.84, 0.64]] },
+        { "color": "#7c3aed", "width": 7, "path": [[0.26, 0.2], [0.66, 0.2], [0.66, 0.62], [0.26, 0.62], [0.26, 0.2]] }
+      ]
+    }
+  }
+}

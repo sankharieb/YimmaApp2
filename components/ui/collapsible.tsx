@@ -1,51 +1,48 @@
-import { PropsWithChildren, useState } from 'react';
-import { StyleSheet, TouchableOpacity } from 'react-native';
+// components/ui/collapsible.tsx
+import React, { useMemo, useState } from "react";
+import { Pressable, StyleSheet, Text, View, ViewStyle } from "react-native";
 
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+type Props = {
+  title: string;
+  children: React.ReactNode;
+  defaultOpen?: boolean;
+  style?: ViewStyle;
+};
 
-export function Collapsible({ children, title }: PropsWithChildren & { title: string }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const theme = useColorScheme() ?? 'light';
+export function Collapsible({ title, children, defaultOpen = false, style }: Props) {
+  const [open, setOpen] = useState(defaultOpen);
+
+  const icon = useMemo(() => (open ? "▾" : "▸"), [open]);
 
   return (
-    <ThemedView>
-      <TouchableOpacity
-        style={styles.heading}
-        onPress={() => setIsOpen((value) => !value)}
-        activeOpacity={0.8}>
-        <IconSymbol
-          name="chevron.right"
-          size={18}
-          weight="medium"
-          color={theme === 'light' ? Colors.light.icon : Colors.dark.icon}
-          style={{ transform: [{ rotate: isOpen ? '90deg' : '0deg' }] }}
-        />
+    <View style={[styles.card, style]}>
+      <Pressable onPress={() => setOpen((v) => !v)} style={styles.header}>
+        <Text style={styles.icon}>{icon}</Text>
+        <Text style={styles.title}>{title}</Text>
+      </Pressable>
 
-        <ThemedText type="defaultSemiBold">{title}</ThemedText>
-      </TouchableOpacity>
-      {isOpen && <ThemedView style={styles.content}>{children}</ThemedView>}
-    </ThemedView>
+      {open && <View style={styles.body}>{children}</View>}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  heading: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
+  card: {
+    borderWidth: 1,
+    borderColor: "#E5E7EB",
+    borderRadius: 12,
+    backgroundColor: "#fff",
+    overflow: "hidden",
   },
-  content: {
-    marginTop: 6,
-    marginLeft: 24,
+  header: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 12,
+    backgroundColor: "#F9FAFB",
   },
+  icon: { fontSize: 16, fontWeight: "900", color: "#111827", width: 18, textAlign: "center" },
+  title: { fontSize: 14, fontWeight: "900", color: "#111827" },
+  body: { padding: 12 },
 });
-
-
-
-
-
-

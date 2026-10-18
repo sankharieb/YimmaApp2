@@ -1,21 +1,6 @@
-import { useThemeColor } from '@hooks/use-theme-color';
-import { View, type ViewProps } from 'react-native';
+﻿// components/ui/themed-view.tsx
+import { View, type ViewProps } from "react-native";
 
-export type ThemedViewProps = ViewProps & {
-  lightColor?: string;
-  darkColor?: string;
-  backgroundRole?: 'background' | 'card';
-};
-
-export function ThemedView({ style, lightColor, darkColor, backgroundRole = 'background', ...rest }: ThemedViewProps) {
-  const backgroundColor = useThemeColor({ light: lightColor, dark: darkColor }, backgroundRole);
-  return <View {...rest} style={[{ backgroundColor }, style]} />;
+export function ThemedView(props: ViewProps) {
+  return <View {...props} />;
 }
-
-export default ThemedView;
-
-
-
-
-
-

@@ -1,0 +1,1004 @@
+{
+  "captureSource": "Motorola AsyncStorage synthetic namespace; read-only extraction",
+  "capturedAt": "2026-09-28T03:06:51.561Z",
+  "approval": {
+    "versionId": "episode_mukni0s6_7_l9amsz",
+    "approvedBy": "caregiver",
+    "approvedAt": "2026-09-28T02:53:23.520Z",
+    "scope": "rough_still_preview_only",
+    "snapshot": {
+      "schemaVersion": 1,
+      "compositionMode": "deterministic_local_fixture",
+      "skillId": "brush_hair",
+      "learnerId": "synthetic-care-b",
+      "goalId": "goal_muklq6hz_3_2y2yq4",
+      "originalGoal": "Help my child become more comfortable and independent with brushing their hair.",
+      "profileRevision": 1,
+      "profileSnapshot": {
+        "id": "synthetic-care-b",
+        "name": "Fixture B — Familiar skill, routine reminders",
+        "synthetic": true,
+        "revision": 1,
+        "updatedAt": "2026-09-28T01:54:40.750Z",
+        "facts": {
+          "communication": {
+            "value": "conversational",
+            "status": "caregiver_confirmed",
+            "source": "synthetic_caregiver_fixture",
+            "date": "2026-09-28T01:54:40.750Z"
+          },
+          "language": {
+            "value": "en-US",
+            "status": "caregiver_confirmed",
+            "source": "synthetic_caregiver_fixture",
+            "date": "2026-09-28T01:54:40.750Z"
+          },
+          "interests": {
+            "value": "pretend space adventures",
+            "status": "caregiver_confirmed",
+            "source": "synthetic_caregiver_fixture",
+            "date": "2026-09-28T01:54:40.750Z"
+          },
+          "routines": {
+            "value": "familiar brushing routine",
+            "status": "caregiver_confirmed",
+            "source": "synthetic_caregiver_fixture",
+            "date": "2026-09-28T01:54:40.750Z"
+          },
+          "sensory": {
+            "value": "comfortable",
+            "status": "caregiver_confirmed",
+            "source": "synthetic_caregiver_fixture",
+            "date": "2026-09-28T01:54:40.750Z"
+          },
+          "support": {
+            "value": "verbal_reminders",
+            "status": "caregiver_confirmed",
+            "source": "synthetic_caregiver_fixture",
+            "date": "2026-09-28T01:54:40.750Z"
+          },
+          "participation": {
+            "value": "demonstrate",
+            "status": "caregiver_confirmed",
+            "source": "synthetic_caregiver_fixture",
+            "date": "2026-09-28T01:54:40.750Z"
+          },
+          "breakSignal": {
+            "value": null,
+            "status": "unknown",
+            "source": "synthetic_caregiver_fixture",
+            "date": "2026-09-28T01:54:40.750Z"
+          }
+        },
+        "unknowns": [
+          "Independent routine initiation",
+          "Retention",
+          "Transfer to another setting"
+        ]
+      },
+      "observationIds": [
+        "observation_muklsaw9_6_34c3g1",
+        "observation_muknhg13_4_vdkmef"
+      ],
+      "observationHistory": [
+        {
+          "id": "observation_muklsaw9_6_34c3g1",
+          "learnerId": "synthetic-care-b",
+          "versionId": "episode_muklq6i0_4_oltuod",
+          "experienceId": "experience_muklqark_5_6ngneb",
+          "skillId": "brush_hair",
+          "timestamp": "2026-09-28T02:03:16.137Z",
+          "source": "synthetic_caregiver_report",
+          "context": "Familiar hair-brushing routine",
+          "note": "Picked up the brush after one reminder and made three gentle strokes. Asked for help with a tangle.",
+          "support": "One verbal reminder; caregiver help requested for a tangle.",
+          "independentAction": "",
+          "watchedOnly": null,
+          "watched": true,
+          "attempted": true,
+          "imitated": null,
+          "discomfort": null,
+          "breakTaken": null,
+          "deviceObservedPhysicalPerformance": false,
+          "masteryEligible": false,
+          "legacyDiscomfortOrDifficulty": false,
+          "uncertainty": "Legacy unchecked/false values are unknown. A checked discomfort-or-difficulty box does not distinguish those meanings. Original record retained."
+        },
+        {
+          "id": "observation_muknhg13_4_vdkmef",
+          "learnerId": "synthetic-care-b",
+          "versionId": "episode_muknd8h7_2_tw6bpk",
+          "experienceId": "experience_mukndcxj_3_va0b7n",
+          "skillId": "brush_hair",
+          "timestamp": "2026-09-28T02:50:48.807Z",
+          "source": "synthetic_caregiver_report",
+          "context": "Hair-brushing practice",
+          "note": "",
+          "support": "",
+          "independentAction": "",
+          "observationSchemaVersion": 2,
+          "watchedOnly": null,
+          "watched": null,
+          "attempted": null,
+          "imitated": null,
+          "discomfort": null,
+          "breakTaken": true,
+          "deviceObservedPhysicalPerformance": false,
+          "masteryEligible": false,
+          "legacyDiscomfortOrDifficulty": false,
+          "uncertainty": "Unreported signals remain unknown."
+        }
+      ],
+      "participationMode": "optional_brush",
+      "revisionScope": "This goal's subsequent drafts only; profile preferences are unchanged.",
+      "title": "Yimma’s moon-garden delivery",
+      "status": "draft",
+      "unavailableReason": null,
+      "adaptations": [
+        {
+          "change": "Use conversational getting-ready dialogue; omit elementary object labeling.",
+          "profileFacts": [
+            {
+              "key": "communication",
+              "value": "conversational",
+              "status": "caregiver_confirmed",
+              "source": "synthetic_caregiver_fixture",
+              "date": "2026-09-28T01:54:40.750Z"
+            }
+          ],
+          "observationIds": [],
+          "observations": []
+        },
+        {
+          "change": "Use a space pretend setting without changing the brushing action.",
+          "profileFacts": [
+            {
+              "key": "interests",
+              "value": "pretend space adventures",
+              "status": "caregiver_confirmed",
+              "source": "synthetic_caregiver_fixture",
+              "date": "2026-09-28T01:54:40.750Z"
+            }
+          ],
+          "observationIds": [],
+          "observations": []
+        },
+        {
+          "change": "A break was reported. Rest remains available; a break alone does not imply discomfort or change contact expectations.",
+          "profileFacts": [],
+          "observationIds": [
+            "observation_muknhg13_4_vdkmef"
+          ],
+          "observations": [
+            {
+              "id": "observation_muknhg13_4_vdkmef",
+              "source": "synthetic_caregiver_report",
+              "date": "2026-09-28T02:50:48.807Z",
+              "discomfort": null,
+              "breakTaken": true
+            }
+          ]
+        },
+        {
+          "change": "Caregiver reported an attempt with support; allow more time before the first invitation, while retaining help. This does not establish independent initiation.",
+          "profileFacts": [
+            {
+              "key": "support",
+              "value": "verbal_reminders",
+              "status": "caregiver_confirmed",
+              "source": "synthetic_caregiver_fixture",
+              "date": "2026-09-28T01:54:40.750Z"
+            }
+          ],
+          "observationIds": [
+            "observation_muklsaw9_6_34c3g1"
+          ],
+          "observations": [
+            {
+              "id": "observation_muklsaw9_6_34c3g1",
+              "source": "synthetic_caregiver_report",
+              "date": "2026-09-28T02:03:16.137Z",
+              "discomfort": null,
+              "breakTaken": null
+            }
+          ]
+        },
+        {
+          "change": "Caregiver requested four extra seconds of quiet per scene.",
+          "profileFacts": [],
+          "observationIds": [],
+          "observations": []
+        }
+      ],
+      "revisionRequest": {
+        "dialogueOverrides": {},
+        "note": "",
+        "moreQuiet": true,
+        "watchOnly": false,
+        "watchOnlyDialogueReviewed": false
+      },
+      "mediaLimitations": [
+        "Rough narrated still-image preview, not animation or a completed brushing demonstration.",
+        "Planned human-hair demonstration is unresolved. Canonical Yimma frills are not human hair."
+      ],
+      "unknowns": [
+        "breakSignal: not caregiver-confirmed",
+        "Physical performance is not device-observed",
+        "Independent routine initiation, retention and transfer remain unknown"
+      ],
+      "scenes": [
+        {
+          "sceneId": "welcome",
+          "order": 1,
+          "beatId": "WELCOME",
+          "dialogue": "Yimma is taking a seed to a pretend moon garden. The little spaceship is packed.",
+          "yimmaAction": "Yimma is taking a seed to a pretend moon garden. The little spaceship is packed.",
+          "demonstrationDirection": "Storyboard only: existing stills do not yet depict or animate these events.",
+          "optionalParticipation": null,
+          "media": "yimma",
+          "mediaStatus": "existing_still_rough_preview",
+          "processingPauseMs": 7000,
+          "durationMs": 13700,
+          "timingBasis": "estimated speech plus quiet; actual scene advance waits for TTS completion",
+          "narration": {
+            "narratorIdentity": "yimma",
+            "text": "Yimma is taking a seed to a pretend moon garden. The little spaceship is packed.",
+            "language": "en-US",
+            "source": "care_episode_local_fixture",
+            "delivery": {
+              "rate": 0.96,
+              "pitch": 1
+            }
+          },
+          "camera": {
+            "intent": "hold"
+          },
+          "transition": {
+            "durationMs": 200
+          }
+        },
+        {
+          "sceneId": "watch",
+          "order": 2,
+          "beatId": "WATCH",
+          "dialogue": "There is time to get ready. Watching is fine. Help is here if you want it.",
+          "yimmaAction": "Yimma leaves time before continuing the adventure.",
+          "demonstrationDirection": "Storyboard only: existing stills do not yet depict or animate these events.",
+          "optionalParticipation": "Optional self-initiation; no response required.",
+          "media": "yimma",
+          "mediaStatus": "existing_still_rough_preview",
+          "processingPauseMs": 16000,
+          "durationMs": 23100,
+          "timingBasis": "estimated speech plus quiet; actual scene advance waits for TTS completion",
+          "narration": {
+            "narratorIdentity": "yimma",
+            "text": "There is time to get ready. Watching is fine. Help is here if you want it.",
+            "language": "en-US",
+            "source": "care_episode_local_fixture",
+            "delivery": {
+              "rate": 0.96,
+              "pitch": 1
+            }
+          },
+          "camera": {
+            "intent": "hold"
+          },
+          "transition": {
+            "durationMs": 200
+          }
+        },
+        {
+          "sceneId": "event",
+          "order": 3,
+          "beatId": "EVENT",
+          "dialogue": "The seed pot rolls! Yimma puts it in a snug box. Now it can travel safely.",
+          "yimmaAction": "The seed pot rolls! Yimma puts it in a snug box. Now it can travel safely.",
+          "demonstrationDirection": "Storyboard only: existing stills do not yet depict or animate these events.",
+          "optionalParticipation": null,
+          "media": "yimma",
+          "mediaStatus": "existing_still_rough_preview",
+          "processingPauseMs": 7000,
+          "durationMs": 14100,
+          "timingBasis": "estimated speech plus quiet; actual scene advance waits for TTS completion",
+          "narration": {
+            "narratorIdentity": "yimma",
+            "text": "The seed pot rolls! Yimma puts it in a snug box. Now it can travel safely.",
+            "language": "en-US",
+            "source": "care_episode_local_fixture",
+            "delivery": {
+              "rate": 0.96,
+              "pitch": 1
+            }
+          },
+          "camera": {
+            "intent": "hold"
+          },
+          "transition": {
+            "durationMs": 200
+          }
+        },
+        {
+          "sceneId": "brush",
+          "order": 4,
+          "beatId": "BRUSH",
+          "dialogue": "Our helper gets ready before putting on a pretend space helmet. The hairbrush is by the mirror. The helper holds the handle.",
+          "yimmaAction": "Yimma waits with the story's delivery while the human helper gets ready.",
+          "demonstrationDirection": "Planned close-up of human hand gripping the handle. Canonical Yimma watches, with unchanged anatomy. Storyboard only: existing stills do not yet depict or animate these events.",
+          "optionalParticipation": null,
+          "media": "brush",
+          "mediaStatus": "existing_still_rough_preview",
+          "processingPauseMs": 7000,
+          "durationMs": 16500,
+          "timingBasis": "estimated speech plus quiet; actual scene advance waits for TTS completion",
+          "narration": {
+            "narratorIdentity": "yimma",
+            "text": "Our helper gets ready before putting on a pretend space helmet. The hairbrush is by the mirror. The helper holds the handle.",
+            "language": "en-US",
+            "source": "care_episode_local_fixture",
+            "delivery": {
+              "rate": 0.96,
+              "pitch": 1
+            }
+          },
+          "camera": {
+            "intent": "hold"
+          },
+          "transition": {
+            "durationMs": 200
+          }
+        },
+        {
+          "sceneId": "demonstration",
+          "order": 5,
+          "beatId": "DEMONSTRATION",
+          "dialogue": "The helper places the bristles on their hair and moves the brush gently downward, keeping hold of the handle.",
+          "yimmaAction": "Yimma watches a human helper demonstrate; frills are not presented as human hair.",
+          "demonstrationDirection": "UNRESOLVED: human hair, stable grip, visible bristle contact, one uninterrupted downward stroke. No brushing motion exists in this preview.",
+          "optionalParticipation": null,
+          "media": "brush",
+          "mediaStatus": "existing_still_rough_preview",
+          "processingPauseMs": 7000,
+          "durationMs": 15300,
+          "timingBasis": "estimated speech plus quiet; actual scene advance waits for TTS completion",
+          "narration": {
+            "narratorIdentity": "yimma",
+            "text": "The helper places the bristles on their hair and moves the brush gently downward, keeping hold of the handle.",
+            "language": "en-US",
+            "source": "care_episode_local_fixture",
+            "delivery": {
+              "rate": 0.96,
+              "pitch": 1
+            }
+          },
+          "camera": {
+            "intent": "hold"
+          },
+          "transition": {
+            "durationMs": 200
+          }
+        },
+        {
+          "sceneId": "help",
+          "order": 6,
+          "beatId": "HELP",
+          "dialogue": "A tangle stops the brush. The helper pauses and asks for help. The spaceship can wait.",
+          "yimmaAction": "Yimma waits without rushing the helper or continuing the departure.",
+          "demonstrationDirection": "Planned close-up: brush stops at resistance; helper requests assistance without pulling. Storyboard only: existing stills do not yet depict or animate these events.",
+          "optionalParticipation": null,
+          "media": "yimma",
+          "mediaStatus": "existing_still_rough_preview",
+          "processingPauseMs": 7000,
+          "durationMs": 14100,
+          "timingBasis": "estimated speech plus quiet; actual scene advance waits for TTS completion",
+          "narration": {
+            "narratorIdentity": "yimma",
+            "text": "A tangle stops the brush. The helper pauses and asks for help. The spaceship can wait.",
+            "language": "en-US",
+            "source": "care_episode_local_fixture",
+            "delivery": {
+              "rate": 0.96,
+              "pitch": 1
+            }
+          },
+          "camera": {
+            "intent": "hold"
+          },
+          "transition": {
+            "durationMs": 200
+          }
+        },
+        {
+          "sceneId": "invitation",
+          "order": 7,
+          "beatId": "INVITATION",
+          "dialogue": "If you want, try one gentle stroke with help. Or keep watching. Our story will keep going.",
+          "yimmaAction": "Yimma waits without evaluating participation; the story continues either way.",
+          "demonstrationDirection": "Optional real-world invitation, not device-observed performance.",
+          "optionalParticipation": "Optional gentle stroke with help; no response required.",
+          "media": "yimma",
+          "mediaStatus": "existing_still_rough_preview",
+          "processingPauseMs": 7000,
+          "durationMs": 14500,
+          "timingBasis": "estimated speech plus quiet; actual scene advance waits for TTS completion",
+          "narration": {
+            "narratorIdentity": "yimma",
+            "text": "If you want, try one gentle stroke with help. Or keep watching. Our story will keep going.",
+            "language": "en-US",
+            "source": "care_episode_local_fixture",
+            "delivery": {
+              "rate": 0.96,
+              "pitch": 1
+            }
+          },
+          "camera": {
+            "intent": "hold"
+          },
+          "transition": {
+            "durationMs": 200
+          }
+        },
+        {
+          "sceneId": "arrival",
+          "order": 8,
+          "beatId": "ARRIVAL",
+          "dialogue": "Yimma flies to the moon garden and plants the seed. A little leaf opens in our pretend story.",
+          "yimmaAction": "Yimma flies to the moon garden and plants the seed. A little leaf opens in our pretend story.",
+          "demonstrationDirection": "Storyboard only: existing stills do not yet depict or animate these events.",
+          "optionalParticipation": null,
+          "media": "yimma",
+          "mediaStatus": "existing_still_rough_preview",
+          "processingPauseMs": 7000,
+          "durationMs": 14900,
+          "timingBasis": "estimated speech plus quiet; actual scene advance waits for TTS completion",
+          "narration": {
+            "narratorIdentity": "yimma",
+            "text": "Yimma flies to the moon garden and plants the seed. A little leaf opens in our pretend story.",
+            "language": "en-US",
+            "source": "care_episode_local_fixture",
+            "delivery": {
+              "rate": 0.96,
+              "pitch": 1
+            }
+          },
+          "camera": {
+            "intent": "hold"
+          },
+          "transition": {
+            "durationMs": 200
+          }
+        },
+        {
+          "sceneId": "ending",
+          "order": 9,
+          "beatId": "ENDING",
+          "dialogue": "The moon garden has its seed. Yimma parks the spaceship for a rest. We can rest or watch again.",
+          "yimmaAction": "The moon garden has its seed. Yimma parks the spaceship for a rest. We can rest or watch again.",
+          "demonstrationDirection": "Storyboard only: existing stills do not yet depict or animate these events. Ending is unconditional, not a reward for participation.",
+          "optionalParticipation": null,
+          "media": "yimma",
+          "mediaStatus": "existing_still_rough_preview",
+          "processingPauseMs": 7000,
+          "durationMs": 15300,
+          "timingBasis": "estimated speech plus quiet; actual scene advance waits for TTS completion",
+          "narration": {
+            "narratorIdentity": "yimma",
+            "text": "The moon garden has its seed. Yimma parks the spaceship for a rest. We can rest or watch again.",
+            "language": "en-US",
+            "source": "care_episode_local_fixture",
+            "delivery": {
+              "rate": 0.96,
+              "pitch": 1
+            }
+          },
+          "camera": {
+            "intent": "hold"
+          },
+          "transition": {
+            "durationMs": 200
+          }
+        }
+      ],
+      "estimatedDurationMs": 141500,
+      "id": "episode_mukni0s6_7_l9amsz",
+      "version": 6,
+      "createdAt": "2026-09-28T02:51:15.702Z"
+    }
+  },
+  "episode": {
+    "schemaVersion": 1,
+    "compositionMode": "deterministic_local_fixture",
+    "skillId": "brush_hair",
+    "learnerId": "synthetic-care-b",
+    "goalId": "goal_muklq6hz_3_2y2yq4",
+    "originalGoal": "Help my child become more comfortable and independent with brushing their hair.",
+    "profileRevision": 1,
+    "profileSnapshot": {
+      "id": "synthetic-care-b",
+      "name": "Fixture B — Familiar skill, routine reminders",
+      "synthetic": true,
+      "revision": 1,
+      "updatedAt": "2026-09-28T01:54:40.750Z",
+      "facts": {
+        "communication": {
+          "value": "conversational",
+          "status": "caregiver_confirmed",
+          "source": "synthetic_caregiver_fixture",
+          "date": "2026-09-28T01:54:40.750Z"
+        },
+        "language": {
+          "value": "en-US",
+          "status": "caregiver_confirmed",
+          "source": "synthetic_caregiver_fixture",
+          "date": "2026-09-28T01:54:40.750Z"
+        },
+        "interests": {
+          "value": "pretend space adventures",
+          "status": "caregiver_confirmed",
+          "source": "synthetic_caregiver_fixture",
+          "date": "2026-09-28T01:54:40.750Z"
+        },
+        "routines": {
+          "value": "familiar brushing routine",
+          "status": "caregiver_confirmed",
+          "source": "synthetic_caregiver_fixture",
+          "date": "2026-09-28T01:54:40.750Z"
+        },
+        "sensory": {
+          "value": "comfortable",
+          "status": "caregiver_confirmed",
+          "source": "synthetic_caregiver_fixture",
+          "date": "2026-09-28T01:54:40.750Z"
+        },
+        "support": {
+          "value": "verbal_reminders",
+          "status": "caregiver_confirmed",
+          "source": "synthetic_caregiver_fixture",
+          "date": "2026-09-28T01:54:40.750Z"
+        },
+        "participation": {
+          "value": "demonstrate",
+          "status": "caregiver_confirmed",
+          "source": "synthetic_caregiver_fixture",
+          "date": "2026-09-28T01:54:40.750Z"
+        },
+        "breakSignal": {
+          "value": null,
+          "status": "unknown",
+          "source": "synthetic_caregiver_fixture",
+          "date": "2026-09-28T01:54:40.750Z"
+        }
+      },
+      "unknowns": [
+        "Independent routine initiation",
+        "Retention",
+        "Transfer to another setting"
+      ]
+    },
+    "observationIds": [
+      "observation_muklsaw9_6_34c3g1",
+      "observation_muknhg13_4_vdkmef"
+    ],
+    "observationHistory": [
+      {
+        "id": "observation_muklsaw9_6_34c3g1",
+        "learnerId": "synthetic-care-b",
+        "versionId": "episode_muklq6i0_4_oltuod",
+        "experienceId": "experience_muklqark_5_6ngneb",
+        "skillId": "brush_hair",
+        "timestamp": "2026-09-28T02:03:16.137Z",
+        "source": "synthetic_caregiver_report",
+        "context": "Familiar hair-brushing routine",
+        "note": "Picked up the brush after one reminder and made three gentle strokes. Asked for help with a tangle.",
+        "support": "One verbal reminder; caregiver help requested for a tangle.",
+        "independentAction": "",
+        "watchedOnly": null,
+        "watched": true,
+        "attempted": true,
+        "imitated": null,
+        "discomfort": null,
+        "breakTaken": null,
+        "deviceObservedPhysicalPerformance": false,
+        "masteryEligible": false,
+        "legacyDiscomfortOrDifficulty": false,
+        "uncertainty": "Legacy unchecked/false values are unknown. A checked discomfort-or-difficulty box does not distinguish those meanings. Original record retained."
+      },
+      {
+        "id": "observation_muknhg13_4_vdkmef",
+        "learnerId": "synthetic-care-b",
+        "versionId": "episode_muknd8h7_2_tw6bpk",
+        "experienceId": "experience_mukndcxj_3_va0b7n",
+        "skillId": "brush_hair",
+        "timestamp": "2026-09-28T02:50:48.807Z",
+        "source": "synthetic_caregiver_report",
+        "context": "Hair-brushing practice",
+        "note": "",
+        "support": "",
+        "independentAction": "",
+        "observationSchemaVersion": 2,
+        "watchedOnly": null,
+        "watched": null,
+        "attempted": null,
+        "imitated": null,
+        "discomfort": null,
+        "breakTaken": true,
+        "deviceObservedPhysicalPerformance": false,
+        "masteryEligible": false,
+        "legacyDiscomfortOrDifficulty": false,
+        "uncertainty": "Unreported signals remain unknown."
+      }
+    ],
+    "participationMode": "optional_brush",
+    "revisionScope": "This goal's subsequent drafts only; profile preferences are unchanged.",
+    "title": "Yimma’s moon-garden delivery",
+    "status": "draft",
+    "unavailableReason": null,
+    "adaptations": [
+      {
+        "change": "Use conversational getting-ready dialogue; omit elementary object labeling.",
+        "profileFacts": [
+          {
+            "key": "communication",
+            "value": "conversational",
+            "status": "caregiver_confirmed",
+            "source": "synthetic_caregiver_fixture",
+            "date": "2026-09-28T01:54:40.750Z"
+          }
+        ],
+        "observationIds": [],
+        "observations": []
+      },
+      {
+        "change": "Use a space pretend setting without changing the brushing action.",
+        "profileFacts": [
+          {
+            "key": "interests",
+            "value": "pretend space adventures",
+            "status": "caregiver_confirmed",
+            "source": "synthetic_caregiver_fixture",
+            "date": "2026-09-28T01:54:40.750Z"
+          }
+        ],
+        "observationIds": [],
+        "observations": []
+      },
+      {
+        "change": "A break was reported. Rest remains available; a break alone does not imply discomfort or change contact expectations.",
+        "profileFacts": [],
+        "observationIds": [
+          "observation_muknhg13_4_vdkmef"
+        ],
+        "observations": [
+          {
+            "id": "observation_muknhg13_4_vdkmef",
+            "source": "synthetic_caregiver_report",
+            "date": "2026-09-28T02:50:48.807Z",
+            "discomfort": null,
+            "breakTaken": true
+          }
+        ]
+      },
+      {
+        "change": "Caregiver reported an attempt with support; allow more time before the first invitation, while retaining help. This does not establish independent initiation.",
+        "profileFacts": [
+          {
+            "key": "support",
+            "value": "verbal_reminders",
+            "status": "caregiver_confirmed",
+            "source": "synthetic_caregiver_fixture",
+            "date": "2026-09-28T01:54:40.750Z"
+          }
+        ],
+        "observationIds": [
+          "observation_muklsaw9_6_34c3g1"
+        ],
+        "observations": [
+          {
+            "id": "observation_muklsaw9_6_34c3g1",
+            "source": "synthetic_caregiver_report",
+            "date": "2026-09-28T02:03:16.137Z",
+            "discomfort": null,
+            "breakTaken": null
+          }
+        ]
+      },
+      {
+        "change": "Caregiver requested four extra seconds of quiet per scene.",
+        "profileFacts": [],
+        "observationIds": [],
+        "observations": []
+      }
+    ],
+    "revisionRequest": {
+      "dialogueOverrides": {},
+      "note": "",
+      "moreQuiet": true,
+      "watchOnly": false,
+      "watchOnlyDialogueReviewed": false
+    },
+    "mediaLimitations": [
+      "Rough narrated still-image preview, not animation or a completed brushing demonstration.",
+      "Planned human-hair demonstration is unresolved. Canonical Yimma frills are not human hair."
+    ],
+    "unknowns": [
+      "breakSignal: not caregiver-confirmed",
+      "Physical performance is not device-observed",
+      "Independent routine initiation, retention and transfer remain unknown"
+    ],
+    "scenes": [
+      {
+        "sceneId": "welcome",
+        "order": 1,
+        "beatId": "WELCOME",
+        "dialogue": "Yimma is taking a seed to a pretend moon garden. The little spaceship is packed.",
+        "yimmaAction": "Yimma is taking a seed to a pretend moon garden. The little spaceship is packed.",
+        "demonstrationDirection": "Storyboard only: existing stills do not yet depict or animate these events.",
+        "optionalParticipation": null,
+        "media": "yimma",
+        "mediaStatus": "existing_still_rough_preview",
+        "processingPauseMs": 7000,
+        "durationMs": 13700,
+        "timingBasis": "estimated speech plus quiet; actual scene advance waits for TTS completion",
+        "narration": {
+          "narratorIdentity": "yimma",
+          "text": "Yimma is taking a seed to a pretend moon garden. The little spaceship is packed.",
+          "language": "en-US",
+          "source": "care_episode_local_fixture",
+          "delivery": {
+            "rate": 0.96,
+            "pitch": 1
+          }
+        },
+        "camera": {
+          "intent": "hold"
+        },
+        "transition": {
+          "durationMs": 200
+        }
+      },
+      {
+        "sceneId": "watch",
+        "order": 2,
+        "beatId": "WATCH",
+        "dialogue": "There is time to get ready. Watching is fine. Help is here if you want it.",
+        "yimmaAction": "Yimma leaves time before continuing the adventure.",
+        "demonstrationDirection": "Storyboard only: existing stills do not yet depict or animate these events.",
+        "optionalParticipation": "Optional self-initiation; no response required.",
+        "media": "yimma",
+        "mediaStatus": "existing_still_rough_preview",
+        "processingPauseMs": 16000,
+        "durationMs": 23100,
+        "timingBasis": "estimated speech plus quiet; actual scene advance waits for TTS completion",
+        "narration": {
+          "narratorIdentity": "yimma",
+          "text": "There is time to get ready. Watching is fine. Help is here if you want it.",
+          "language": "en-US",
+          "source": "care_episode_local_fixture",
+          "delivery": {
+            "rate": 0.96,
+            "pitch": 1
+          }
+        },
+        "camera": {
+          "intent": "hold"
+        },
+        "transition": {
+          "durationMs": 200
+        }
+      },
+      {
+        "sceneId": "event",
+        "order": 3,
+        "beatId": "EVENT",
+        "dialogue": "The seed pot rolls! Yimma puts it in a snug box. Now it can travel safely.",
+        "yimmaAction": "The seed pot rolls! Yimma puts it in a snug box. Now it can travel safely.",
+        "demonstrationDirection": "Storyboard only: existing stills do not yet depict or animate these events.",
+        "optionalParticipation": null,
+        "media": "yimma",
+        "mediaStatus": "existing_still_rough_preview",
+        "processingPauseMs": 7000,
+        "durationMs": 14100,
+        "timingBasis": "estimated speech plus quiet; actual scene advance waits for TTS completion",
+        "narration": {
+          "narratorIdentity": "yimma",
+          "text": "The seed pot rolls! Yimma puts it in a snug box. Now it can travel safely.",
+          "language": "en-US",
+          "source": "care_episode_local_fixture",
+          "delivery": {
+            "rate": 0.96,
+            "pitch": 1
+          }
+        },
+        "camera": {
+          "intent": "hold"
+        },
+        "transition": {
+          "durationMs": 200
+        }
+      },
+      {
+        "sceneId": "brush",
+        "order": 4,
+        "beatId": "BRUSH",
+        "dialogue": "Our helper gets ready before putting on a pretend space helmet. The hairbrush is by the mirror. The helper holds the handle.",
+        "yimmaAction": "Yimma waits with the story's delivery while the human helper gets ready.",
+        "demonstrationDirection": "Planned close-up of human hand gripping the handle. Canonical Yimma watches, with unchanged anatomy. Storyboard only: existing stills do not yet depict or animate these events.",
+        "optionalParticipation": null,
+        "media": "brush",
+        "mediaStatus": "existing_still_rough_preview",
+        "processingPauseMs": 7000,
+        "durationMs": 16500,
+        "timingBasis": "estimated speech plus quiet; actual scene advance waits for TTS completion",
+        "narration": {
+          "narratorIdentity": "yimma",
+          "text": "Our helper gets ready before putting on a pretend space helmet. The hairbrush is by the mirror. The helper holds the handle.",
+          "language": "en-US",
+          "source": "care_episode_local_fixture",
+          "delivery": {
+            "rate": 0.96,
+            "pitch": 1
+          }
+        },
+        "camera": {
+          "intent": "hold"
+        },
+        "transition": {
+          "durationMs": 200
+        }
+      },
+      {
+        "sceneId": "demonstration",
+        "order": 5,
+        "beatId": "DEMONSTRATION",
+        "dialogue": "The helper places the bristles on their hair and moves the brush gently downward, keeping hold of the handle.",
+        "yimmaAction": "Yimma watches a human helper demonstrate; frills are not presented as human hair.",
+        "demonstrationDirection": "UNRESOLVED: human hair, stable grip, visible bristle contact, one uninterrupted downward stroke. No brushing motion exists in this preview.",
+        "optionalParticipation": null,
+        "media": "brush",
+        "mediaStatus": "existing_still_rough_preview",
+        "processingPauseMs": 7000,
+        "durationMs": 15300,
+        "timingBasis": "estimated speech plus quiet; actual scene advance waits for TTS completion",
+        "narration": {
+          "narratorIdentity": "yimma",
+          "text": "The helper places the bristles on their hair and moves the brush gently downward, keeping hold of the handle.",
+          "language": "en-US",
+          "source": "care_episode_local_fixture",
+          "delivery": {
+            "rate": 0.96,
+            "pitch": 1
+          }
+        },
+        "camera": {
+          "intent": "hold"
+        },
+        "transition": {
+          "durationMs": 200
+        }
+      },
+      {
+        "sceneId": "help",
+        "order": 6,
+        "beatId": "HELP",
+        "dialogue": "A tangle stops the brush. The helper pauses and asks for help. The spaceship can wait.",
+        "yimmaAction": "Yimma waits without rushing the helper or continuing the departure.",
+        "demonstrationDirection": "Planned close-up: brush stops at resistance; helper requests assistance without pulling. Storyboard only: existing stills do not yet depict or animate these events.",
+        "optionalParticipation": null,
+        "media": "yimma",
+        "mediaStatus": "existing_still_rough_preview",
+        "processingPauseMs": 7000,
+        "durationMs": 14100,
+        "timingBasis": "estimated speech plus quiet; actual scene advance waits for TTS completion",
+        "narration": {
+          "narratorIdentity": "yimma",
+          "text": "A tangle stops the brush. The helper pauses and asks for help. The spaceship can wait.",
+          "language": "en-US",
+          "source": "care_episode_local_fixture",
+          "delivery": {
+            "rate": 0.96,
+            "pitch": 1
+          }
+        },
+        "camera": {
+          "intent": "hold"
+        },
+        "transition": {
+          "durationMs": 200
+        }
+      },
+      {
+        "sceneId": "invitation",
+        "order": 7,
+        "beatId": "INVITATION",
+        "dialogue": "If you want, try one gentle stroke with help. Or keep watching. Our story will keep going.",
+        "yimmaAction": "Yimma waits without evaluating participation; the story continues either way.",
+        "demonstrationDirection": "Optional real-world invitation, not device-observed performance.",
+        "optionalParticipation": "Optional gentle stroke with help; no response required.",
+        "media": "yimma",
+        "mediaStatus": "existing_still_rough_preview",
+        "processingPauseMs": 7000,
+        "durationMs": 14500,
+        "timingBasis": "estimated speech plus quiet; actual scene advance waits for TTS completion",
+        "narration": {
+          "narratorIdentity": "yimma",
+          "text": "If you want, try one gentle stroke with help. Or keep watching. Our story will keep going.",
+          "language": "en-US",
+          "source": "care_episode_local_fixture",
+          "delivery": {
+            "rate": 0.96,
+            "pitch": 1
+          }
+        },
+        "camera": {
+          "intent": "hold"
+        },
+        "transition": {
+          "durationMs": 200
+        }
+      },
+      {
+        "sceneId": "arrival",
+        "order": 8,
+        "beatId": "ARRIVAL",
+        "dialogue": "Yimma flies to the moon garden and plants the seed. A little leaf opens in our pretend story.",
+        "yimmaAction": "Yimma flies to the moon garden and plants the seed. A little leaf opens in our pretend story.",
+        "demonstrationDirection": "Storyboard only: existing stills do not yet depict or animate these events.",
+        "optionalParticipation": null,
+        "media": "yimma",
+        "mediaStatus": "existing_still_rough_preview",
+        "processingPauseMs": 7000,
+        "durationMs": 14900,
+        "timingBasis": "estimated speech plus quiet; actual scene advance waits for TTS completion",
+        "narration": {
+          "narratorIdentity": "yimma",
+          "text": "Yimma flies to the moon garden and plants the seed. A little leaf opens in our pretend story.",
+          "language": "en-US",
+          "source": "care_episode_local_fixture",
+          "delivery": {
+            "rate": 0.96,
+            "pitch": 1
+          }
+        },
+        "camera": {
+          "intent": "hold"
+        },
+        "transition": {
+          "durationMs": 200
+        }
+      },
+      {
+        "sceneId": "ending",
+        "order": 9,
+        "beatId": "ENDING",
+        "dialogue": "The moon garden has its seed. Yimma parks the spaceship for a rest. We can rest or watch again.",
+        "yimmaAction": "The moon garden has its seed. Yimma parks the spaceship for a rest. We can rest or watch again.",
+        "demonstrationDirection": "Storyboard only: existing stills do not yet depict or animate these events. Ending is unconditional, not a reward for participation.",
+        "optionalParticipation": null,
+        "media": "yimma",
+        "mediaStatus": "existing_still_rough_preview",
+        "processingPauseMs": 7000,
+        "durationMs": 15300,
+        "timingBasis": "estimated speech plus quiet; actual scene advance waits for TTS completion",
+        "narration": {
+          "narratorIdentity": "yimma",
+          "text": "The moon garden has its seed. Yimma parks the spaceship for a rest. We can rest or watch again.",
+          "language": "en-US",
+          "source": "care_episode_local_fixture",
+          "delivery": {
+            "rate": 0.96,
+            "pitch": 1
+          }
+        },
+        "camera": {
+          "intent": "hold"
+        },
+        "transition": {
+          "durationMs": 200
+        }
+      }
+    ],
+    "estimatedDurationMs": 141500,
+    "id": "episode_mukni0s6_7_l9amsz",
+    "version": 6,
+    "createdAt": "2026-09-28T02:51:15.702Z"
+  }
+}

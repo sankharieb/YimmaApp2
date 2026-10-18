@@ -1,18 +1,11 @@
 // app/(tabs)/emotion-mirror.tsx
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useRouter } from "expo-router";
-import { useEffect, useMemo, useState } from "react";
-import {
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
-
-// Optional mirror preview (works only if expo-camera is installed)
-// If you ever get a red import here, temporarily comment these 2 lines.
 import { CameraView, useCameraPermissions } from "expo-camera";
+import { useRouter } from "expo-router";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+
+import { logAIEvent } from "../../ai/telemetry";
 
 const KEY = "yimma.emotion.last.v1";
 
@@ -71,7 +64,6 @@ const FEELINGS: { label: string; tags: Path[] }[] = [
 export default function EmotionMirrorScreen() {
   const router = useRouter();
 
-  // Optional mirror preview (kid-led, no guessing)
   const [permission, requestPermission] = useCameraPermissions();
   const [mirrorOn, setMirrorOn] = useState(false);
 
@@ -81,19 +73,37 @@ export default function EmotionMirrorScreen() {
 
   const [last, setLast] = useState<Last>(null);
 
+  // ✅ prevent log spam
+  const sessionIdRef = useRef(`emo_${Date.now()}_${Math.random().toString(16).slice(2)}`);
+  const lastLoggedRef = useRef<{ path?: Path; mode?: Mode; feeling?: string; mirrorOn?: boolean }>({});
+
+  const safeLog = async (event: string, source: string, payload: any) => {
+    try {
+      await logAIEvent(event, source, payload);
+    } catch {
+      // never block the kid UX
+    }
+  };
+
   useEffect(() => {
     (async () => {
       const v = await AsyncStorage.getItem(KEY);
       const parsed = safeParse(v);
       setLast(parsed);
 
-      // If we have history, prefill gently (kid can change instantly)
       if (parsed) {
         setPath(parsed.path);
         setMode(parsed.mode);
         setFeeling(parsed.feeling);
       }
+
+      // ✅ session start
+      safeLog("emotion_screen_open", "emotion-mirror.open", {
+        sessionId: sessionIdRef.current,
+        hadHistory: Boolean(parsed),
+      });
     })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const filteredFeelings = useMemo(() => {
@@ -102,19 +112,80 @@ export default function EmotionMirrorScreen() {
 
   const canContinue = Boolean(feeling);
 
+  const onSelectPath = async (p: Path) => {
+    setPath(p);
+    if (lastLoggedRef.current.path !== p) {
+      lastLoggedRef.current.path = p;
+      await safeLog("emotion_path", "emotion-mirror.selectPath", {
+        sessionId: sessionIdRef.current,
+        path: p,
+      });
+    }
+  };
+
+  const onSelectMode = async (m: Mode) => {
+    setMode(m);
+    if (lastLoggedRef.current.mode !== m) {
+      lastLoggedRef.current.mode = m;
+      await safeLog("emotion_mode", "emotion-mirror.selectMode", {
+        sessionId: sessionIdRef.current,
+        mode: m,
+      });
+    }
+  };
+
+  const onSelectFeeling = async (f: string) => {
+    setFeeling(f);
+    if (lastLoggedRef.current.feeling !== f) {
+      lastLoggedRef.current.feeling = f;
+      await safeLog("emotion_feeling", "emotion-mirror.selectFeeling", {
+        sessionId: sessionIdRef.current,
+        path,
+        mode,
+        feeling: f,
+      });
+    }
+  };
+
+  const toggleMirror = async () => {
+    const next = !mirrorOn;
+    setMirrorOn(next);
+
+    if (lastLoggedRef.current.mirrorOn !== next) {
+      lastLoggedRef.current.mirrorOn = next;
+      await safeLog("mirror_toggle", "emotion-mirror.toggleMirror", {
+        sessionId: sessionIdRef.current,
+        mirrorOn: next,
+        permissionGranted: Boolean(permission?.granted),
+      });
+    }
+  };
+
   const save = async () => {
     if (!feeling) return;
     const payload = { path, mode, feeling, at: Date.now() };
     await AsyncStorage.setItem(KEY, JSON.stringify(payload));
     setLast(payload);
+
+    await safeLog("emotion_selected", "emotion-mirror.save", {
+      sessionId: sessionIdRef.current,
+      path,
+      mode,
+      feeling,
+    });
   };
 
   const continueToNext = async () => {
-    // Always save first
     await save();
 
-    // Light, safe default: send them to Regulation check-in (your core)
-    // You can change this later to a reflection screen if you want.
+    await safeLog("emotion_continue", "emotion-mirror.continue", {
+      sessionId: sessionIdRef.current,
+      path,
+      mode,
+      feeling,
+      next: "/regulation",
+    });
+
     router.push("/regulation");
   };
 
@@ -126,34 +197,31 @@ export default function EmotionMirrorScreen() {
     <ScrollView contentContainerStyle={styles.container}>
       <Text style={styles.title}>Emotion Mirror</Text>
       <Text style={styles.sub}>
-        This is a mirror — a safe way to tell Yimma how you feel.
-        {"\n"}
+        This is a mirror — a safe way to tell Yimma how you feel.{"\n"}
         Yimma won’t guess. You choose.
       </Text>
 
-      {/* OT-style supportive card */}
       <View style={styles.card}>
         <Text style={styles.cardTitle}>I’m here with you.</Text>
         <Text style={styles.cardSub}>We can start whenever you want.</Text>
 
-        {/* Optional Mirror Preview */}
         <View style={{ marginTop: 12 }}>
           <Text style={styles.smallLabel}>Mirror (optional)</Text>
 
           {!permission?.granted ? (
             <Pressable
               style={[styles.btn, styles.btnGhost]}
-              onPress={requestPermission}
+              onPress={async () => {
+                await safeLog("mirror_permission_request", "emotion-mirror.permission", {
+                  sessionId: sessionIdRef.current,
+                });
+                await requestPermission();
+              }}
             >
-              <Text style={[styles.btnText, styles.btnGhostText]}>
-                Enable Mirror
-              </Text>
+              <Text style={[styles.btnText, styles.btnGhostText]}>Enable Mirror</Text>
             </Pressable>
           ) : (
-            <Pressable
-              style={[styles.btn, styles.btnGhost]}
-              onPress={() => setMirrorOn((p) => !p)}
-            >
+            <Pressable style={[styles.btn, styles.btnGhost]} onPress={toggleMirror}>
               <Text style={[styles.btnText, styles.btnGhostText]}>
                 {mirrorOn ? "Turn Mirror Off" : "Turn Mirror On"}
               </Text>
@@ -167,57 +235,37 @@ export default function EmotionMirrorScreen() {
           ) : (
             <View style={styles.cameraPlaceholder}>
               <Text style={styles.placeholderText}>
-                {permission?.granted
-                  ? "Mirror is off."
-                  : "Camera permission not granted."}
+                {permission?.granted ? "Mirror is off." : "Camera permission not granted."}
               </Text>
             </View>
           )}
         </View>
 
-        {/* Path choice */}
         <Text style={styles.prompt}>Want something calm, something active, or something creative?</Text>
         <View style={styles.chipsRow}>
-          <Chip label="Calm" active={path === "calm"} onPress={() => setPath("calm")} />
-          <Chip label="Active" active={path === "active"} onPress={() => setPath("active")} />
-          <Chip label="Creative" active={path === "creative"} onPress={() => setPath("creative")} />
+          <Chip label="Calm" active={path === "calm"} onPress={() => onSelectPath("calm")} />
+          <Chip label="Active" active={path === "active"} onPress={() => onSelectPath("active")} />
+          <Chip label="Creative" active={path === "creative"} onPress={() => onSelectPath("creative")} />
         </View>
 
-        {/* Mode choice */}
         <Text style={styles.prompt}>Do you want help, or do you want to try?</Text>
         <View style={styles.chipsRow}>
-          <Chip label="Help" active={mode === "help"} onPress={() => setMode("help")} />
-          <Chip label="Try" active={mode === "try"} onPress={() => setMode("try")} />
+          <Chip label="Help" active={mode === "help"} onPress={() => onSelectMode("help")} />
+          <Chip label="Try" active={mode === "try"} onPress={() => onSelectMode("try")} />
         </View>
 
-        {/* Feeling picker */}
         <Text style={styles.prompt}>Which feeling fits best right now?</Text>
         <View style={styles.feelingsWrap}>
           {filteredFeelings.map((f) => (
-            <Chip
-              key={f}
-              label={f}
-              active={feeling === f}
-              onPress={() => setFeeling(f)}
-              big
-            />
+            <Chip key={f} label={f} active={feeling === f} onPress={() => onSelectFeeling(f)} big />
           ))}
         </View>
 
-        {lastLabel ? (
-          <Text style={styles.lastText}>Last time: {lastLabel}</Text>
-        ) : null}
+        {lastLabel ? <Text style={styles.lastText}>Last time: {lastLabel}</Text> : null}
 
-        {/* Actions */}
         <View style={{ marginTop: 12, gap: 10 }}>
-          <Pressable
-            style={[styles.btn, styles.btnGhost]}
-            onPress={save}
-            disabled={!canContinue}
-          >
-            <Text style={[styles.btnText, styles.btnGhostText, !canContinue && { opacity: 0.4 }]}>
-              Save
-            </Text>
+          <Pressable style={[styles.btn, styles.btnGhost]} onPress={save} disabled={!canContinue}>
+            <Text style={[styles.btnText, styles.btnGhostText, !canContinue && { opacity: 0.4 }]}>Save</Text>
           </Pressable>
 
           <Pressable
@@ -229,13 +277,21 @@ export default function EmotionMirrorScreen() {
           </Pressable>
         </View>
 
-        <Text style={styles.note}>
-          We can do this together. You’re in control.
-        </Text>
+        <Text style={styles.note}>We can do this together. You’re in control.</Text>
       </View>
 
-      {/* Optional quick exit */}
-      <Pressable style={[styles.btn, styles.btnGhost, { marginTop: 12 }]} onPress={() => router.back()}>
+      <Pressable
+        style={[styles.btn, styles.btnGhost, { marginTop: 12 }]}
+        onPress={async () => {
+          await safeLog("emotion_back", "emotion-mirror.back", {
+            sessionId: sessionIdRef.current,
+            path,
+            mode,
+            feeling: feeling || null,
+          });
+          router.back();
+        }}
+      >
         <Text style={[styles.btnText, styles.btnGhostText]}>Back</Text>
       </Pressable>
 
@@ -258,16 +314,10 @@ function Chip({
   return (
     <Pressable
       onPress={onPress}
-      style={[
-        styles.chip,
-        big && styles.chipBig,
-        active ? styles.chipOn : undefined,
-      ]}
+      style={[styles.chip, big && styles.chipBig, active ? styles.chipOn : undefined]}
       accessibilityRole="button"
     >
-      <Text style={[styles.chipText, active ? styles.chipTextOn : undefined]}>
-        {label}
-      </Text>
+      <Text style={[styles.chipText, active ? styles.chipTextOn : undefined]}>{label}</Text>
     </Pressable>
   );
 }
@@ -313,7 +363,6 @@ const styles = StyleSheet.create({
   placeholderText: { fontWeight: "700", color: "#6B7280" },
 
   prompt: { marginTop: 14, fontWeight: "900", color: "#111827" },
-
   chipsRow: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 10 },
   feelingsWrap: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 10 },
 
@@ -332,13 +381,7 @@ const styles = StyleSheet.create({
 
   lastText: { marginTop: 12, fontWeight: "700", color: "#6B7280" },
 
-  btn: {
-    paddingVertical: 12,
-    paddingHorizontal: 14,
-    borderRadius: 14,
-    alignItems: "center",
-    justifyContent: "center",
-  },
+  btn: { paddingVertical: 12, paddingHorizontal: 14, borderRadius: 14, alignItems: "center", justifyContent: "center" },
   btnPrimary: { backgroundColor: "black" },
   btnGhost: { backgroundColor: "rgba(0,0,0,0.06)" },
   btnDisabled: { opacity: 0.4 },

@@ -1,3 +1,4 @@
+// app/settings/index.tsx
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
 import { useState } from "react";
@@ -33,13 +34,20 @@ export default function SettingsScreen() {
       <Text style={styles.title}>Settings</Text>
       <Text style={styles.subtitle}>Customize your Yimma experience</Text>
 
-      {/* Parents */}
-      <Pressable style={styles.card} onPress={() => router.push("/settings/parents")}>
-        <Text style={styles.cardTitle}>Parents</Text>
-        <Text style={styles.cardSub}>Parent welcome, privacy & terms</Text>
-      </Pressable>
+      <View style={styles.card}>
+        <Pressable style={styles.linkRow} onPress={() => router.push("/legal/privacy")}>
+          <Text style={styles.cardTitle}>Privacy Policy</Text>
+          <Text style={styles.cardSub}>How Yimma handles data</Text>
+        </Pressable>
 
-      {/* Toggles */}
+        <Divider />
+
+        <Pressable style={styles.linkRow} onPress={() => router.push("/legal/terms")}>
+          <Text style={styles.cardTitle}>Terms of Use</Text>
+          <Text style={styles.cardSub}>Important usage guidelines</Text>
+        </Pressable>
+      </View>
+
       <View style={styles.card}>
         <Row label="Sound Effects" value={sound} onChange={setSound} />
         <Divider />
@@ -48,7 +56,6 @@ export default function SettingsScreen() {
         <Row label="Dark Mode" value={darkMode} onChange={setDarkMode} />
       </View>
 
-      {/* Reset */}
       <Pressable style={styles.resetBtn} onPress={resetAllData}>
         <Text style={styles.resetText}>Reset All Data</Text>
       </Pressable>
@@ -82,23 +89,26 @@ function Divider() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 20, gap: 14 },
-  title: { fontSize: 22, fontWeight: "800" },
-  subtitle: { fontSize: 14, opacity: 0.7, marginBottom: 6 },
+  container: { flex: 1, padding: 20, gap: 14, backgroundColor: "#F9FAFB" },
+  title: { fontSize: 22, fontWeight: "800", color: "#111827" },
+  subtitle: { fontSize: 14, opacity: 0.7, marginBottom: 6, color: "#111827" },
   card: {
     borderRadius: 16,
     backgroundColor: "rgba(0,0,0,0.05)",
     padding: 14,
   },
-  cardTitle: { fontSize: 16, fontWeight: "700" },
-  cardSub: { marginTop: 4, fontSize: 13, opacity: 0.75 },
+  linkRow: {
+    paddingVertical: 2,
+  },
+  cardTitle: { fontSize: 16, fontWeight: "700", color: "#111827" },
+  cardSub: { marginTop: 4, fontSize: 13, opacity: 0.75, color: "#111827" },
   row: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     paddingVertical: 8,
   },
-  rowText: { fontSize: 15 },
+  rowText: { fontSize: 15, color: "#111827" },
   divider: { height: 1, backgroundColor: "rgba(0,0,0,0.12)", marginVertical: 6 },
   resetBtn: {
     marginTop: 10,
@@ -108,5 +118,5 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   resetText: { color: "white", fontWeight: "800", fontSize: 16 },
-  note: { marginTop: 10, fontSize: 12, opacity: 0.6, textAlign: "center" },
+  note: { marginTop: 10, fontSize: 12, opacity: 0.6, textAlign: "center", color: "#111827" },
 });

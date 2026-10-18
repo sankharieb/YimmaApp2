@@ -1,17 +1,19 @@
-// app/(tabs)/careplan.tsx
+﻿// app/(tabs)/careplan.tsx
 import { useRouter } from "expo-router";
 import React, { useEffect, useMemo, useState } from "react";
 import {
   Alert,
   FlatList,
+  ListRenderItem,
   Modal,
-  ScrollView,
   StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
+
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import {
   loadCarePlan,
@@ -23,11 +25,8 @@ import {
   type CareStep,
 } from "@data/careplan";
 
-// ⭐ NEW YIMMA BRAIN EVENT SYSTEM
-import { emitEvent } from "@data/events";
+import { emitEvent } from "@domain/events";
 
-// Local overrides for task runner
-import AsyncStorage from "@react-native-async-storage/async-storage";
 const OV_PREFIX = "yimma.task.override.v1.";
 
 type TaskOverride = {
@@ -35,6 +34,54 @@ type TaskOverride = {
   steps: { id: string; text: string; hint?: string; durationSec?: number }[];
   reinforcement?: string[];
 };
+
+type ChipOption = string | { label: string; value?: string };
+
+function RowChips({
+  options,
+  value,
+  onChange,
+}: {
+  options: ChipOption[];
+  value?: string;
+  onChange: (v: string) => void;
+}) {
+  return (
+    <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 8 }}>
+      {options.map((opt, idx) => {
+        const label = typeof opt === "string" ? opt : opt.label;
+        const v = typeof opt === "string" ? opt : opt.value ?? opt.label;
+        const selected = v === value;
+
+        return (
+          <TouchableOpacity
+            key={`${v}-${idx}`}
+            onPress={() => onChange(v)}
+            style={{
+              paddingHorizontal: 12,
+              paddingVertical: 8,
+              borderRadius: 999,
+              borderWidth: 1,
+              borderColor: selected ? "#2563eb" : "#ddd",
+              backgroundColor: selected ? "#2563eb" : "#fff",
+            }}
+          >
+            <Text style={{ fontSize: 12, fontWeight: "900", color: selected ? "#fff" : "#111827" }}>
+              {label}
+            </Text>
+          </TouchableOpacity>
+        );
+      })}
+    </View>
+  );
+}
+
+// ----- FlatList row model (single list to avoid nested VirtualizedLists) -----
+type RowItem =
+  | { type: "header" }
+  | { type: "section"; title: string; count: number }
+  | { type: "goal"; goal: CareGoal; section: "active" | "archived" }
+  | { type: "footer"; updatedAt: number };
 
 export default function CarePlanScreen() {
   const [plan, setPlan] = useState<{ goals: CareGoal[]; updatedAt: number }>({
@@ -44,15 +91,10 @@ export default function CarePlanScreen() {
   const [editing, setEditing] = useState<CareGoal | null>(null);
   const router = useRouter();
 
-  // ⭐ Track when Care Plan screen is opened
   useEffect(() => {
-    emitEvent({
-      type: "CAREPLAN_OPENED",
-      ts: Date.now(),
-    });
+    emitEvent({ type: "CAREPLAN_OPENED", ts: Date.now() });
   }, []);
 
-  // Load plan
   useEffect(() => {
     (async () => {
       const p = await loadCarePlan();
@@ -62,6 +104,28 @@ export default function CarePlanScreen() {
 
   const activeGoals = useMemo(() => plan.goals.filter((g) => g.active), [plan.goals]);
   const archivedGoals = useMemo(() => plan.goals.filter((g) => !g.active), [plan.goals]);
+
+  const rows: RowItem[] = useMemo(() => {
+    const out: RowItem[] = [];
+    out.push({ type: "header" });
+
+    out.push({ type: "section", title: `Active Goals`, count: activeGoals.length });
+    if (activeGoals.length === 0) {
+      // no goal rows
+    } else {
+      for (const g of activeGoals) out.push({ type: "goal", goal: g, section: "active" });
+    }
+
+    out.push({ type: "section", title: `Archived`, count: archivedGoals.length });
+    if (archivedGoals.length === 0) {
+      // no goal rows
+    } else {
+      for (const g of archivedGoals) out.push({ type: "goal", goal: g, section: "archived" });
+    }
+
+    out.push({ type: "footer", updatedAt: plan.updatedAt });
+    return out;
+  }, [activeGoals, archivedGoals, plan.updatedAt]);
 
   const startNew = () => setEditing(newGoalTemplate());
   const startEdit = (g: CareGoal) => setEditing({ ...g });
@@ -77,7 +141,7 @@ export default function CarePlanScreen() {
       ...editing,
       steps: editing.steps.map((s) => ({
         ...s,
-        text: s.text.trim() || "Step",
+        text: (s.text || "").trim() || "Step",
         durationSec: s.durationSec ? Math.max(0, Math.round(s.durationSec)) : undefined,
       })),
     };
@@ -86,12 +150,7 @@ export default function CarePlanScreen() {
     setPlan({ goals: next.goals, updatedAt: next.updatedAt });
     setEditing(null);
 
-    // ⭐ Log save
-    emitEvent({
-      type: "CAREPLAN_SAVE",
-      ts: Date.now(),
-      goalId: cleaned.id,
-    });
+    emitEvent({ type: "CAREPLAN_SAVE", ts: Date.now(), goalId: cleaned.id });
   };
 
   const deleteGoal = (goalId: string) => {
@@ -103,13 +162,7 @@ export default function CarePlanScreen() {
         onPress: async () => {
           const next = await removeGoal(goalId);
           setPlan({ goals: next.goals, updatedAt: next.updatedAt });
-
-          // ⭐ Log delete
-          emitEvent({
-            type: "CAREPLAN_DELETE",
-            ts: Date.now(),
-            goalId,
-          });
+          emitEvent({ type: "CAREPLAN_DELETE", ts: Date.now(), goalId });
         },
       },
     ]);
@@ -120,7 +173,6 @@ export default function CarePlanScreen() {
     const next = await upsertGoal(updated);
     setPlan({ goals: next.goals, updatedAt: next.updatedAt });
 
-    // ⭐ Log archive/activate
     emitEvent({
       type: updated.active ? "CAREPLAN_ACTIVATE" : "CAREPLAN_ARCHIVE",
       ts: Date.now(),
@@ -142,18 +194,13 @@ export default function CarePlanScreen() {
         reinforcement: [
           "Awesome work!",
           "Great job—keep it going!",
-          "You’re getting stronger every day!",
+          "You're getting stronger every day!",
         ],
       };
 
       await AsyncStorage.setItem(OV_PREFIX + skillId, JSON.stringify(ov));
 
-      // ⭐ Log send to task
-      emitEvent({
-        type: "CAREPLAN_SEND_TO_TASK",
-        ts: Date.now(),
-        goalId: g.id,
-      });
+      emitEvent({ type: "CAREPLAN_SEND_TO_TASK", ts: Date.now(), goalId: g.id });
 
       router.push(`/skill/${encodeURIComponent(skillId)}`);
     } catch (e: any) {
@@ -161,167 +208,180 @@ export default function CarePlanScreen() {
     }
   };
 
-  return (
-    <View style={{ flex: 1, backgroundColor: "#fff" }}>
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 28 }}>
-        <Text style={styles.title}>Care Plan</Text>
-        <Text style={styles.sub}>Define goals together, then Send to Task to run a kid-friendly checklist.</Text>
+  const exportJson = async () => {
+    try {
+      const full = await loadCarePlan();
+      await saveCarePlan(full);
+      emitEvent({ type: "CAREPLAN_EXPORT", ts: Date.now() });
+      Alert.alert("Export ready", "Use the Clinician tab to export the full snapshot.");
+    } catch (e: any) {
+      Alert.alert("Export failed", e?.message ?? "Unable to export.");
+    }
+  };
 
-        <View style={styles.headerRow}>
-          <Primary label="New Goal" onPress={startNew} />
-          <Ghost
-            label="Export JSON"
-            onPress={async () => {
-              try {
-                const full = await loadCarePlan();
-                await saveCarePlan(full);
+  const renderItem: ListRenderItem<RowItem> = ({ item }) => {
+    if (item.type === "header") {
+      return (
+        <View>
+          <Text style={styles.title}>Care Plan</Text>
+          <Text style={styles.sub}>Define goals together, then Send to Task to run a kid-friendly checklist.</Text>
 
-                // ⭐ Log export
-                emitEvent({
-                  type: "CAREPLAN_EXPORT",
-                  ts: Date.now(),
-                });
+          <View style={styles.headerRow}>
+            <Primary label="New Goal" onPress={startNew} />
+            <Ghost label="Export JSON" onPress={exportJson} />
+          </View>
+        </View>
+      );
+    }
 
-                Alert.alert("Export ready", "Use the Clinician tab to export the full snapshot.");
-              } catch (e: any) {
-                Alert.alert("Export failed", e?.message ?? "Unable to export.");
-              }
-            }}
+    if (item.type === "section") {
+      return (
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>
+            {item.title} ({item.count})
+          </Text>
+
+          {item.count === 0 ? (
+            <Text style={styles.muted}>
+              {item.title.startsWith("Active") ? "No active goals yet." : "No archived goals."}
+            </Text>
+          ) : (
+            <Text style={styles.muted}>Tap a goal to edit, archive, or send to task.</Text>
+          )}
+        </View>
+      );
+    }
+
+    if (item.type === "goal") {
+      return (
+        <View style={[styles.card, { padding: 0 }]}>
+          <GoalRow
+            g={item.goal}
+            onEdit={() => startEdit(item.goal)}
+            onDelete={() => deleteGoal(item.goal.id)}
+            onToggle={() => toggleActive(item.goal)}
+            onSendToTask={() => sendToTask(item.goal)}
           />
         </View>
+      );
+    }
 
-        <Card title={`Active Goals (${activeGoals.length})`}>
-          {activeGoals.length === 0 ? (
-            <Text style={styles.muted}>No active goals yet.</Text>
-          ) : (
-            <FlatList
-              data={activeGoals}
-              keyExtractor={(g) => g.id}
-              renderItem={({ item }) => (
-                <GoalRow
-                  g={item}
-                  onEdit={() => startEdit(item)}
-                  onDelete={() => deleteGoal(item.id)}
-                  onToggle={() => toggleActive(item)}
-                  onSendToTask={() => sendToTask(item)}
-                />
-              )}
-            />
-          )}
-        </Card>
+    // footer
+    return (
+      <Text style={styles.footerNote}>Last updated: {new Date(item.updatedAt).toLocaleString()}</Text>
+    );
+  };
 
-        <Card title={`Archived (${archivedGoals.length})`}>
-          {archivedGoals.length === 0 ? (
-            <Text style={styles.muted}>No archived goals.</Text>
-          ) : (
-            <FlatList
-              data={archivedGoals}
-              keyExtractor={(g) => g.id}
-              renderItem={({ item }) => (
-                <GoalRow
-                  g={item}
-                  onEdit={() => startEdit(item)}
-                  onDelete={() => deleteGoal(item.id)}
-                  onToggle={() => toggleActive(item)}
-                  onSendToTask={() => sendToTask(item)}
-                />
-              )}
-            />
-          )}
-        </Card>
-
-        <Text style={styles.footerNote}>
-          Last updated: {new Date(plan.updatedAt).toLocaleString()}
-        </Text>
-      </ScrollView>
+  return (
+    <View style={{ flex: 1, backgroundColor: "#fff" }}>
+      <FlatList
+        data={rows}
+        keyExtractor={(item, idx) =>
+          item.type === "goal" ? `goal:${item.goal.id}` : `${item.type}:${idx}`
+        }
+        contentContainerStyle={{ padding: 16, paddingBottom: 28 }}
+        renderItem={renderItem}
+        ItemSeparatorComponent={() => <View style={{ height: 10 }} />}
+      />
 
       {/* ---------- Editor Modal ---------- */}
       <Modal visible={!!editing} animationType="slide" onRequestClose={() => setEditing(null)}>
         {editing && (
-          <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40, backgroundColor: "#fff" }}>
-            <Text style={styles.title}>Edit Goal</Text>
+          <FlatList
+            data={[{ key: "content" }]}
+            keyExtractor={(i) => i.key}
+            contentContainerStyle={{ padding: 16, paddingBottom: 40, backgroundColor: "#fff" }}
+            renderItem={() => (
+              <View>
+                <Text style={styles.title}>Edit Goal</Text>
 
-            <Label>Title</Label>
-            <Input
-              value={editing.title}
-              onChangeText={(t) => setEditing({ ...editing, title: t })}
-              placeholder="e.g., Morning Routine"
-            />
-
-            <Label>Area</Label>
-            <RowChips
-              options={["ADL", "Communication", "Social", "Regulation", "Academics", "Community"]}
-              value={editing.area}
-              onChange={(v) => setEditing({ ...editing, area: v as any })}
-            />
-
-            <Label>Priority</Label>
-            <RowChips
-              options={["1", "2", "3"]}
-              value={String(editing.priority)}
-              onChange={(v) => setEditing({ ...editing, priority: Number(v) as 1 | 2 | 3 })}
-            />
-
-            <Label>Notes</Label>
-            <Input
-              multiline
-              value={editing.notes ?? ""}
-              onChangeText={(t) => setEditing({ ...editing, notes: t })}
-              placeholder="Clinician notes / context"
-            />
-
-            <Divider />
-
-            <Text style={styles.h2}>Steps</Text>
-
-            {editing.steps.map((s, idx) => (
-              <View key={s.id} style={styles.stepCard}>
-                <Label>Step {idx + 1} — Text</Label>
+                <Label>Title</Label>
                 <Input
-                  value={s.text}
-                  onChangeText={(t) => updateStep(editing, setEditing, s.id, { text: t })}
-                  placeholder="Describe the step"
+                  value={editing.title}
+                  onChangeText={(t) => setEditing({ ...editing, title: t })}
+                  placeholder="e.g., Morning Routine"
                 />
 
-                <Label>Coach Prompt (spoken)</Label>
-                <Input
-                  value={s.prompt ?? ""}
-                  onChangeText={(t) => updateStep(editing, setEditing, s.id, { prompt: t })}
-                  placeholder='e.g., "Let’s brush for 2 minutes"'
+                <Label>Area</Label>
+                <RowChips
+                  options={["ADL", "Communication", "Social", "Regulation", "Academics", "Community"]}
+                  value={editing.area}
+                  onChange={(v) => setEditing({ ...editing, area: v as any })}
                 />
 
-                <Label>Success Criteria</Label>
-                <Input
-                  value={s.successCriteria ?? ""}
-                  onChangeText={(t) => updateStep(editing, setEditing, s.id, { successCriteria: t })}
-                  placeholder="How we know it worked"
+                <Label>Priority</Label>
+                <RowChips
+                  options={["1", "2", "3"]}
+                  value={String(editing.priority)}
+                  onChange={(v) => setEditing({ ...editing, priority: Number(v) as 1 | 2 | 3 })}
                 />
 
-                <Label>Suggested Duration (sec)</Label>
+                <Label>Notes</Label>
                 <Input
-                  keyboardType="number-pad"
-                  value={String(s.durationSec ?? "")}
-                  onChangeText={(t) =>
-                    updateStep(editing, setEditing, s.id, { durationSec: Number(t) || undefined })
-                  }
-                  placeholder="e.g., 120"
+                  multiline
+                  value={editing.notes ?? ""}
+                  onChangeText={(t) => setEditing({ ...editing, notes: t })}
+                  placeholder="Clinician notes / context"
                 />
 
-                <View style={styles.row}>
-                  <Ghost label="Delete Step" onPress={() => removeStep(editing, setEditing, s.id)} />
+                <Divider />
+
+                <Text style={styles.h2}>Steps</Text>
+
+                {editing.steps.map((s, idx) => (
+                  <View key={s.id} style={styles.stepCard}>
+                    <Label>Step {idx + 1} — Text</Label>
+                    <Input
+                      value={s.text}
+                      onChangeText={(t) => updateStep(editing, setEditing, s.id, { text: t })}
+                      placeholder="Describe the step"
+                    />
+
+                    <Label>Coach Prompt (spoken)</Label>
+                    <Input
+                      value={s.prompt ?? ""}
+                      onChangeText={(t) => updateStep(editing, setEditing, s.id, { prompt: t })}
+                      placeholder='e.g., "Let’s brush for 2 minutes"'
+                    />
+
+                    <Label>Success Criteria</Label>
+                    <Input
+                      value={s.successCriteria ?? ""}
+                      onChangeText={(t) =>
+                        updateStep(editing, setEditing, s.id, { successCriteria: t })
+                      }
+                      placeholder="How we know it worked"
+                    />
+
+                    <Label>Suggested Duration (sec)</Label>
+                    <Input
+                      keyboardType="number-pad"
+                      value={String(s.durationSec ?? "")}
+                      onChangeText={(t) =>
+                        updateStep(editing, setEditing, s.id, {
+                          durationSec: Number(t) || undefined,
+                        })
+                      }
+                      placeholder="e.g., 120"
+                    />
+
+                    <View style={styles.row}>
+                      <Ghost label="Delete Step" onPress={() => removeStep(editing, setEditing, s.id)} />
+                    </View>
+                  </View>
+                ))}
+
+                <View style={{ height: 8 }} />
+                <Ghost label="Add Step" onPress={() => addStep(editing, setEditing)} />
+
+                <View style={{ height: 16 }} />
+                <View style={styles.headerRow}>
+                  <Danger label="Cancel" onPress={() => setEditing(null)} />
+                  <Primary label="Save Goal" onPress={saveEdit} />
                 </View>
               </View>
-            ))}
-
-            <View style={{ height: 8 }} />
-            <Ghost label="Add Step" onPress={() => addStep(editing, setEditing)} />
-
-            <View style={{ height: 16 }} />
-            <View style={styles.headerRow}>
-              <Danger label="Cancel" onPress={() => setEditing(null)} />
-              <Primary label="Save Goal" onPress={saveEdit} />
-            </View>
-          </ScrollView>
+            )}
+          />
         )}
       </Modal>
     </View>
@@ -391,17 +451,8 @@ function GoalRow({
   );
 }
 
-function Card({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <View style={styles.card}>
-      <Text style={styles.cardTitle}>{title}</Text>
-      <View style={{ marginTop: 8 }}>{children}</View>
-    </View>
-  );
-}
-
 function Row({ children }: { children: React.ReactNode }) {
-  return <View style={{ flexDirection: "row", gap: 8, alignItems: "center" }}>{children}</View>;
+  return <View style={{ flexDirection: "row", gap: 8, alignItems: "center", flexWrap: "wrap" }}>{children}</View>;
 }
 
 function Label({ children }: { children: React.ReactNode }) {
@@ -454,8 +505,9 @@ const styles = StyleSheet.create({
 
   headerRow: { flexDirection: "row", gap: 10, marginTop: 12 },
 
+  row: { flexDirection: "row", alignItems: "center", gap: 10 },
+
   card: {
-    marginTop: 14,
     backgroundColor: "#F9FAFB",
     borderWidth: 1,
     borderColor: "#E5E7EB",
@@ -465,9 +517,8 @@ const styles = StyleSheet.create({
   cardTitle: { fontSize: 16, fontWeight: "900", color: "#111827" },
 
   goalRow: {
-    paddingVertical: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: "#E5E7EB",
+    padding: 14,
+    borderRadius: 16,
     flexDirection: "row",
     gap: 10,
     alignItems: "center",
@@ -493,10 +544,10 @@ const styles = StyleSheet.create({
   ghost: { backgroundColor: "#fff", borderWidth: 1, borderColor: "#E5E7EB" },
   ghostTxt: { color: "#111827" },
 
-  muted: { color: "#6b7280" },
+  muted: { color: "#6b7280", marginTop: 6 },
   h2: { fontSize: 18, fontWeight: "900", color: "#111827", marginTop: 6 },
 
-  footerNote: { color: "#6b7280", marginTop: 16, textAlign: "center" },
+  footerNote: { color: "#6b7280", marginTop: 6, textAlign: "center", fontWeight: "700" },
   stepCard: {
     backgroundColor: "#fff",
     borderWidth: 1,
@@ -506,13 +557,3 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
 });
-
-
-
-
-
-
-
-
-
-

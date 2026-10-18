@@ -1,0 +1,13 @@
+{
+  "scope": "development-only welcome-scene presentation trial; not an episode content approval",
+  "episodeId": "episode_mukni0s6_7_l9amsz",
+  "sceneId": "welcome",
+  "approvedBy": "Michel",
+  "approvalSource": "Explicit approval in the portrait opening trial request",
+  "approvalTimestamp": null,
+  "asset": "images/01_departure_portrait.png",
+  "width": 802,
+  "height": 1961,
+  "sha256": "50b1d92f62174aa3df8fca454c78d534438599f72bb0b62ec7ffba3bdef9648a",
+  "preserves": "Approved v6 content/snapshot and original departure binding for watch and invitation"
+}

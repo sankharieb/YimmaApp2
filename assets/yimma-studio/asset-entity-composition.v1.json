@@ -1,0 +1,114 @@
+{
+  "contractName": "AssetEntityCompositionCatalog",
+  "schemaVersion": "1.0.0",
+  "catalogVersion": "1.0.0",
+  "authorship": "HUMAN_AUTHORED_FROM_VERIFIED_SOURCE_ASSETS",
+  "records": [
+    {
+      "contractName": "AssetEntityComposition",
+      "schemaVersion": "1.0.0",
+      "assetId": "environment_bathroom_v1_var1",
+      "primaryEntity": { "entityType": "ENVIRONMENT", "entityId": "bathroom", "semanticName": "bathroom", "visualAuthority": "AUTHORITATIVE" },
+      "compositionType": "ENVIRONMENT_ONLY",
+      "embeddedEntities": []
+    },
+    {
+      "contractName": "AssetEntityComposition",
+      "schemaVersion": "1.0.0",
+      "assetId": "learner_generic_stylized_child_v1",
+      "primaryEntity": { "entityType": "LEARNER", "entityId": "generic_stylized_child_v1", "semanticName": "generic_stylized_child", "visualAuthority": "AUTHORITATIVE" },
+      "compositionType": "CHARACTER_ONLY",
+      "embeddedEntities": []
+    },
+    {
+      "contractName": "AssetEntityComposition",
+      "schemaVersion": "1.0.0",
+      "assetId": "learner_pose_brush_hair_start_v1",
+      "primaryEntity": { "entityType": "LEARNER", "entityId": "generic_stylized_child_v1", "semanticName": "generic_stylized_child", "visualAuthority": "AUTHORITATIVE" },
+      "compositionType": "CHARACTER_WITH_EMBEDDED_OBJECT",
+      "embeddedEntities": [
+        {
+          "entityType": "OBJECT",
+          "semanticName": "hair_brush",
+          "relationship": "HELD_BY_PRIMARY_ENTITY",
+          "visualAuthority": "REFERENCE_ONLY",
+          "separability": "INSEPARABLE",
+          "independentCompositionPolicy": "PROHIBIT_SEPARATE_COMPOSITION",
+          "continuityCompatibility": "INCOMPATIBLE_WITH_INDEPENDENT_CONTINUITY",
+          "embeddedAssetId": null,
+          "evidence": "Verified visual inspection: brush pixels are baked into the approved learner pose PNG."
+        }
+      ]
+    },
+    {
+      "contractName": "AssetEntityComposition",
+      "schemaVersion": "1.0.0",
+      "assetId": "learner_pose_right_hand_near_head_v1",
+      "primaryEntity": { "entityType": "LEARNER", "entityId": "generic_stylized_child_v1", "semanticName": "generic_stylized_child", "visualAuthority": "AUTHORITATIVE" },
+      "compositionType": "CHARACTER_ONLY",
+      "embeddedEntities": [],
+      "externalObjectCompatible": true
+    },
+    {
+      "contractName": "AssetEntityComposition",
+      "schemaVersion": "1.0.0",
+      "assetId": "learner_pose_right_hand_grip_ready_near_head_v1",
+      "primaryEntity": { "entityType": "LEARNER", "entityId": "generic_stylized_child_v1", "semanticName": "generic_stylized_child", "visualAuthority": "AUTHORITATIVE" },
+      "compositionType": "CHARACTER_ONLY",
+      "embeddedEntities": [],
+      "externalObjectCompatible": true
+    },
+    {
+      "contractName": "AssetEntityComposition",
+      "schemaVersion": "1.0.0",
+      "assetId": "object_hair_brush_v2",
+      "primaryEntity": { "entityType": "OBJECT", "entityId": "hair_brush", "semanticName": "hair_brush", "visualAuthority": "AUTHORITATIVE" },
+      "compositionType": "OBJECT_ONLY",
+      "embeddedEntities": []
+    },
+    {
+      "contractName": "AssetEntityComposition",
+      "schemaVersion": "1.0.0",
+      "assetId": "pose_brush_hair_v1",
+      "primaryEntity": { "entityType": "CHARACTER", "entityId": "yimma", "semanticName": "yimma", "visualAuthority": "AUTHORITATIVE" },
+      "compositionType": "CHARACTER_WITH_EMBEDDED_OBJECT",
+      "embeddedEntities": [
+        {
+          "entityType": "OBJECT",
+          "semanticName": "hair_brush",
+          "relationship": "HELD_BY_PRIMARY_ENTITY",
+          "visualAuthority": "POSE_GUIDANCE_ONLY",
+          "separability": "INSEPARABLE",
+          "independentCompositionPolicy": "PROHIBIT_SEPARATE_COMPOSITION",
+          "continuityCompatibility": "INCOMPATIBLE_WITH_INDEPENDENT_CONTINUITY",
+          "embeddedAssetId": null,
+          "evidence": "Verified visual inspection: brush-like teaching-object pixels are baked into the approved Yimma pose PNG."
+        }
+      ]
+    },
+    {
+      "contractName": "AssetEntityComposition",
+      "schemaVersion": "1.0.0",
+      "assetId": "pose_idle_v1",
+      "primaryEntity": { "entityType": "CHARACTER", "entityId": "yimma", "semanticName": "yimma", "visualAuthority": "AUTHORITATIVE" },
+      "compositionType": "CHARACTER_ONLY",
+      "embeddedEntities": []
+    },
+    {
+      "contractName": "AssetEntityComposition",
+      "schemaVersion": "1.0.0",
+      "assetId": "pose_look_right_v1_var2",
+      "primaryEntity": { "entityType": "CHARACTER", "entityId": "yimma", "semanticName": "yimma", "visualAuthority": "AUTHORITATIVE" },
+      "compositionType": "CHARACTER_ONLY",
+      "embeddedEntities": []
+    },
+    {
+      "contractName": "AssetEntityComposition",
+      "schemaVersion": "1.0.0",
+      "assetId": "pose_point_right_v1_var3",
+      "primaryEntity": { "entityType": "CHARACTER", "entityId": "yimma", "semanticName": "yimma", "visualAuthority": "AUTHORITATIVE" },
+      "compositionType": "CHARACTER_ONLY",
+      "embeddedEntities": []
+    }
+  ]
+}

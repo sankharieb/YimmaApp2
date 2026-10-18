@@ -1,0 +1,19 @@
+{
+  "contractName": "ActionDefinition", "schemaVersion": "1.0.0", "actionDefinitionId": "shoe_foot_entry", "actionSemantic": "FOOT_ENTERS_SHOE", "applicableSkillIds": ["put_on_shoes", "dressing_practice_demo"],
+  "actorRequirements": { "participantId": "learner", "participantType": "LEARNER", "requiredBodyParts": ["right_foot", "right_heel"] },
+  "primaryObjectRequirement": { "objectId": "shoe_right", "objectType": "TEACHING_OBJECT" },
+  "motorComponents": [
+    { "componentId": "stabilize_primary_object", "participantId": "learner", "participantType": "LEARNER", "bodyPart": "left_hand", "primitive": "STABILIZE", "targetObjectId": "shoe_right", "path": { "from": "shoe_open", "to": "shoe_open", "direction": "STATIONARY" }, "speed": "gentle", "offsetMs": 0, "durationMs": 3600, "synchronizationGroupId": "primary_action_group" },
+    { "componentId": "insert_foot", "participantId": "learner", "participantType": "LEARNER", "bodyPart": "right_foot", "primitive": "INSERT", "targetObjectId": "shoe_right", "path": { "from": "outside_shoe", "to": "shoe_interior", "direction": "ANTERIOR_INFERIOR" }, "speed": "slow_deliberate", "offsetMs": 400, "durationMs": 2600, "synchronizationGroupId": "primary_action_group" },
+    { "componentId": "seat_heel", "participantId": "learner", "participantType": "LEARNER", "bodyPart": "right_heel", "primitive": "SEAT", "targetObjectId": "shoe_right", "path": { "from": "above_heel_cup", "to": "heel_cup", "direction": "INFERIOR" }, "speed": "gentle", "offsetMs": 3000, "durationMs": 600, "synchronizationGroupId": "primary_action_group" }
+  ],
+  "objectRelationships": [{ "relationshipId": "shoe_stabilized_during_entry", "actorParticipantId": "learner", "actorBodyPart": "left_hand", "objectId": "shoe_right", "relationshipType": "STABILIZED_BY_ACTOR" }],
+  "contactRequirements": [
+    { "contactId": "foot_enters_object_interior", "sourceParticipantId": "learner", "sourceRegion": "right_foot", "targetObjectId": "shoe_right", "targetRegion": "interior", "contactType": "ENCLOSURE_CONTACT", "startSpatialIntent": "outside_shoe", "endSpatialIntent": "shoe_interior", "maintained": true, "terminal": false, "visibilityPriority": "VERY_HIGH" },
+    { "contactId": "heel_seats_in_terminal_region", "sourceParticipantId": "learner", "sourceRegion": "right_heel", "targetObjectId": "shoe_right", "targetRegion": "heel_cup", "contactType": "TERMINAL_SEATING", "startSpatialIntent": "above_heel_cup", "endSpatialIntent": "heel_cup", "maintained": false, "terminal": true, "visibilityPriority": "HIGH" }
+  ],
+  "startStateRequirements": ["right_foot_outside_shoe", "shoe_open_and_stable"], "endStateRequirements": ["right_foot_inside_shoe", "right_heel_seated_in_heel_cup"],
+  "observableSuccess": ["foot_inside_shoe", "heel_seated_in_heel_cup"], "commonErrors": ["shoe_not_stabilized", "toes_miss_opening", "heel_not_seated"],
+  "defaultMotionIntent": "INSERT_AND_SEAT_WITH_STABILIZED_OBJECT", "sensoryTags": ["slow_deliberate", "continuous_predictable_motion", "observation_hold_required"], "ontologyVersion": "1.0.0",
+  "approvalStatus": "APPROVED", "productionEligible": true, "approvalProvenance": { "source": "CONTROLLED_SHADOW_TEST_FIXTURE", "approvedBy": null, "approvedAt": null }
+}

@@ -1,0 +1,14 @@
+{
+  "target": "generated_clip",
+  "subjectLabel": "cloud",
+  "input": {
+    "drawing": {
+      "signature": "cloud-preview",
+      "subjectGuess": "cloud",
+      "recognizedSubjects": ["cloud"],
+      "strokes": [
+        { "color": "#334155", "width": 8, "path": [[0.18, 0.48], [0.28, 0.38], [0.39, 0.42], [0.48, 0.32], [0.6, 0.35], [0.7, 0.43], [0.82, 0.4]] }
+      ]
+    }
+  }
+}

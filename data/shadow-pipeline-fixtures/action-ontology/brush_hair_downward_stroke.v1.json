@@ -1,0 +1,15 @@
+{
+  "contractName": "ActionDefinition", "schemaVersion": "1.0.0", "actionDefinitionId": "brush_hair_downward_stroke", "actionSemantic": "BRUSH_DOWNWARD_STROKE", "applicableSkillIds": ["brush_hair", "grooming_practice_demo"],
+  "actorRequirements": { "participantId": "learner", "participantType": "LEARNER", "requiredBodyParts": ["right_hand"] },
+  "primaryObjectRequirement": { "objectId": "hairbrush", "objectType": "TEACHING_OBJECT" },
+  "motorComponents": [
+    { "componentId": "grip_primary_object", "participantId": "learner", "participantType": "LEARNER", "bodyPart": "right_hand", "primitive": "GRIP", "targetObjectId": "hairbrush", "path": { "from": "handle_gripped", "to": "handle_gripped", "direction": "STATIONARY" }, "speed": "gentle", "offsetMs": 0, "durationMs": 3200, "synchronizationGroupId": "primary_action_group" },
+    { "componentId": "translate_primary_object", "participantId": "learner", "participantType": "LEARNER", "bodyPart": "right_hand", "primitive": "TRANSLATE", "targetObjectId": "hairbrush", "path": { "from": "top_of_hair", "to": "lower_hair", "direction": "INFERIOR" }, "speed": "slow_deliberate", "offsetMs": 400, "durationMs": 2800, "synchronizationGroupId": "primary_action_group" }
+  ],
+  "objectRelationships": [{ "relationshipId": "hand_grips_object", "actorParticipantId": "learner", "actorBodyPart": "right_hand", "objectId": "hairbrush", "relationshipType": "ATTACHED_TO_ACTOR" }],
+  "contactRequirements": [{ "contactId": "bristles_contact_target_surface", "sourceObjectId": "hairbrush", "sourceRegion": "bristles", "targetParticipantId": "learner", "targetRegion": "hair", "contactType": "SURFACE_CONTACT", "startSpatialIntent": "top_of_hair", "endSpatialIntent": "lower_hair", "maintained": true, "terminal": false, "visibilityPriority": "VERY_HIGH" }],
+  "startStateRequirements": ["right_hand_grips_handle", "bristles_contact_top_of_hair"], "endStateRequirements": ["brush_reaches_lower_hair", "bristle_contact_preserved"],
+  "observableSuccess": ["brush_reaches_lower_hair", "contact_remains_established_throughout_movement"], "commonErrors": ["contact_lost", "movement_reverses", "object_not_gripped"],
+  "defaultMotionIntent": "MOVE_INFERIOR_WITH_MAINTAINED_CONTACT", "sensoryTags": ["slow_deliberate", "continuous_predictable_motion", "observation_hold_required"], "ontologyVersion": "1.0.0",
+  "approvalStatus": "APPROVED", "productionEligible": true, "approvalProvenance": { "source": "CONTROLLED_SHADOW_TEST_FIXTURE", "approvedBy": null, "approvedAt": null }
+}

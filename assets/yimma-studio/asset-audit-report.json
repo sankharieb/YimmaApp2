@@ -1,0 +1,945 @@
+{
+  "generatedAt": "2026-09-08T02:16:46.427Z",
+  "assetCount": 402,
+  "countsByCategory": {
+    "canonical": 21,
+    "character": 6,
+    "expression": 44,
+    "pose": 101,
+    "reference": 29,
+    "companion": 7,
+    "environment": 54,
+    "object": 97,
+    "audio": 10,
+    "sound_effect": 3,
+    "lottie": 2,
+    "video_reference": 1,
+    "lesson_scene": 7,
+    "animation": 3,
+    "learner": 1,
+    "unresolved": 11,
+    "learner_pose": 5
+  },
+  "approvedCount": 66,
+  "productionReadyCount": 47,
+  "editoriallyApprovedCount": 66,
+  "technicallyUsableCount": 257,
+  "productionEligibleCount": 47,
+  "unresolvedCount": 36,
+  "warnings": [
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/mascot/reference-pack/mascot_feet_v3.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/mascot/reference-pack/mascot_feet_v4_.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/mascot/reference-pack/mascot_reference_close_up_smile_v2.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/mascot/reference-pack/mascot_reference_eyes_v1.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/mascot/reference-pack/mascot_reference_face_closeup_v1.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/mascot/reference-pack/mascot_reference_face_closeup_v2.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/mascot/reference-pack/mascot_reference_feet_v5.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/mascot/reference-pack/mascot_reference_feet_v6.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/mascot/reference-pack/mascot_reference_feet_v9.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/mascot/reference-pack/mascot_reference_gills_v1.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/mascot/reference-pack/mascot_reference_hands_cross_v1.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/mascot/reference-pack/mascot_reference_hands_holding_another_hands'v1.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/mascot/reference-pack/mascot_reference_hands_pams-upv1.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/mascot/reference-pack/mascot_reference_hands_v5.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/mascot/reference-pack/mascot_reference_point_finger_v1.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/mascot/reference-pack/mascot_smile_v1.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/background/background-school-outside.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/background/background_bedroom.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/background/background_calm_beach_environment.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/background/background_calm_lake_environmen.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/background/background_classroom.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/background/background_colorful_flower_field_.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/background/background_gentle_rainy_nature.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/background/background_kitchen.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/background/background_large_rounded_leave.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/background/background_nts_rounded_trees_with_soft_green.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/background/background_park.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/background/background_rounded_mountains.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/background/background_Scene_soft_beach_environment.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/background/background_snowy_landscape_Elements.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/background/background_soft_flowing_river.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/background/dining/object_drinking_cup_v1.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/background/dining/object_drinking_cup_v2.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/background/dining/object_drinking_cup_v3.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/background/dining/object_fork_v1.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/background/dining/object_fork_v2.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/background/dining/object_plate_v2.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/background/dining/object_plate_v4.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/background/dining/object_spoon_v1.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/background/dining/object_spoon_v2.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/bathroom/bathroom_mirror.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/bathroom/object_bathtub.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/bathroom/object_mirror.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/bathroom/object_potty_training_seat.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/bathroom/object_shampoo_bottle.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/bathroom/object_shower_head.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/bathroom/object_sink.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/bathroom/object_step_stool.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/bathroom/object_toilet.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/bathroom/object_toilet_paper.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/bathroom/object_water_faucet.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/bedroom/bedroom_bed_rug-nightstand.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/bedroom/object_alarm_clock.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/bedroom/object_bed.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/bedroom/object_bedside_lamp.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/bedroom/object_blanket.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/bedroom/object_book.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/bedroom/object_bookshelf.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/bedroom/object_pillow.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/bedroom/object_stuffed_animal.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/bedroom/object_toy_box.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/calm/calm_fidget_spinner.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/calm/calm_stress_ball.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/calm/object_breathing_bubble.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/calm/object_calm_jar.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/calm/object_calm_star.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/calm/object_fidget_toy.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/calm/object_fidget_toy_alt.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/calm/object_headphones.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/calm/object_sensory_ball.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/calm/object_timer.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/calm/object_weighted_blanket.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/cleaning/cleaning_spray_bottle.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/cleaning/object_broom.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/cleaning/object_cleaning_sponge.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/cleaning/object_dustpan.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/cleaning/object_folded_clothes.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/cleaning/object_laundry_basket.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/cleaning/object_trash_bag.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/cleaning/object_trash_can.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/clothing/object_gloves.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/clothing/object_hat.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/clothing/object_jacket.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/clothing/object_pajamas.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/clothing/object_pants.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/clothing/object_school_uniform_shirt.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/clothing/object_shirt.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/clothing/object_shoes.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/clothing/object_shorts.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/clothing/object_socks.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/clothing/object_sweater.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/household/household_chair.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/household/household_table.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/kitchen/object_apple.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/kitchen/object_banana.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/kitchen/object_bowl.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/kitchen/object_cereal_bowl.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/kitchen/object_child_safe_knife.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/kitchen/object_cup.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/kitchen/object_fork.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/kitchen/object_lunch_box.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/kitchen/object_milk_carton.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/kitchen/object_plate.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/kitchen/object_sandwich.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/kitchen/object_spoon.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/kitchen/object_water_bottle.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/nature/nature_bird.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/nature/nature_boat.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/nature/nature_cloud.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/nature/nature_flower.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/nature/nature_forest.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/nature/nature_junglejungle.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/nature/nature_lake.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/nature/nature_mountain.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/nature/nature_park.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/nature/nature_river.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/nature/nature_rock.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/nature/nature_sun.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/nature/nature_tree.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/school/object_backpack.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/school/object_chair.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/school/object_colored_pencils.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/school/object_crayons.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/school/object_glue_stick.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/school/object_kid_safe_scissors.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/school/object_notebook.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/school/object_pencil.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/school/object_school_desk.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/toys/object_building_blocks.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/toys/object_puzzle_pieces.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/toys/object_toy.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/toys/object_toy_car.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/toys/toy_blocks.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/toys/toy_teddy_bear.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/transport/transport_parking.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/transport/transport_road.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/weather/weather_day.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/weather/weather_night.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/weather/weather_rain.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/weather/weather_snow.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "mislabeled_png_payload",
+      "path": "assets/environments/weather/weather_sunset.png",
+      "detectedFormat": "jpeg"
+    },
+    {
+      "type": "learner_asset_safety_blocked",
+      "path": "assets/learners/generic_stylized_child_v1/poses/assetslearnersgeneric_stylized_child_v1motion-layersbrush_hair_downward_stroke_v1body_base.png",
+      "assetId": "learner_pose_brush_hair_downward_v1",
+      "reasons": [
+        "LEARNER_PROVENANCE_NOT_APPROVED",
+        "LEARNER_PRIVATE_PHOTO_PROVENANCE_REJECTED",
+        "LEARNER_CONTINUITY_LOCK_REQUIRED"
+      ]
+    },
+    {
+      "type": "asset_id_collision_preserved_as_variants",
+      "assetId": "canonical_neutral_v1",
+      "paths": [
+        "assets/mascot/canonical/expression_neutral.png",
+        "assets/mascot/canonical/mascot_canonical_neutral.png"
+      ]
+    },
+    {
+      "type": "asset_id_collision_preserved_as_variants",
+      "assetId": "expression_curious_v2",
+      "paths": [
+        "assets/mascot/expressions/mascot_expression_curious_v2.png",
+        "assets/mascot/expressions/masscot-expression_curious_v2.png"
+      ]
+    },
+    {
+      "type": "asset_id_collision_preserved_as_variants",
+      "assetId": "expression_happy_v1",
+      "paths": [
+        "assets/mascot/expressions/mascot_expression_happy.png",
+        "assets/mascot/expressions/mascot_expression_happy_v1.png"
+      ]
+    },
+    {
+      "type": "asset_id_collision_preserved_as_variants",
+      "assetId": "expression_proud_v1",
+      "paths": [
+        "assets/mascot/expressions/mascot_expression_proud_celebration_v1.png",
+        "assets/mascot/expressions/mascot_expression_proud_v1.png"
+      ]
+    },
+    {
+      "type": "asset_id_collision_preserved_as_variants",
+      "assetId": "pose_look_right_v1",
+      "paths": [
+        "assets/mascot/poses/mascot_look_right.png",
+        "assets/mascot/poses/mascot_pose_look_right.png"
+      ]
+    },
+    {
+      "type": "asset_id_collision_preserved_as_variants",
+      "assetId": "pose_point_right_v1",
+      "paths": [
+        "assets/mascot/poses/mascot_point_right.png",
+        "assets/mascot/poses/mascot_pose_point_right.png",
+        "assets/mascot/poses/mascot_pose_point_right_v1.png"
+      ]
+    },
+    {
+      "type": "asset_id_collision_preserved_as_variants",
+      "assetId": "pose_brush_teeth_v1",
+      "paths": [
+        "assets/mascot/poses/mascot_pose_brush_teeth.png",
+        "assets/mascot/poses/mascot_pose_brush_teeth_v1.png"
+      ]
+    },
+    {
+      "type": "asset_id_collision_preserved_as_variants",
+      "assetId": "pose_dry_hands_v1",
+      "paths": [
+        "assets/mascot/poses/mascot_pose_dry_hands.png",
+        "assets/mascot/poses/mascot_pose_dry_hands_v1.png"
+      ]
+    },
+    {
+      "type": "asset_id_collision_preserved_as_variants",
+      "assetId": "pose_point_down_v1",
+      "paths": [
+        "assets/mascot/poses/mascot_pose_point_down.png",
+        "assets/mascot/poses/mascot_pose_point_down_v1.png"
+      ]
+    },
+    {
+      "type": "asset_id_collision_preserved_as_variants",
+      "assetId": "pose_point_left_v1",
+      "paths": [
+        "assets/mascot/poses/mascot_pose_point_left.png",
+        "assets/mascot/poses/mascot_pose_point_left_v1.png"
+      ]
+    },
+    {
+      "type": "asset_id_collision_preserved_as_variants",
+      "assetId": "pose_point_up_v1",
+      "paths": [
+        "assets/mascot/poses/mascot_pose_point_up.png",
+        "assets/mascot/poses/mascot_pose_point_up_v1.png"
+      ]
+    },
+    {
+      "type": "asset_id_collision_preserved_as_variants",
+      "assetId": "pose_wash_hands_v1",
+      "paths": [
+        "assets/mascot/poses/mascot_pose_wash_hands.png",
+        "assets/mascot/poses/mascot_pose_wash_hands_v1.png"
+      ]
+    },
+    {
+      "type": "asset_id_collision_preserved_as_variants",
+      "assetId": "pose_wave_v1",
+      "paths": [
+        "assets/mascot/poses/mascot_pose_wave.png",
+        "assets/mascot/poses/mascot_pose_wave_v1.png"
+      ]
+    },
+    {
+      "type": "asset_id_collision_preserved_as_variants",
+      "assetId": "companion_neutral_v1",
+      "paths": [
+        "assets/children/companions/bird_learning_companion_01_neutral_v1.png",
+        "assets/children/companions/capybara_learning_companion_01_neutral_v1.png",
+        "assets/children/companions/frog_learning_companion_01_neutral_v1.png",
+        "assets/children/companions/slow_loris_learning_companion_01_neutral_v1.png",
+        "assets/children/companions/turtle_learning_companion_01_neutral_v1.png",
+        "assets/children/companions/yimma_teacher_neutral_v1.png"
+      ]
+    },
+    {
+      "type": "asset_id_collision_preserved_as_variants",
+      "assetId": "environment_bathroom_v1",
+      "paths": [
+        "assets/environments/background/background_bathroom.png",
+        "assets/environments/bathroom/bathroom_mirror.png"
+      ]
+    },
+    {
+      "type": "asset_id_collision_preserved_as_variants",
+      "assetId": "environment_calm_v1",
+      "paths": [
+        "assets/environments/background/background_calm_beach_environment.png",
+        "assets/environments/background/background_calm_lake_environmen.png",
+        "assets/environments/calm/calm_fidget_spinner.png",
+        "assets/environments/calm/calm_stress_ball.png"
+      ]
+    },
+    {
+      "type": "asset_id_collision_preserved_as_variants",
+      "assetId": "object_shampoo_bottle_v1",
+      "paths": [
+        "assets/environments/bathroom/object_shampoo_bottle.png",
+        "assets/environments/hygiene/object_shampoo_bottle_v1.png"
+      ]
+    },
+    {
+      "type": "asset_id_collision_preserved_as_variants",
+      "assetId": "object_calm_v1",
+      "paths": [
+        "assets/environments/calm/object_calm_jar.png",
+        "assets/environments/calm/object_calm_star.png"
+      ]
+    },
+    {
+      "type": "asset_id_collision_preserved_as_variants",
+      "assetId": "object_comb_v1",
+      "paths": [
+        "assets/environments/hygiene/object_comb.png",
+        "assets/environments/hygiene/object_comb_v1.png"
+      ]
+    },
+    {
+      "type": "asset_id_collision_preserved_as_variants",
+      "assetId": "object_hair_brush_v1",
+      "paths": [
+        "assets/environments/hygiene/object_hairbrush.png",
+        "assets/environments/hygiene/object_hair_brush_v1.png"
+      ]
+    },
+    {
+      "type": "asset_id_collision_preserved_as_variants",
+      "assetId": "object_toothbrush_v1",
+      "paths": [
+        "assets/environments/hygiene/object_toothbrush.png",
+        "assets/environments/hygiene/object_toothbrush_v1.png"
+      ]
+    },
+    {
+      "type": "asset_id_collision_preserved_as_variants",
+      "assetId": "object_towel_v1",
+      "paths": [
+        "assets/environments/hygiene/object_towel.png",
+        "assets/environments/hygiene/object_towel_v1.png"
+      ]
+    },
+    {
+      "type": "asset_id_collision_preserved_as_variants",
+      "assetId": "unresolved_body_base_working_v1",
+      "paths": [
+        "assets/learners/generic_stylized_child_v1/motion-layers/brush_hair_downward_stroke_v1/body_base_working.png",
+        "assets/learners/generic_stylized_child_v1/motion-layers/brush_hair_downward_stroke_v1/body_base_working.psd"
+      ]
+    },
+    {
+      "type": "asset_id_collision_preserved_as_variants",
+      "assetId": "learner_pose_brush_hair_downward_v1",
+      "paths": [
+        "assets/learners/generic_stylized_child_v1/poses/assetslearnersgeneric_stylized_child_v1motion-layersbrush_hair_downward_stroke_v1body_base.png",
+        "assets/learners/generic_stylized_child_v1/poses/learner_pose_brush_hair_downward_v1.png"
+      ]
+    }
+  ]
+}

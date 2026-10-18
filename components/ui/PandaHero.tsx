@@ -1,16 +1,14 @@
-﻿// components/ui/PandaHero.tsx
+// components/ui/PandaHero.tsx
 import { useEffect, useRef } from "react";
-import { Animated, Easing, Image, View } from "react-native";
+import { Animated, Easing, View } from "react-native";
 
-// relative path from components/ui → project root → assets/panda
-const pandaNeutral = require("../../assets/panda/panda-neutral.png");
+import YimmaMascot from "./YimmaMascot";
 
 export default function PandaHero() {
   const scale = useRef(new Animated.Value(1)).current;
   const floatY = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    // gentle breathing scale animation
     Animated.loop(
       Animated.sequence([
         Animated.timing(scale, {
@@ -20,7 +18,7 @@ export default function PandaHero() {
           useNativeDriver: true,
         }),
         Animated.timing(scale, {
-          toValue: 1.0,
+          toValue: 1,
           duration: 1600,
           easing: Easing.inOut(Easing.quad),
           useNativeDriver: true,
@@ -28,7 +26,6 @@ export default function PandaHero() {
       ])
     ).start();
 
-    // subtle floating animation
     Animated.loop(
       Animated.sequence([
         Animated.timing(floatY, {
@@ -50,10 +47,7 @@ export default function PandaHero() {
   return (
     <View style={{ alignItems: "center", justifyContent: "center" }}>
       <Animated.View style={{ transform: [{ translateY: floatY }, { scale }] }}>
-        <Image
-          source={pandaNeutral}
-          style={{ width: 220, height: 220, resizeMode: "contain" }}
-        />
+        <YimmaMascot pose="idle" size={220} />
       </Animated.View>
     </View>
   );

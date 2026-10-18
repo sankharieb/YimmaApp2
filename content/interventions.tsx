@@ -1,72 +1,125 @@
-import * as Speech from "expo-speech";
-import React from "react";
-import { Modal, View, Text, TouchableOpacity, StyleSheet } from "react-native";
-import type { Intervention } from "@ai/policy";
+// content/interventions.tsx
+import { StyleSheet, Text, View } from "react-native";
 
-export function InterventionModal({
-  shown, onClose, intervention,
-}: { shown: boolean; onClose: () => void; intervention: Intervention | null }) {
-  if (!shown || !intervention) return null;
+/**
+ * Intervention model used by Yimma calming / regulation content.
+ * This matches the usage you showed:
+ * - switch(intervention.kind)
+ * - intervention.preset === "breathing" / "squeeze" / etc.
+ */
+export type Intervention = {
+  id: string;
 
-  const say = (t: string) => Speech.speak(t, { rate: 0.98 });
+  // determines how to render
+  kind: "text" | "preset";
 
-  let title = "Let’s try this";
-  let body = "";
-  switch (intervention.kind) {
-    case "CALM_CARD":
-      title = "Take a Calm Break";
-      body =
-        intervention.preset === "breathing" ? "Breathe in… 1…2…3… out… 1…2…3…" :
-        intervention.preset === "squeeze"   ? "Squeeze your hands tight… and relax." :
-                                              "Let’s count 5 things you see.";
-      break;
-    case "ASK_BREAK":
-      title = "Need a Break?";
-      body = "You can ask for a 2-minute break, then we’ll try again.";
-      break;
-    case "VISUAL_TIMER_HINT":
-      title = "Try the Timer";
-      body = "Let’s turn on the visual timer to finish this step together.";
-      break;
-    case "SOCIAL_STORY":
-      title = "Try Again Story";
-      body = "Sometimes we need a second try. First we pause, then we try one small step.";
-      break;
+  // used only when kind === "preset"
+  preset?: "breathing" | "squeeze" | "countdown" | "grounding";
+
+  // optional metadata
+  title?: string;
+  body?: string;
+  tags?: string[];
+};
+
+/** A small starter library (expand anytime). */
+export const INTERVENTIONS: Intervention[] = [
+  {
+    id: "preset-breathing-1",
+    kind: "preset",
+    preset: "breathing",
+    title: "Breathing",
+    tags: ["calm", "breath"],
+  },
+  {
+    id: "preset-squeeze-1",
+    kind: "preset",
+    preset: "squeeze",
+    title: "Squeeze & release",
+    tags: ["calm", "body"],
+  },
+  {
+    id: "preset-grounding-1",
+    kind: "preset",
+    preset: "grounding",
+    title: "5–4–3–2–1 grounding",
+    tags: ["calm", "focus"],
+  },
+  {
+    id: "preset-countdown-1",
+    kind: "preset",
+    preset: "countdown",
+    title: "Slow countdown",
+    tags: ["calm", "focus"],
+  },
+
+  // text examples
+  {
+    id: "text-quiet-corner",
+    kind: "text",
+    title: "Quiet corner",
+    body: "Let’s go to a quiet spot. Sit down. Hands on belly. Slow breaths.",
+    tags: ["calm", "routine"],
+  },
+  {
+    id: "text-visual-break",
+    kind: "text",
+    title: "Visual break",
+    body: "Take a break: water sip, 30 seconds of stillness, then return.",
+    tags: ["break", "routine"],
+  },
+];
+
+/**
+ * Converts an intervention into a short “coach script”.
+ * This is what your UI should display.
+ */
+export function getInterventionText(intervention: Intervention): string {
+  if (intervention.kind === "text") {
+    return intervention.body?.trim() || "Take a short break and breathe slowly.";
   }
 
+  // preset scripts
+  switch (intervention.preset) {
+    case "breathing":
+      return "Breathe in… 1…2…3… out… 1…2…3… (repeat 3 times).";
+    case "squeeze":
+      return "Squeeze your hands tight… hold… and relax. (repeat 3 times)";
+    case "countdown":
+      return "Let’s count down slowly: 5…4…3…2…1… Great job.";
+    case "grounding":
+      return "Name 5 things you see… 4 you feel… 3 you hear… 2 you smell… 1 you taste.";
+    default:
+      return "Let’s slow down together—one calm breath at a time.";
+  }
+}
+
+/**
+ * Optional: a small presentational component if you want to render inside screens quickly.
+ * If you already have your own UI, you can ignore this and just use getInterventionText().
+ */
+export function InterventionCard({ intervention }: { intervention: Intervention }) {
   return (
-    <Modal transparent animationType="fade" onRequestClose={onClose}>
-      <View style={s.bg}>
-        <View style={s.card}>
-          <Text style={s.title}>{title}</Text>
-          <Text style={s.body}>{body}</Text>
-          <View style={{ flexDirection: "row", gap: 10, marginTop: 10 }}>
-            <TouchableOpacity style={[s.btn, s.ghost]} onPress={() => say(body)}>
-              <Text style={s.btnTxt}>??? Speak</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={[s.btn, s.primary]} onPress={onClose}>
-              <Text style={[s.btnTxt, { color: "#fff" }]}>Got it</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </View>
-    </Modal>
+    <View style={styles.card}>
+      {!!intervention.title && <Text style={styles.title}>{intervention.title}</Text>}
+      <Text style={styles.body}>{getInterventionText(intervention)}</Text>
+      {!!intervention.tags?.length && (
+        <Text style={styles.tags}>{intervention.tags.join(" · ")}</Text>
+      )}
+    </View>
   );
 }
 
-const s = StyleSheet.create({
-  bg:{flex:1,backgroundColor:"rgba(0,0,0,0.35)",justifyContent:"center",alignItems:"center"},
-  card:{width:"86%",backgroundColor:"#fff",borderRadius:12,padding:16,borderWidth:1,borderColor:"#e5e7eb"},
-  title:{fontWeight:"900",fontSize:18,color:"#111827"},
-  body:{marginTop:6,color:"#111827"},
-  btn:{paddingVertical:10,paddingHorizontal:14,borderRadius:10},
-  primary:{backgroundColor:"#2563eb",borderColor:"#2563eb"},
-  ghost:{borderWidth:1,borderColor:"#e5e7eb",backgroundColor:"#fff"},
-  btnTxt:{fontWeight:"900",color:"#111827"},
+const styles = StyleSheet.create({
+  card: {
+    backgroundColor: "#fff",
+    borderWidth: 1,
+    borderColor: "#E5E7EB",
+    borderRadius: 14,
+    padding: 12,
+    marginTop: 10,
+  },
+  title: { fontWeight: "900", color: "#111827", fontSize: 16 },
+  body: { marginTop: 6, color: "#334155", fontWeight: "600", lineHeight: 20 },
+  tags: { marginTop: 8, color: "#6B7280", fontWeight: "700", fontSize: 12 },
 });
-
-
-
-
-
-

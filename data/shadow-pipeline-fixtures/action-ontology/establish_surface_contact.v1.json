@@ -1,0 +1,14 @@
+{
+  "contractName": "ActionDefinition", "schemaVersion": "1.0.0",
+  "actionDefinitionId": "establish_surface_contact", "actionSemantic": "ESTABLISH_SURFACE_CONTACT", "applicableSkillIds": ["*"],
+  "actorRequirements": { "participantId": "learner", "participantType": "LEARNER", "requiredBodyParts": ["right_hand"] },
+  "primaryObjectRequirement": { "objectId": "$PRIMARY_OBJECT", "objectType": "TEACHING_OBJECT" },
+  "motorComponents": [{ "componentId": "bring_object_to_target_surface", "participantId": "learner", "participantType": "LEARNER", "bodyPart": "right_hand", "primitive": "CONTACT", "targetObjectId": "$PRIMARY_OBJECT", "path": { "from": "held_ready", "to": "top_of_hair", "direction": "SUPERIOR" }, "speed": "slow_deliberate", "offsetMs": 0, "durationMs": 2200, "synchronizationGroupId": "contact_group" }],
+  "objectRelationships": [{ "relationshipId": "hand_holds_primary_object", "actorParticipantId": "learner", "actorBodyPart": "right_hand", "objectId": "$PRIMARY_OBJECT", "relationshipType": "ATTACHED_TO_ACTOR" }],
+  "contactRequirements": [{ "contactId": "primary_object_contacts_hair", "sourceObjectId": "$PRIMARY_OBJECT", "sourceRegion": "bristles", "targetParticipantId": "learner", "targetRegion": "hair", "contactType": "SURFACE_CONTACT", "startSpatialIntent": "top_of_hair", "endSpatialIntent": "top_of_hair", "maintained": true, "terminal": false, "visibilityPriority": "VERY_HIGH" }],
+  "startStateRequirements": ["primary_object_held", "hair_visible"], "endStateRequirements": ["contact_established_at_top_of_hair"],
+  "observableSuccess": ["primary_object_contacts_top_of_hair"], "commonErrors": ["contact_not_established"],
+  "defaultMotionIntent": "ESTABLISH_VISIBLE_SURFACE_CONTACT", "sensoryTags": ["slow_deliberate", "observation_hold_required"], "ontologyVersion": "1.0.0",
+  "approvalStatus": "APPROVED", "productionEligible": true,
+  "approvalProvenance": { "source": "CONTROLLED_SHADOW_TEST_FIXTURE", "approvedBy": null, "approvedAt": null }
+}

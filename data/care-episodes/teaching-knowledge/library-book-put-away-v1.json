@@ -1,0 +1,40 @@
+{
+  "id": "library_book_put_away_v1",
+  "version": 1,
+  "label": "Reviewed skill knowledge reused by the engine; not unrestricted automatic knowledge creation",
+  "scope": "Putting away one ordinary closed book in an agreed reachable place. Excludes fragile, oversized or unusually heavy items and library-specific shelving rules.",
+  "review": {
+    "status": "editorial_source_review_completed",
+    "reviewer": "Codex",
+    "date": "2026-10-04",
+    "kind": "AI editorial review of scope, explanations, demonstrations, stopping, assistance, privacy and source alignment",
+    "notClaimed": ["Michel content approval", "professional or clinical certification", "episode/media approval", "suitability for an individual learner"],
+    "findings": ["General knowledge supplies benefits and action logic without copying grooming", "Reach, grip, storage place and permitted assistance remain personal confirmations", "No physical performance or mastery inferred", "Watching, help and breaks preserve the unconditional story ending", "Ordinary book scope and adaptations are explicit"]
+  },
+  "sources": [
+    {"url":"https://guides.loc.gov/preserving-your-books/storing", "supports":"Shelf storage is suitable for most books; storage technique matters.", "retrieval":"Primary-source search excerpt inspected; full page returned rate limit."},
+    {"url":"https://www.loc.gov/preservation/about/faqs/books.html", "supports":"Careful handling and appropriate storage are preventive book-care measures.", "retrieval":"Primary-source excerpt inspected."}
+  ],
+  "authoredTeachingRationale": "A consistent agreed place helps locate the book next time. Before/action/after, optional watching, permission and help/break alternatives are YIMMA instructional design, not claims that the preservation sources validated this learner's routine.",
+  "generalAnswers": {
+    "purpose": "Keep an ordinary library book ready to find and enjoy again.",
+    "benefits": ["A consistent place helps us find the book next time.", "A steady hold and a clear resting place help care for the book."],
+    "tools": ["one closed ordinary book", "an agreed reachable storage place"],
+    "prerequisites": ["The caregiver confirms that the storage place is stable, clear and reachable.", "The caregiver confirms a comfortable hold or an agreed helper carrying the book."],
+    "concern": "Our friend wants to find the book next time, but it has not been put in its agreed place.",
+    "result": "The same closed book rests securely in its agreed place. Its location is clear for next time.",
+    "assistance": "A helper offers the agreed help and waits for permission before touching our friend or taking the book. Watching is welcome.",
+    "usesHands": true,
+    "routineConfirmed": false,
+    "steps": [{"before":"The same closed book rests on a stable surface. The agreed reachable storage place is clear. Connected hands are ready for the caregiver-confirmed hold.","action":"Use the agreed steady hold to lift and place the closed book in its clear storage place. An agreed helper may carry it instead.","why":"A steady hold helps care for the book. Putting it in the agreed place helps us find it next time.","after":"The same book is supported and stable in its agreed place. Release the hold, then rest the hands."}],
+    "difficulties": [{"condition":"The storage place is crowded, out of comfortable reach, or the book is difficult to hold.","stop":"Stop before reaching farther or forcing the book into a crowded space. Keep it supported or set it on the stable surface.","help":"Our friend can ask for help in their agreed way. The helper offers space or the agreed carrying help and waits for permission.","break":"Leave the closed book safely supported and take a break. Watching or returning later is welcome."}]
+  },
+  "personalConfirmations": [
+    {"key":"bookDescription", "question":"Which ordinary closed book will the fictional demonstration use? This does not assert learner performance."},
+    {"key":"storagePlace", "question":"Confirm its agreed storage place and that it is stable, clear and comfortably reachable."},
+    {"key":"holdPlan", "question":"Confirm a comfortable hold or helper-carries adaptation for this learner and book. Do not infer it from handedness."},
+    {"key":"helpPermission", "question":"Confirm permitted help and how agreement, stopping or help is communicated."}
+  ],
+  "episodeApproval": false,
+  "mediaApproval": false
+}

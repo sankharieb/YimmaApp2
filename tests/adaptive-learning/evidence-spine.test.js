@@ -1,0 +1,53 @@
+"use strict";
+const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
+const adaptive = require("../../lib/adaptive-learning");
+function clone(value) { return JSON.parse(JSON.stringify(value)); }
+function baseOptions(overrides = {}) { return { learningGoalId: "goal_adapter_test", learnerId: "learner_adapter_test", environment: "HOME", context: "REAL_WORLD", taskVariant: "STANDARD", timestamp: "2026-01-01T12:00:00.000Z", ...overrides }; }
+function runEvidenceSpineTests() {
+  const fixtureMap = adaptive.buildEvidenceFixtures(); const fixtures = Object.values(fixtureMap); assert.strictEqual(fixtures.length, 10); fixtures.forEach((item) => assert.strictEqual(adaptive.validateEvidenceForRepository(item).valid, true));
+  const repository = adaptive.createInMemoryEvidenceRepository(); fixtures.forEach((item) => repository.appendEvidence(item)); assert.strictEqual(repository._testOnly, true);
+  assert.strictEqual(repository.getEvidenceForLearner("fixture_learner_cross_domain").length, 10);
+  assert.strictEqual(repository.getEvidenceForSkill("fixture_learner_cross_domain", "brush_hair").length, 5);
+  assert.strictEqual(repository.getEvidenceForGoal("fixture_learner_cross_domain", fixtureMap.brushHairExposure.learningGoalId).length, 1);
+  assert.strictEqual(repository.getEvidenceTimeline({ evidenceType: "INDEPENDENT_PERFORMANCE" }).length, 1);
+  assert.strictEqual(repository.getEvidenceTimeline({ evidenceType: "PROMPTED_PERFORMANCE" }).length, 3);
+  assert.strictEqual(repository.getEvidenceTimeline({ caregiverConfirmed: true }).length, 3);
+  assert.strictEqual(repository.getEvidenceTimeline({ environment: "HOME" }).length, 1);
+  assert.strictEqual(repository.getEvidenceByContextDimension("person", "NEW_PERSON", { isNovel: true }).length, 1);
+  assert.throws(() => repository.getEvidenceByContextDimension("session", "session_123"), /EVIDENCE_CONTEXT_DIMENSION_INVALID/);
+  assert.strictEqual(repository.getEvidenceTimeline({ after: "2026-04-01T00:00:00.000Z" }).length, 2);
+  assert.strictEqual(repository.getEvidenceByAttempt(fixtureMap.algebraError.attemptId).length, 1);
+  assert.strictEqual(repository.getEvidenceBySession(fixtureMap.algebraError.sessionId).length, 1);
+  assert.deepStrictEqual(repository.getEvidenceById(fixtureMap.brushHairPrompted.evidenceId), fixtureMap.brushHairPrompted);
+  assert.throws(() => repository.appendEvidence(fixtureMap.brushHairPrompted), /EVIDENCE_ALREADY_EXISTS/);
+  assert.strictEqual(Object.isFrozen(repository.getEvidenceById(fixtureMap.algebraError.evidenceId)), true);
+
+  const developmentSource = { id: "obs_1", childId: "learner_adapter_test", observerType: "caregiver", observerId: "caregiver_1", observedAt: "2026-02-01T12:00:00.000Z", relatedSkillIds: ["brush_hair"], evidenceType: "prompted_success", independenceLevel: "verbal_prompt", completionQuality: "successful", confidence: 0.8, contextTags: ["session_fake", "home"], engagementLevel: "positive" }; const developmentBefore = clone(developmentSource);
+  const development = adaptive.developmentObservationToLearningEvidence(developmentSource, baseOptions({ attemptId: "attempt_dev_1", sessionId: "session_dev_1" })); assert.deepStrictEqual(developmentSource, developmentBefore); assert.strictEqual(development.evidenceType, "PROMPTED_PERFORMANCE"); assert.strictEqual(development.promptLevel, "VERBAL_PROMPT"); assert.deepStrictEqual(development.generalizationDimensions, []); assert.deepStrictEqual(development.provenance.originalValues.contextTagsExcludedFromGeneralization, ["session_fake", "home"]);
+
+  const outcome = { sessionOutcomeId: "outcome_1", sessionId: "experience_session_1", childId: "learner_adapter_test", producer: "experience_brain", completedAt: "2026-02-02T12:00:00.000Z", assessmentEvidence: [{ skillId: "brush_hair", assessmentType: "independent_assessment", result: "successful" }, { skillId: "brush_hair", assessmentType: "prompted_assessment", result: "successful", promptLevel: "verbal" }] }; const outcomeBefore = clone(outcome);
+  const outcomeEvidence = adaptive.sessionOutcomeToLearningEvidence(outcome, baseOptions()); assert.deepStrictEqual(outcome, outcomeBefore); assert.strictEqual(outcomeEvidence.length, 2); assert.strictEqual(outcomeEvidence[0].evidenceType, "INDEPENDENT_PERFORMANCE"); assert.strictEqual(outcomeEvidence[1].promptLevel, "VERBAL_PROMPT"); assert(outcomeEvidence.every((item) => item.sessionId === "experience_session_1" && item.attemptId !== item.sessionId));
+  const unsafeOutcome = clone(outcome); delete unsafeOutcome.assessmentEvidence[1].promptLevel; assert.throws(() => adaptive.sessionOutcomeToLearningEvidence(unsafeOutcome, baseOptions()), /EVIDENCE_ADAPTER_PROMPT_REQUIRED/);
+
+  const routine = { id: "routine_session_1", childId: "learner_adapter_test", routineId: "routine_brush", startedAt: 1769947200000, completedAt: 1769947260000, caregiverPresent: true, childAffect: "calm", stepResults: [{ stepId: "brush_step", status: "done", promptLevelUsed: "verbal", completedAt: 1769947230000 }, { stepId: "check_step", status: "done", promptLevelUsed: "independent", completedAt: 1769947260000 }] }; const routineEvidence = adaptive.routineSessionToLearningEvidence(routine, baseOptions({ skillIdByStepId: { brush_step: "brush_hair", check_step: "brush_hair" } })); assert.strictEqual(routineEvidence.length, 2); assert.deepStrictEqual(routineEvidence.map((item) => item.evidenceType), ["PROMPTED_PERFORMANCE", "INDEPENDENT_PERFORMANCE"]);
+  const routineLog = adaptive.routineLogToLearningEvidence({ id: "log_1", skillId: "brush_hair", timestamp: 1769947230000, eventType: "routine_step_completed", stepId: "brush_step", promptLevelUsed: "visual", noteTags: ["school"] }, baseOptions()); assert.strictEqual(routineLog.promptLevel, "VISUAL_PROMPT"); assert.deepStrictEqual(routineLog.generalizationDimensions, []);
+
+  const independenceSource = { routineId: "routine_brush", stepId: "brush_step", mode: "remembered_now", promptLevel: "verbal", observedContexts: ["home", "school"], generalizationOutcome: "worked_well", updatedAt: 1769947230000 }; assert.throws(() => adaptive.independenceRecordToLearningEvidence(independenceSource, baseOptions({ skillId: "brush_hair" })), /EVIDENCE_ADAPTER_TYPED_GENERALIZATION_REQUIRED/); const independence = adaptive.independenceRecordToLearningEvidence(independenceSource, baseOptions({ skillId: "brush_hair", generalizationDimensions: [{ dimension: "environment", value: "HOME", isNovel: false }, { dimension: "environment", value: "SCHOOL", isNovel: true }] })); assert.strictEqual(independence.evidenceType, "GENERALIZATION_PROBE"); assert.deepStrictEqual(independence.generalizationDimensions.map((item) => item.dimension), ["environment", "environment"]); assert.deepStrictEqual(independence.provenance.originalValues.observedContextsExcludedFromGeneralization, ["home", "school"]); assert.strictEqual(independence.caregiverConfirmed, true);
+
+  const completion = adaptive.lessonCompletionToLearningEvidence({ completionId: "completion_1", missionId: "mission_completion_1", episodeId: "episode_completion_1", childId: "learner_adapter_test", requestedSkill: "brush_hair", completedAt: "2026-02-03T12:00:00.000Z", status: "COMPLETED" }, baseOptions()); assert.strictEqual(completion.evidenceType, "SESSION_COMPLETION"); assert.strictEqual(completion.correctness, "NOT_ASSESSED"); assert.strictEqual(completion.independenceLevel, "NOT_OBSERVED");
+  const overclaim = clone(completion); overclaim.correctness = "CORRECT"; const overclaimResult = adaptive.validateEvidenceForRepository(overclaim); assert.strictEqual(overclaimResult.valid, false); assert(overclaimResult.errors.some((item) => item.code === "COMPLETION_OVERCLAIM"));
+
+  const assessment = adaptive.assessmentOutputToLearningEvidence({ assessmentId: "assessment_1", skillId: "basic_addition", observedAt: "2026-02-04T12:00:00.000Z", task: "2+3", response: "5", result: "correct", promptLevel: "visual", confidence: 0.9 }, baseOptions()); assert.strictEqual(assessment.evidenceType, "ASSESSMENT_RESULT"); assert.strictEqual(assessment.promptLevel, "VISUAL_PROMPT"); assert.strictEqual(assessment.correctness, "CORRECT");
+  const caregiver = adaptive.caregiverRealWorldPerformanceToLearningEvidence({ recordId: "caregiver_record_1", learnerId: "learner_adapter_test", skillId: "brush_hair", timestamp: "2026-02-05T12:00:00.000Z", environment: "HOME", context: "MORNING_ROUTINE", taskVariant: "USUAL_BRUSH", responseCode: "COMPLETED", correctness: "OBSERVED_SUCCESS", completionQuality: "SUCCESSFUL", promptLevel: "verbal", generalizationDimensions: [{ dimension: "environment", value: "HOME", isNovel: false }] }, baseOptions()); assert.strictEqual(caregiver.caregiverConfirmed, true); assert.strictEqual(caregiver.independenceLevel, "WITH_SUPPORT");
+
+  const contaminated = clone(caregiver); contaminated.sourceArtifact.authToken = "secret"; assert.strictEqual(adaptive.validateEvidenceForRepository(contaminated).valid, false);
+  const sessionContext = clone(caregiver); sessionContext.generalizationDimensions = [{ dimension: "environment", value: "session_123", isNovel: true }]; assert.strictEqual(adaptive.validateEvidenceForRepository(sessionContext).valid, false);
+  const untypedProbe = clone(fixtureMap.newEnvironmentProbe); untypedProbe.generalizationDimensions = []; assert.strictEqual(adaptive.validateEvidenceForRepository(untypedProbe).valid, false); assert(adaptive.validateEvidenceForRepository(untypedProbe).errors.some((item) => item.code === "UNTYPED_GENERALIZATION"));
+  assert.throws(() => adaptive.caregiverRealWorldPerformanceToLearningEvidence({ recordId: "unsafe", learnerId: "learner_adapter_test", skillId: "brush_hair", timestamp: "2026-02-05T12:00:00.000Z", environment: "HOME", context: "ROUTINE", taskVariant: "BRUSH", responseCode: "DONE", correctness: "OBSERVED_SUCCESS", completionQuality: "SUCCESSFUL", promptLevel: "full_physical" }, baseOptions()), /UNSAFE_LEGACY_MAPPING/);
+
+  const root = path.resolve(__dirname, "../.."); ["lib/mission-runtime/missionRuntimeService.js", "lib/yimma-os/pipelineOrchestrator.js", "components/caregiver/ProductionLessonCreator.tsx", "data/sessionLogs.ts", "domain/independenceOverrides.ts"].forEach((file) => assert.strictEqual(fs.readFileSync(path.join(root, file), "utf8").includes("adaptive-learning/evidence"), false));
+}
+module.exports = { runEvidenceSpineTests };
+if (require.main === module) { try { runEvidenceSpineTests(); console.log("Adaptive learning evidence spine tests PASS"); } catch (error) { console.error("Adaptive learning evidence spine tests FAIL"); console.error(error.stack || error); process.exit(1); } }

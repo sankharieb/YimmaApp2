@@ -1,0 +1,15 @@
+{
+  "target": "generated_clip",
+  "subjectLabel": "tree",
+  "input": {
+    "drawing": {
+      "signature": "tree-preview",
+      "subjectGuess": "tree",
+      "recognizedSubjects": ["tree"],
+      "strokes": [
+        { "color": "#10b981", "width": 8, "path": [[0.36, 0.42], [0.44, 0.24], [0.53, 0.18], [0.63, 0.24], [0.7, 0.41]] },
+        { "color": "#7c2d12", "width": 8, "path": [[0.53, 0.42], [0.53, 0.68]] }
+      ]
+    }
+  }
+}

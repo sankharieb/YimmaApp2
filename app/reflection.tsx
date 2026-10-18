@@ -152,7 +152,8 @@ export default function ReflectionScreen() {
     }
   };
 
-  const goNext = (to: string) => router.push(to);
+  const goNext = (to: string) => router.push(to as any);
+
 
   return (
     <ScrollView contentContainerStyle={styles.container}>

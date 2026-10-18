@@ -1,5 +1,5 @@
-ï»¿// app/(tabs)/calm.tsx
-import { emitEvent } from "@data/events";
+// app/(tabs)/calm.tsx
+import { emitEvent } from "@domain/events";
 import { useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -140,9 +140,9 @@ export default function CalmKit() {
     }
     const id = setInterval(() => {
       const v = breathNow.current;
-      if (v < 0.02) setCue(mode === "box" ? "Hold" : "Exhaleâ€¦");
-      else if (v > 0.98) setCue(mode === "box" ? "Hold" : "Holdâ€¦");
-      else setCue("Inhaleâ€¦");
+      if (v < 0.02) setCue(mode === "box" ? "Hold" : "Exhale…");
+      else if (v > 0.98) setCue(mode === "box" ? "Hold" : "Hold…");
+      else setCue("Inhale…");
     }, 300);
     return () => clearInterval(id);
   }, [running, mode]);
@@ -163,8 +163,8 @@ export default function CalmKit() {
 
       <Text style={styles.title}>Calm Kit</Text>
       <Text style={styles.sub}>
-        {mode === "box" && "Box Breathing â€¢ 4-4-4-4"}
-        {mode === "4-7-8" && "4â€“7â€“8 Breathing"}
+        {mode === "box" && "Box Breathing • 4-4-4-4"}
+        {mode === "4-7-8" && "4–7–8 Breathing"}
         {mode === "rainbow" && "Soothing Colors"}
       </Text>
 
@@ -186,7 +186,7 @@ export default function CalmKit() {
 
       <View style={styles.row}>
         <ModeBtn label="Box" onPress={() => changeMode("box")} active={mode === "box"} />
-        <ModeBtn label="4â€“7â€“8" onPress={() => changeMode("4-7-8")} active={mode === "4-7-8"} />
+        <ModeBtn label="4–7–8" onPress={() => changeMode("4-7-8")} active={mode === "4-7-8"} />
         <ModeBtn label="Rainbow" onPress={() => changeMode("rainbow")} active={mode === "rainbow"} />
       </View>
 
@@ -201,13 +201,13 @@ export default function CalmKit() {
         <SecondaryBtn label="Reset" onPress={resetSession} />
       </View>
 
-      {/* âœ… Finish â†’ Reflection (always visible, safe exit) */}
+      {/* ? Finish ? Reflection (always visible, safe exit) */}
       <TouchableOpacity
         style={styles.finishBtn}
         onPress={finishToReflection}
         activeOpacity={0.85}
       >
-        <Text style={styles.finishText}>Finish â†’ Reflection</Text>
+        <Text style={styles.finishText}>Finish ? Reflection</Text>
       </TouchableOpacity>
 
       <Text style={styles.note}>

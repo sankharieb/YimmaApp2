@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yimma.dev/schemas/graph-manifest.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "graphVersion",
+    "releasedAt",
+    "status",
+    "rootDomainIds",
+    "nodeFiles",
+    "edgeFiles",
+    "deprecatedNodes",
+    "migrationNotes"
+  ],
+  "properties": {
+    "graphVersion": { "type": "string", "minLength": 1 },
+    "releasedAt": { "type": "string", "minLength": 1 },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "active", "deprecated", "archived"]
+    },
+    "rootDomainIds": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "nodeFiles": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "edgeFiles": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "deprecatedNodes": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "migrationNotes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "schemaVersion": { "type": "string" },
+    "buildMetadata": { "type": "object" },
+    "aliasFile": { "type": "string" }
+  }
+}

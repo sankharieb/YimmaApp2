@@ -1,5 +1,6 @@
 // data/sessionLogs.ts
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import type { YimmaPromptLevel } from "../domain/coreSpine";
 
 const KEY = "yimma.session.v1";
 
@@ -8,6 +9,25 @@ export type SessionLog = {
   skillId: string;
   title?: string;
   timestamp: number;
+  eventType?:
+    | "routine_completed"
+    | "routine_step_completed"
+    | "story_started"
+    | "story_completed"
+    | "story_replayed"
+    | "story_helpful"
+    | "note";
+  routineId?: string;
+  stepId?: string;
+  stepIndex?: number;
+  storyId?: string;
+  storyCollectionId?: string;
+  storyGoal?: string;
+  storyMood?: string;
+  storyTheme?: string;
+  outcomeTag?: string;
+  promptLevelUsed?: YimmaPromptLevel;
+  noteTags?: string[];
   note?: string;
   photoUri?: string;
   repsDelta?: number;

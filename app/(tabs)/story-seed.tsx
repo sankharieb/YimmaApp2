@@ -2,11 +2,15 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useEffect, useMemo, useState } from "react";
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
-const DRAFT_KEY = "yimma.storyseed.draft.v1";
-const LAST_STORY_KEY = "yimma.storyseed.laststory.v1";
+import { generateStoryFromCarePlan, type Path, type StorySeedDraft } from "@ai/storyFromCareplan";
+import { emitEvent } from "@domain/events";
+
+// Storage keys
+const DRAFT_KEY = "yimma.storyseed.draft.v2";
+const LAST_STORY_KEY = "yimma.storyseed.laststory.v2";
+const LAST_META_KEY = "yimma.storyseed.lastmeta.v2";
 const LIB_KEY = "yimma.library.stories.v1";
 
-type Path = "calm" | "active" | "creative";
 type Theme =
   | "Animals"
   | "Space"
@@ -18,7 +22,7 @@ type Theme =
   | "Kindness"
   | "Bedtime";
 
-type Draft = { path: Path; theme: Theme };
+type Draft = { path: Path; theme: Theme; useCarePlan: boolean };
 
 type LibraryItem = {
   id: string;
@@ -26,6 +30,7 @@ type LibraryItem = {
   story: string;
   createdAt: number;
   source: "story-seed";
+  meta?: any;
 };
 
 const PATHS: { key: Path; label: string; sub: string }[] = [
@@ -47,9 +52,10 @@ const THEMES: Theme[] = [
 ];
 
 function defaultDraft(): Draft {
-  return { path: "calm", theme: "Animals" };
+  return { path: "calm", theme: "Animals", useCarePlan: true };
 }
 
+// Your old local fallback (kept as backup)
 function buildStoryLocal(d: Draft) {
   const opener =
     d.path === "calm"
@@ -113,24 +119,36 @@ export default function StorySeedTab() {
   const [draft, setDraft] = useState<Draft>(defaultDraft());
   const [story, setStory] = useState<string>("");
   const [saving, setSaving] = useState(false);
+  const [creating, setCreating] = useState(false);
+  const [lastMeta, setLastMeta] = useState<any>(null);
 
   const title = useMemo(() => {
     const p = draft.path === "calm" ? "Calm" : draft.path === "active" ? "Active" : "Creative";
-    return `${p} • ${draft.theme}`;
+    const mode = draft.useCarePlan ? "Care Plan" : "Theme";
+    return `${p} • ${mode} • ${draft.theme}`;
   }, [draft]);
 
   useEffect(() => {
+    emitEvent({ type: "STORYSEED_OPENED", ts: Date.now() });
+
     (async () => {
       const savedDraft = await AsyncStorage.getItem(DRAFT_KEY);
       if (savedDraft) {
         try {
           const parsed = JSON.parse(savedDraft) as Draft;
-          if (parsed?.path && parsed?.theme) setDraft(parsed);
+          if (parsed?.path && parsed?.theme) setDraft({ ...defaultDraft(), ...parsed });
         } catch {}
       }
 
       const last = await AsyncStorage.getItem(LAST_STORY_KEY);
       if (last) setStory(last);
+
+      const meta = await AsyncStorage.getItem(LAST_META_KEY);
+      if (meta) {
+        try {
+          setLastMeta(JSON.parse(meta));
+        } catch {}
+      }
     })();
   }, []);
 
@@ -139,9 +157,43 @@ export default function StorySeedTab() {
   }, [draft]);
 
   const createStory = async () => {
-    const s = buildStoryLocal(draft);
-    setStory(s);
-    await AsyncStorage.setItem(LAST_STORY_KEY, s);
+    try {
+      setCreating(true);
+      setLastMeta(null);
+
+      emitEvent({
+        type: "STORYSEED_CREATE",
+        ts: Date.now(),
+        meta: { path: draft.path, theme: draft.theme, useCarePlan: draft.useCarePlan },
+      });
+
+      if (draft.useCarePlan) {
+        const res = await generateStoryFromCarePlan({
+          path: draft.path,
+          theme: draft.theme,
+          useCarePlan: true,
+        } satisfies StorySeedDraft);
+
+        setStory(res.story);
+        setLastMeta(res.ok ? res.meta : { reason: res.reason });
+
+        await AsyncStorage.setItem(LAST_STORY_KEY, res.story);
+        await AsyncStorage.setItem(LAST_META_KEY, JSON.stringify(res.ok ? res.meta : { reason: res.reason }));
+
+        if (!res.ok && res.reason === "NO_ACTIVE_GOAL") {
+          Alert.alert("No active goal", "Ask caregiver to set an active Care Plan goal, then try again.");
+        }
+        return;
+      }
+
+      // Fallback: theme-based local story
+      const s = buildStoryLocal(draft);
+      setStory(s);
+      await AsyncStorage.setItem(LAST_STORY_KEY, s);
+      await AsyncStorage.setItem(LAST_META_KEY, JSON.stringify({ mode: "theme" }));
+    } finally {
+      setCreating(false);
+    }
   };
 
   const saveToLibrary = async () => {
@@ -158,9 +210,12 @@ export default function StorySeedTab() {
         story,
         createdAt: now,
         source: "story-seed",
+        meta: lastMeta ?? undefined,
       };
 
       await writeLibrary([item, ...items]);
+
+      emitEvent({ type: "STORYSEED_SAVED", ts: Date.now(), meta: { hasMeta: !!lastMeta } });
 
       Alert.alert("Saved", "Story saved to Library.");
     } finally {
@@ -170,21 +225,25 @@ export default function StorySeedTab() {
 
   const clearStory = async () => {
     await AsyncStorage.removeItem(LAST_STORY_KEY);
+    await AsyncStorage.removeItem(LAST_META_KEY);
     setStory("");
+    setLastMeta(null);
   };
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <Text style={styles.h1}>Story Seed</Text>
-      <Text style={styles.sub}>
-        Pick what you need right now. Yimma will make a short story that fits.
-      </Text>
+      <Text style={styles.sub}>Pick what you need right now. Yimma will make a short story that fits.</Text>
 
       {/* Continue last story */}
       {story ? (
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Continue</Text>
           <Text style={styles.small}>Your last story is ready.</Text>
+
+          {lastMeta?.goalTitle ? (
+            <Text style={styles.metaNote}>From Care Plan: {String(lastMeta.goalTitle)}</Text>
+          ) : null}
 
           <View style={styles.row}>
             <Pressable style={styles.ghostBtn} onPress={clearStory}>
@@ -196,6 +255,33 @@ export default function StorySeedTab() {
           </View>
         </View>
       ) : null}
+
+      {/* Mode toggle */}
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>Story source</Text>
+
+        <View style={styles.row}>
+          <Pressable
+            onPress={() => setDraft((d) => ({ ...d, useCarePlan: true }))}
+            style={[styles.chip, draft.useCarePlan && styles.chipActive]}
+          >
+            <Text style={[styles.chipText, draft.useCarePlan && styles.chipTextActive]}>Use Care Plan</Text>
+          </Pressable>
+
+          <Pressable
+            onPress={() => setDraft((d) => ({ ...d, useCarePlan: false }))}
+            style={[styles.chip, !draft.useCarePlan && styles.chipActive]}
+          >
+            <Text style={[styles.chipText, !draft.useCarePlan && styles.chipTextActive]}>Use Theme</Text>
+          </Pressable>
+        </View>
+
+        <Text style={styles.small}>
+          {draft.useCarePlan
+            ? "Yimma will use the caregiver’s active goal to generate a catchy routine story."
+            : "Yimma will use your selected theme (offline)."}
+        </Text>
+      </View>
 
       {/* Pick Path */}
       <View style={styles.card}>
@@ -220,7 +306,7 @@ export default function StorySeedTab() {
       {/* Pick Theme */}
       <View style={styles.card}>
         <Text style={styles.cardTitle}>Pick a theme</Text>
-        <View style={styles.chips}>
+        <View style={styles.chipsWrap}>
           {THEMES.map((t) => {
             const active = draft.theme === t;
             return (
@@ -235,8 +321,8 @@ export default function StorySeedTab() {
           })}
         </View>
 
-        <Pressable style={styles.primaryBtn} onPress={createStory}>
-          <Text style={styles.primaryText}>Create my story</Text>
+        <Pressable style={styles.primaryBtn} onPress={createStory} disabled={creating}>
+          <Text style={styles.primaryText}>{creating ? "Creating..." : "Create my story"}</Text>
         </Pressable>
       </View>
 
@@ -247,8 +333,8 @@ export default function StorySeedTab() {
           <Text style={styles.story}>{story}</Text>
 
           <View style={styles.row}>
-            <Pressable style={styles.ghostBtn} onPress={createStory}>
-              <Text style={styles.ghostText}>Read again</Text>
+            <Pressable style={styles.ghostBtn} onPress={createStory} disabled={creating}>
+              <Text style={styles.ghostText}>{creating ? "Working..." : "Read again"}</Text>
             </Pressable>
 
             <Pressable style={styles.primaryBtnSmall} onPress={saveToLibrary} disabled={saving}>
@@ -256,7 +342,7 @@ export default function StorySeedTab() {
             </Pressable>
           </View>
 
-          <Text style={styles.note}>Text-first. Voice comes later.</Text>
+          <Text style={styles.note}>Next: voice + music cues.</Text>
         </View>
       ) : null}
 
@@ -280,6 +366,7 @@ const styles = StyleSheet.create({
   },
   cardTitle: { fontSize: 16, fontWeight: "900", color: "#111827" },
   small: { color: "#6B7280", fontWeight: "600" },
+  metaNote: { color: "#111827", fontWeight: "800" },
 
   pills: { gap: 10 },
   pill: { padding: 12, borderRadius: 16, backgroundColor: "rgba(0,0,0,0.06)" },
@@ -289,7 +376,7 @@ const styles = StyleSheet.create({
   pillSub: { marginTop: 2, fontWeight: "700", color: "#6B7280" },
   pillSubActive: { color: "rgba(255,255,255,0.85)" },
 
-  chips: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 4 },
+  chipsWrap: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 4 },
   chip: { paddingVertical: 8, paddingHorizontal: 12, borderRadius: 999, backgroundColor: "rgba(0,0,0,0.06)" },
   chipActive: { backgroundColor: "#111827" },
   chipText: { fontWeight: "800", color: "#111827" },

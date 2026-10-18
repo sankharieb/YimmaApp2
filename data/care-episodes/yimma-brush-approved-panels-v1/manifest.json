@@ -1,0 +1,331 @@
+{
+  "version": 1,
+  "purpose": "Approved illustrated Brush Hair panels and explicit production gaps",
+  "routineScope": {
+    "profileId": "synthetic-expanded-b",
+    "synthetic": true,
+    "source": "lib/care-episodes/expandedBrushHair.js expandedProfiles().facts",
+    "facts": {
+      "hairTool": {
+        "value": "Caregiver-selected soft-bristle hairbrush",
+        "status": "caregiver_confirmed",
+        "source": "synthetic_caregiver_fixture",
+        "date": "2026-10-03T00:00:00.000Z"
+      },
+      "hairPreparation": {
+        "value": "No added preparation in this synthetic example",
+        "status": "caregiver_confirmed",
+        "source": "synthetic_caregiver_fixture",
+        "date": "2026-10-03T00:00:00.000Z"
+      },
+      "hairCondition": {
+        "value": "Loose hair; small sections with knots near ends",
+        "status": "caregiver_confirmed",
+        "source": "synthetic_caregiver_fixture",
+        "date": "2026-10-03T00:00:00.000Z"
+      },
+      "hairStrokePath": {
+        "value": "Support a small section above its ends; short gentle passes from the lower part toward ends; move higher only after lower hair untangles",
+        "status": "caregiver_confirmed",
+        "source": "synthetic_caregiver_fixture",
+        "date": "2026-10-03T00:00:00.000Z"
+      },
+      "hairAssistance": {
+        "value": "Familiar helper asks and waits for agreement before supporting hair; stop, clear brush, ask for help or break at resistance",
+        "status": "caregiver_confirmed",
+        "source": "synthetic_caregiver_fixture",
+        "date": "2026-10-03T00:00:00.000Z"
+      }
+    },
+    "scope": "Synthetic Profile B example, also watched by synthetic A. Not a universal technique or a real learner prescription. Exact physical stroke length is not specified; preserve the original short section."
+  },
+  "assets": [
+    {
+      "id": "K1",
+      "file": "images/K1.png",
+      "sha256": "6d2134efc81ee42623ea184cbf256679f06f44e5ec8d478196d8e8b9c26740a2",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "reviewStatus": "user_approved_illustration",
+      "reviewedBy": "Michel",
+      "approvalEvidence": "Explicit approval in this conversation, 2026-10-04 America/Los_Angeles",
+      "scope": "static artwork only; no episode/device/motion approval"
+    },
+    {
+      "id": "K2",
+      "file": "images/K2.png",
+      "sha256": "68af4653cb84a90a56f53f33a8a9c0ca996626a0d1c4f5df5dcf98a5aff1f000",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "reviewStatus": "user_approved_illustration",
+      "reviewedBy": "Michel",
+      "approvalEvidence": "Explicit approval in this conversation, 2026-10-04 America/Los_Angeles",
+      "scope": "static artwork only; no episode/device/motion approval"
+    },
+    {
+      "id": "T2-right",
+      "file": "images/T2-right.png",
+      "sha256": "b9d4f76ae58576d72e5dfcfcd3e8e3b70c9375c9fa82ef647e0695cc6718704d",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "reviewStatus": "user_approved_illustration",
+      "reviewedBy": "Michel",
+      "approvalEvidence": "Explicit approval in this conversation, 2026-10-04 America/Los_Angeles",
+      "scope": "static artwork only; no episode/device/motion approval"
+    },
+    {
+      "id": "T2-left",
+      "file": "images/T2-left.png",
+      "sha256": "d6b8aada6d85f277114b2d6ee8e2b42b1cd9869ce7a814365a8caf9c04ba9832",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "reviewStatus": "user_approved_illustration",
+      "reviewedBy": "Michel",
+      "approvalEvidence": "Explicit approval in this conversation, 2026-10-04 America/Los_Angeles",
+      "scope": "static artwork only; no episode/device/motion approval"
+    },
+    {
+      "id": "T3",
+      "file": "images/T3.png",
+      "sha256": "b7bd248b492f065a74c5f20151810301a34ee31464a4d75971d298cdd8a86727",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "reviewStatus": "user_approved_illustration",
+      "reviewedBy": "Michel",
+      "approvalEvidence": "Explicit approval in this conversation, 2026-10-04 America/Los_Angeles",
+      "scope": "static artwork only; no episode/device/motion approval"
+    },
+    {
+      "id": "T4",
+      "file": "images/T4.png",
+      "sha256": "e927dea388d9264391e7835af4bb835bb124057f5beab279c529d4a89a051458",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "reviewStatus": "user_approved_illustration",
+      "reviewedBy": "Michel",
+      "approvalEvidence": "Explicit approval in this conversation, 2026-10-04 America/Los_Angeles",
+      "scope": "static artwork only; no episode/device/motion approval"
+    },
+    {
+      "id": "P1",
+      "file": "images/P1.png",
+      "sha256": "66baeca680de37885b8cf3f22ed8e4c40104fc1fbbb35ac73681b60087fb62c0",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "reviewStatus": "user_approved_illustration",
+      "reviewedBy": "Michel",
+      "approvalEvidence": "Explicit approval in this conversation, 2026-10-04 America/Los_Angeles",
+      "scope": "static artwork only; no episode/device/motion approval"
+    },
+    {
+      "id": "P3",
+      "file": "images/P3.png",
+      "sha256": "a586175a86691782d6744f16500b4caf9747b3e334ac58f14542015179d76bf5",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "reviewStatus": "user_approved_illustration",
+      "reviewedBy": "Michel",
+      "approvalEvidence": "Explicit approval in this conversation, 2026-10-04 America/Los_Angeles",
+      "scope": "static artwork only; no episode/device/motion approval"
+    },
+    {
+      "id": "P4",
+      "file": "images/P4.png",
+      "sha256": "352f6a20812482493f468ed6457f745c022f4b3f7be1998829a85bb2fd624395",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "reviewStatus": "user_approved_illustration",
+      "reviewedBy": "Michel",
+      "approvalEvidence": "Explicit approval in this conversation, 2026-10-04 America/Los_Angeles",
+      "scope": "static artwork only; no episode/device/motion approval"
+    },
+    {
+      "id": "S1",
+      "file": "images/S1.png",
+      "sha256": "5a9f4d131ed5addacd44bb02bd5548c0a483536f83218669fe8b3bd68801072a",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "reviewStatus": "user_approved_illustration",
+      "reviewedBy": "Michel",
+      "approvalEvidence": "Explicit approval in this conversation, 2026-10-04 America/Los_Angeles",
+      "scope": "static artwork only; no episode/device/motion approval"
+    },
+    {
+      "id": "S2",
+      "file": "images/S2.png",
+      "sha256": "18ac06c33b5b933d7b849353a54716b7e12ea9df5723107f72c165c82d83d002",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "reviewStatus": "user_approved_illustration",
+      "reviewedBy": "Michel",
+      "approvalEvidence": "Explicit approval in this conversation, 2026-10-04 America/Los_Angeles",
+      "scope": "static artwork only; no episode/device/motion approval"
+    },
+    {
+      "id": "S3",
+      "file": "images/S3.png",
+      "sha256": "90f161f52738c0e951b4b07936ffa5361529b0f485561a658ba6d06909f7fdf5",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "reviewStatus": "user_approved_illustration",
+      "reviewedBy": "Michel",
+      "approvalEvidence": "Explicit approval in this conversation, 2026-10-04 America/Los_Angeles",
+      "scope": "static artwork only; no episode/device/motion approval"
+    },
+    {
+      "id": "S4",
+      "file": "images/S4.png",
+      "sha256": "daafd7afda25aae0135ce1d8a74d666beaa6a5f41f5f5793a4a16f7bee82273e",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "reviewStatus": "user_approved_illustration",
+      "reviewedBy": "Michel",
+      "approvalEvidence": "Explicit approval in this conversation, 2026-10-04 America/Los_Angeles",
+      "scope": "static artwork only; no episode/device/motion approval"
+    },
+    {
+      "id": "S5",
+      "file": "images/S5.png",
+      "sha256": "be8ffce20b199d2a6649c8c6c915fecfd0c83b066bab274df57d5e125d6fe1ca",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "reviewStatus": "user_approved_illustration",
+      "reviewedBy": "Michel",
+      "approvalEvidence": "Explicit approval in this conversation, 2026-10-04 America/Los_Angeles",
+      "scope": "static artwork only; no episode/device/motion approval"
+    },
+    {
+      "id": "S6",
+      "file": "images/S6.png",
+      "sha256": "5aee6f02e3a1d5397490d6bb6933d1a42d942507f9529ef4505a0b5fab72bacd",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "reviewStatus": "user_approved_illustration",
+      "reviewedBy": "Michel",
+      "approvalEvidence": "Explicit approval in this conversation, 2026-10-04 America/Los_Angeles",
+      "scope": "static artwork only; no episode/device/motion approval"
+    },
+    {
+      "id": "R1",
+      "file": "images/R1.png",
+      "sha256": "29a991aa205657213cce91118b21dfb4d0140ab8afce21baa7867e6100596046",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "reviewStatus": "user_approved_illustration",
+      "reviewedBy": "Michel",
+      "approvalEvidence": "Explicit approval in this conversation, 2026-10-04 America/Los_Angeles",
+      "scope": "static artwork only; no episode/device/motion approval"
+    },
+    {
+      "id": "R2",
+      "file": "images/R2.png",
+      "sha256": "7cab6a2e1bbe8fd65e277b9a05147361ec4d2c5d3bc06a859e51cea7c7ad76c3",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "reviewStatus": "user_approved_illustration",
+      "reviewedBy": "Michel",
+      "approvalEvidence": "Explicit approval in this conversation, 2026-10-04 America/Los_Angeles",
+      "scope": "static artwork only; no episode/device/motion approval"
+    },
+    {
+      "id": "T1",
+      "file": "images/T1-reference.png",
+      "sha256": "d0743aac207f1535ed32f039e581a1c89583addfa2003bc19531752407b4d819",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "reviewStatus": "existing_reuse_candidate",
+      "scope": "Reference supplied in original storyboard; no new exact-file approval asserted"
+    },
+    {
+      "id": "T5",
+      "file": "images/T5-reference.png",
+      "sha256": "c05ff14ad13921a31e2bda816934f860bb8d8a7c2eb77b650bc2fe665cecf1a9",
+      "dimensions": [
+        310,
+        550
+      ],
+      "mode": "RGB",
+      "reviewStatus": "existing_reuse_candidate",
+      "scope": "Reference supplied in original storyboard; no new exact-file approval asserted"
+    },
+    {
+      "id": "P2",
+      "file": "images/P2-reference.png",
+      "sha256": "edda250445a0fd7fa1952e65b541772f56e4287c845a04815f1546737605b6b0",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "mode": "RGB",
+      "reviewStatus": "existing_reuse_candidate",
+      "scope": "Reference supplied in original storyboard; no new exact-file approval asserted"
+    }
+  ],
+  "sourceStoryboard": "source-storyboard.json",
+  "knownGaps": [
+    "P4 approved by Michel after disclosed shorter hair section; exact P3/P4 length continuity is unresolved.",
+    "P1 and later support plates differ in hair detail; inspect scene transitions.",
+    "S6 grants permission only. Helper-held contact/pass/clearance sequence is absent; do not jump from permission to an untangled result or claim assistance was demonstrated.",
+    "Only T2 has an approved left-handed alternative. T3 and later action plates remain right-handed; a complete left-handed episode is not supplied.",
+    "T1/T5/P2 and tool cutaways are reuse candidates requiring integration review.",
+    "These files are static illustrations, not continuous brushing motion or proof of learner performance.",
+    "Windows repository integration, narration/dialogue revision approval, and Motorola playback for these new panels are not performed here."
+  ],
+  "childReleaseApproved": false,
+  "episodeApprovalGranted": false,
+  "paidGenerationAuthorized": false
+}

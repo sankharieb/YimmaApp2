@@ -1,0 +1,15 @@
+{
+  "target": "generated_clip",
+  "subjectLabel": "house",
+  "input": {
+    "drawing": {
+      "signature": "house-preview",
+      "subjectGuess": "house",
+      "recognizedSubjects": ["house"],
+      "strokes": [
+        { "color": "#b45309", "width": 8, "path": [[0.26, 0.46], [0.42, 0.3], [0.58, 0.46]] },
+        { "color": "#7c2d12", "width": 8, "path": [[0.31, 0.46], [0.31, 0.68], [0.53, 0.68], [0.53, 0.46]] }
+      ]
+    }
+  }
+}

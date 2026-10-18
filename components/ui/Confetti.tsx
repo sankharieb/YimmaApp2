@@ -3,7 +3,7 @@ import React, { useEffect, useRef } from "react";
 import { Animated, Dimensions, StyleSheet, Text, View } from "react-native";
 
 const COLORS = ["#F59E0B", "#10B981", "#3B82F6", "#EF4444", "#8B5CF6", "#F472B6"];
-const EMOJIS = ["âœ¨", "ðŸŽ‰", "â­", "ðŸŽŠ", "ðŸ’«"];
+const EMOJIS = ["?", "??", "?", "??", "??"];
 
 type Piece = {
   x: Animated.Value;
@@ -39,7 +39,7 @@ export default function Confetti({ visible, duration = 1200 }: { visible: boolea
       ])
     );
     Animated.stagger(10, anims).start();
-  }, [visible]);
+  }, [visible, duration, pieces]);
 
   if (!visible) return null;
 
@@ -68,9 +68,3 @@ const styles = StyleSheet.create({
   dot: { width: 6, height: 10, borderRadius: 2, opacity: 0.9, position: "absolute", left: -4, top: -6 },
   emoji: { fontSize: 18 },
 });
-
-
-
-
-
-

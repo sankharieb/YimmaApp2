@@ -1,0 +1,30 @@
+"use strict";
+const assert=require('assert');const {expandedProfiles}=require('../../lib/care-episodes/expandedBrushHair');
+const {createCareEpisodeStore}=require('../../lib/care-episodes/careEpisodeLoop');
+const {composeGeneralEpisode}=require('../../lib/care-episodes/generalEpisodeProduction');
+async function run(){
+ const map=new Map(),store=createCareEpisodeStore({getItem:async k=>map.get(k)||null,setItem:async(k,v)=>map.set(k,v)},'synthetic');
+ const p=expandedProfiles()[1];await store.saveProfile(p);
+ const proposal=await store.assignProduction(p.id,'Help put away a library book so we can find it next time');
+ assert.equal(proposal.teachingPlan.provenance.knowledgeId,'library_book_put_away_v1');
+ assert.equal(proposal.teachingPlan.provenance.source,'reviewed_skill_knowledge_reused_by_engine');
+ assert.equal(proposal.teachingPlan.knowledgeReview.reviewer,'Codex');
+ assert(proposal.teachingPlan.answers.steps.length);assert(!proposal.teachingPlan.questions.some(q=>q.key==='steps'||q.key==='benefits'));
+ assert(proposal.teachingPlan.questions.some(q=>q.key==='skillContext.storagePlace'));
+ const missing=await store.confirmTeachingPlan(proposal.goalId,{routineConfirmed:true,demonstrationHand:'left'});
+ assert(missing.teachingPlan.questions.some(q=>q.key==='skillContext.holdPlan'));
+ const context={bookDescription:'ordinary blue closed book',storagePlace:'stable reachable shelf with clear space',holdPlan:'two hands support the book comfortably; helper available',helpPermission:'verbal help request; helper asks and waits for yes'};
+ const ready=await store.confirmTeachingPlan(proposal.goalId,{skillContext:context,routineConfirmed:true,demonstrationHand:'left'});
+ assert.equal(ready.teachingPlan.questions.length,0);assert.equal(ready.scenes.length,14);
+ assert(!ready.scenes.some(s=>/brush|bristles|hair/i.test(s.dialogue)));
+ assert.equal(ready.illustrationJobs.length,9);await assert.rejects(store.approve(ready.id),/must be resolved/);
+ assert.equal((await store.read()).approvals.length,0);
+ const other={...p,id:'synthetic-other',facts:{...p.facts,preferredName:{value:null,status:'unknown'}}};await store.saveProfile(other);
+ const isolated=await store.assignProduction(other.id,proposal.originalGoal);
+ assert.equal(isolated.fictionalFriend.name,'our friend');assert(!isolated.teachingPlan.answers.skillContext.storagePlace);
+ const unfamiliar=composeGeneralEpisode(p,{id:'g',intent:'x',original:'Cross a busy road'});
+ assert.equal(unfamiliar.teachingPlan.provenance.knowledgeId,null);assert(unfamiliar.teachingPlan.questions.some(q=>q.key==='steps'));
+ const repeated=await store.assignProduction(p.id,proposal.originalGoal);assert(repeated.revisionRequest.reusedTeachingFacts);assert(!repeated.teachingPlan.answers.routineConfirmed);
+ console.log('Library book PASS: reviewed general skill supplies teaching facts; only personal context supplied at confirmation; missing context/media block approval; names and learners isolated; unknown skills remain unknown.');
+}
+run().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,7 +1,8 @@
-﻿import { Text, TouchableOpacity, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
 
-// ✅ Correct path — matches all other tabs
-import { emitEvent } from "../../data/events";
+// ? Correct path � matches all other tabs
+import { emitEvent } from "@domain/events";
+
 
 export default function SpeechScreen() {
   const handleAttempt = async () => {

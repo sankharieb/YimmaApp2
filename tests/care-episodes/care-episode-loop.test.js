@@ -1,0 +1,106 @@
+"use strict";
+const assert = require("node:assert/strict");
+const { createCareEpisodeStore, SHARED_GOAL, syntheticReport, composeEpisode, toPlaybackScenes } = require("../../lib/care-episodes/careEpisodeLoop");
+const { createYimmaCartoonPlaybackController } = require("../../ai/yimmaCartoonPlaybackController");
+const { createYimmaNarrationController } = require("../../ai/yimmaNarrationController");
+
+async function proof() {
+  const disk = new Map();
+  const storage = { async getItem(key) { return disk.get(key) || null; }, async setItem(key, value) { disk.set(key, value); } };
+  let store = createCareEpisodeStore(storage, "synthetic", () => "2026-09-27T12:00:00.000Z");
+  await store.seedFixtures();
+  const a = await store.assign("synthetic-care-a", SHARED_GOAL);
+  const b = await store.assign("synthetic-care-b", SHARED_GOAL);
+  assert.equal(a.skillId, "brush_hair"); assert.equal(a.originalGoal, b.originalGoal);
+  assert.notDeepEqual(a.scenes.map((s) => s.dialogue), b.scenes.map((s) => s.dialogue));
+  assert(a.estimatedDurationMs > b.estimatedDurationMs);
+  assert(a.scenes.find((s) => s.sceneId === "invitation").optionalParticipation.includes("no physical action"));
+  assert(b.scenes.find((s) => s.sceneId === "invitation").optionalParticipation.includes("gentle stroke"));
+  assert(a.scenes.find((s) => s.sceneId === "demonstration").demonstrationDirection.includes("UNRESOLVED"));
+  assert.equal(a.compositionMode, "deterministic_local_fixture");
+  await assert.rejects(() => store.startExperience(a.id), /approval/);
+  await store.approve(a.id); await store.approve(b.id);
+  const untouched = JSON.stringify((await store.read()).learners);
+
+  // Run actual shared player with actual serialized narrator and a local fake speech engine/clock.
+  const timers = []; const spoken = []; let active = 0; let maximum = 0;
+  const narration = createYimmaNarrationController({ getAvailableVoices: async () => [], stop: async () => {}, speak: async (text) => { active++; maximum = Math.max(maximum, active); spoken.push(text); active--; return true; } });
+  const expA = await store.startExperience(a.id);
+  const controller = createYimmaCartoonPlaybackController({ scenes: toPlaybackScenes(await store.approvedVersion(a.id)), narrationController: narration,
+    schedule: (callback, delay) => { const t = { callback, delay, canceled: false }; timers.push(t); return t; }, cancelScheduled: (t) => { t.canceled = true; },
+  });
+  const flush = async () => { for (let i = 0; i < 30; i++) await Promise.resolve(); };
+  controller.start(); controller.pause();
+  const indexBefore = controller.getSnapshot().activeSceneIndex;
+  for (const timer of timers.splice(0)) if (!timer.canceled) timer.callback();
+  await flush(); assert.equal(controller.getSnapshot().isPaused, true); assert.equal(spoken.length, 0);
+  controller.resume(); await flush();
+  for (let i = 0; i < 100 && !controller.getSnapshot().isComplete; i++) { const t = timers.shift(); if (t && !t.canceled) t.callback(); await flush(); }
+  assert.equal(indexBefore, 0); assert.equal(controller.getSnapshot().isComplete, true);
+  assert.deepEqual(spoken, a.scenes.map((s) => s.dialogue)); assert.equal(maximum, 1);
+  controller.replay(); await flush(); assert.equal(spoken.at(-1), a.scenes.at(-1).dialogue);
+  controller.dispose(); await narration.dispose();
+  await store.completeExperience(expA.id);
+  assert.equal((await store.read()).observations.length, 0, "playback completion cannot become physical evidence");
+  const observationA = await store.observe(expA.id, syntheticReport(a.learnerId));
+  assert.equal(observationA.attempted, false); assert.equal(observationA.imitated, true); assert.equal(observationA.masteryEligible, false);
+  const expB = await store.startExperience(b.id);
+  await store.completeExperience(expB.id);
+  const observationB = await store.observe(expB.id, syntheticReport(b.learnerId));
+  assert.equal(observationB.independentAction, ""); assert(observationB.support.includes("reminder"));
+  const aNext = await store.revise(a.goalId); const bNext = await store.revise(b.goalId);
+  assert.deepEqual(aNext.observationIds, [observationA.id]); assert.deepEqual(bNext.observationIds, [observationB.id]);
+  assert(!JSON.stringify(bNext).includes(observationA.note));
+  assert(aNext.adaptations.some((x) => x.change.includes("copied hand movement")));
+  assert.notEqual(aNext.scenes[1].dialogue, a.scenes[1].dialogue);
+  assert(aNext.scenes[1].processingPauseMs > a.scenes[1].processingPauseMs);
+  assert(bNext.scenes[1].processingPauseMs > b.scenes[1].processingPauseMs);
+  assert(bNext.scenes.find((s) => s.sceneId === "invitation").dialogue.includes("help"));
+  assert.equal(JSON.stringify((await store.read()).learners), untouched, "observations and composition do not rewrite preferences");
+  assert.throws(() => composeEpisode(a.profileSnapshot, { id: a.goalId, intent: "brush_hair" }, [observationB]), /another learner/);
+  await assert.rejects(() => store.startExperience(a.id), /approval/, "revised goal invalidates old approval");
+  await assert.rejects(() => store.startExperience(aNext.id), /approval/);
+  await store.approve(aNext.id); await store.approve(bNext.id);
+  const editable = await store.approvedVersion(aNext.id); editable.scenes[0].dialogue = "tampered outside store";
+  assert.notEqual((await store.approvedVersion(aNext.id)).scenes[0].dialogue, editable.scenes[0].dialogue);
+  const revised = await store.revise(a.goalId, { moreQuiet: true, dialogueOverrides: { welcome: "The boats can wait beside us." }, note: "More quiet, revised opening", watchOnlyDialogueReviewed: true });
+  assert.equal(revised.scenes[0].dialogue, "The boats can wait beside us.");
+  await assert.rejects(() => store.approvedVersion(aNext.id), /approval/);
+  await store.approve(revised.id);
+  const skipped = await store.startExperience(revised.id); await store.skipReport(skipped.id);
+  assert.equal((await store.read()).experiences.at(-1).reportStatus, "not_reported");
+  assert.equal((await store.read()).observations.length, 2);
+  const unsupported = await store.assign(a.learnerId, "Help with putting shoes on.");
+  assert.equal(unsupported.status, "unavailable"); assert.equal(unsupported.scenes.length, 0); assert.equal(unsupported.originalGoal, "Help with putting shoes on.");
+  assert.equal(unsupported.title, "Episode unavailable");
+  await assert.rejects(() => store.approve(unsupported.id), /available/);
+  // Ordinary serialization/reload boundary, with a fresh repository instance.
+  store = createCareEpisodeStore(storage, "synthetic");
+  assert.equal((await store.approvedVersion(revised.id)).id, revised.id);
+  assert.deepEqual((await store.approvedVersion(bNext.id)).observationIds, [observationB.id]);
+  assert.equal((await store.read()).observations[0].versionId, a.id);
+  const real = createCareEpisodeStore(storage, "local");
+  await assert.rejects(() => real.saveProfile(a.profileSnapshot), /separate/);
+  await assert.rejects(() => real.observe("any", syntheticReport(a.learnerId)), /Synthetic reports/);
+  assert.equal(Object.keys((await real.read()).learners).length, 0);
+  const savedRaw = disk.get(store.key); disk.set(store.key, "not json");
+  await assert.rejects(() => store.seedFixtures()); assert.equal(disk.get(store.key), "not json", "corrupt storage not replaced"); disk.set(store.key, savedRaw);
+  const isolatedDisk = new Map();
+  const clean = createCareEpisodeStore({ async getItem(k) { return isolatedDisk.get(k) || null; }, async setItem(k, v) { isolatedDisk.set(k, v); } });
+  await clean.seedFixtures();
+  const noReportsFirst = await clean.assign(a.learnerId, SHARED_GOAL); await clean.approve(noReportsFirst.id);
+  const noReportsRun = await clean.startExperience(noReportsFirst.id); await clean.completeExperience(noReportsRun.id); await clean.skipReport(noReportsRun.id);
+  const noReportsNext = await clean.revise(noReportsFirst.goalId);
+  assert.deepEqual(noReportsNext.observationIds, []);
+  assert.deepEqual(noReportsNext.scenes.map((s) => s.dialogue), noReportsFirst.scenes.map((s) => s.dialogue), "silence/completion cannot adapt demands as success or failure");
+  const unknownProfile = { ...b.profileSnapshot, facts: { ...b.profileSnapshot.facts, sensory: { value: "hair_contact_sensitive", status: "tentative_inference", source: "unconfirmed", date: b.createdAt } } };
+  await clean.saveProfile(unknownProfile);
+  const unconfirmed = await clean.assign(b.learnerId, SHARED_GOAL);
+  assert(!unconfirmed.adaptations.some((x) => x.change.includes("empty-hand")), "tentative inference is not a confirmed sensory preference");
+  const failStore = createCareEpisodeStore({ getItem: storage.getItem, async setItem() { throw new Error("disk full"); } });
+  await assert.rejects(() => failStore.assign(a.learnerId, SHARED_GOAL), /disk full/);
+  assert.equal(disk.get(store.key), savedRaw, "failed persistence preserves prior state");
+  return { a, b, aNext, bNext, observationA, observationB };
+}
+if (require.main === module) proof().then(() => console.log("Care-to-episode behavioral proof PASS: personalization, isolation, approval, telemetry, missing reports, restart, shared playback pause/resume/replay."), (e) => { console.error(e); process.exitCode = 1; });
+module.exports = { proof };

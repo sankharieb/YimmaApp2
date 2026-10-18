@@ -1,0 +1,14 @@
+{
+  "target": "generated_clip",
+  "subjectLabel": "sun",
+  "input": {
+    "drawing": {
+      "signature": "sun-preview",
+      "subjectGuess": "sun",
+      "recognizedSubjects": ["sun"],
+      "strokes": [
+        { "color": "#f59e0b", "width": 8, "path": [[0.28, 0.24], [0.37, 0.18], [0.5, 0.16], [0.63, 0.18], [0.73, 0.26], [0.77, 0.36], [0.74, 0.47], [0.65, 0.55], [0.52, 0.59], [0.39, 0.57], [0.29, 0.49], [0.24, 0.38], [0.28, 0.24]] }
+      ]
+    }
+  }
+}

@@ -1,9 +1,9 @@
 // app/(tabs)/games.tsx
-import { Audio } from "expo-audio";
 import React, { useEffect, useState } from "react";
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 import { emitEvent } from "@data/events";
+import { playEffectAsset } from "../../ai/audioBus";
 
 const EMOJIS = ["😀", "😄", "😢", "😡", "😯", "😌", "😱", "🤔", "🥳"];
 
@@ -51,31 +51,6 @@ function MatchTheEmojiGame({ onScore }: { onScore: ScoreFn }) {
   const [choices, setChoices] = useState<string[]>([]);
   const [feedback, setFeedback] = useState<"correct" | "wrong" | null>(null);
 
-  const [correctSound, setCorrectSound] = useState<Audio.Sound | null>(null);
-  const [wrongSound, setWrongSound] = useState<Audio.Sound | null>(null);
-
-  useEffect(() => {
-    let ok: Audio.Sound | null = null;
-    let bad: Audio.Sound | null = null;
-
-    (async () => {
-      try {
-        const okRes = await Audio.Sound.createAsync(require("../../assets/sfx/win.mp3"));
-        ok = okRes.sound;
-        setCorrectSound(okRes.sound);
-
-        const badRes = await Audio.Sound.createAsync(require("../../assets/sfx/lose.mp3"));
-        bad = badRes.sound;
-        setWrongSound(badRes.sound);
-      } catch {}
-    })();
-
-    return () => {
-      ok?.unloadAsync();
-      bad?.unloadAsync();
-    };
-  }, []);
-
   useEffect(() => {
     const t = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
     setTarget(t);
@@ -97,13 +72,13 @@ function MatchTheEmojiGame({ onScore }: { onScore: ScoreFn }) {
       await awardSkill("match-emoji", 1);
       logGamePlay("match-emoji", { correct: true, emoji: target });
 
-      try { await correctSound?.replayAsync(); } catch {}
+      await playEffectAsset(require("../../assets/sfx/win.mp3"), { volume: 0.2 }).catch(() => {});
 
     } else {
       setFeedback("wrong");
       logGamePlay("match-emoji", { correct: false });
 
-      try { await wrongSound?.replayAsync(); } catch {}
+      await playEffectAsset(require("../../assets/sfx/lose.mp3"), { volume: 0.18 }).catch(() => {});
     }
 
     setTimeout(() => {
@@ -145,19 +120,6 @@ function MatchTheEmojiGame({ onScore }: { onScore: ScoreFn }) {
 
 function TapTheStarGame({ onScore }: { onScore: ScoreFn }) {
   const [taps, setTaps] = useState(0);
-  const [sound, setSound] = useState<Audio.Sound | null>(null);
-
-  useEffect(() => {
-    let s: Audio.Sound | null = null;
-    (async () => {
-      try {
-        const res = await Audio.Sound.createAsync(require("../../assets/sfx/tap.mp3"));
-        s = res.sound;
-        setSound(res.sound);
-      } catch {}
-    })();
-    return () => { s?.unloadAsync(); };
-  }, []);
 
   async function handleTap() {
     const next = taps + 1;
@@ -167,7 +129,7 @@ function TapTheStarGame({ onScore }: { onScore: ScoreFn }) {
     await awardSkill("tap-star", 1);
     logGamePlay("tap-star", { taps: next });
 
-    try { await sound?.replayAsync(); } catch {}
+    await playEffectAsset(require("../../assets/sfx/tap.mp3"), { volume: 0.14 }).catch(() => {});
   }
 
   return (

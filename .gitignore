@@ -31,7 +31,16 @@ yarn-error.*
 *.pem
 
 # local env files
+.env
 .env*.local
+server/.env
+server/.env.local
+server/.env.magic-provider
+.venv-yimma-visual/
+.venv-yimma-control-probe/
+.venv-yimma-lora-training-probe/
+data/local-visual-runtime/model-cache/
+data/local-visual-runtime/diagnostics/
 
 # typescript
 *.tsbuildinfo
@@ -41,3 +50,65 @@ app-example
 # generated native folders
 /ios
 /android
+
+# Machine-local build caches, downloaded tools, and Python bytecode
+/.gradle-local/
+/.gradle-run-*/
+/.tmp/
+__pycache__/
+*.py[cod]
+
+# Local secrets and runtime logs (keep .env.example available)
+key_*.txt
+*.log
+
+# Generated execution output; retain source, fixtures, schemas, and app assets
+/data/pipeline-runs/
+/data/certification-runs/
+/data/mission-runtime/artifacts/
+/data/mission-runtime/events/
+/data/mission-runtime/missions/
+/data/mission-runtime/queue/
+/data/mission-runtime/telemetry/
+/data/provider-adapters/executions/
+/data/provider-manager/execution-plans/
+/data/provider-manager/fallback-plans/
+/data/production-scene-renderer/diagnostics/
+/data/production-scene-renderer/execution/
+/data/production-scene-renderer/identity-diagnostics/
+/data/production-scene-renderer/results/
+/data/lesson-production/debug/
+/server/data/generated-media/
+/server/data/yimma-memory.json
+/server/provider-service/data/generated-media/
+
+# Downloaded model weights and reproducible local diagnostic output
+/data/local-visual-runtime/**/*.bin
+/data/local-visual-runtime/**/*.safetensors
+/data/local-visual-runtime/**/*.onnx
+/data/local-visual-runtime/**/*.pt
+/data/local-visual-runtime/**/*.pth
+/data/local-visual-runtime/**/*.ckpt
+/data/local-visual-runtime/**/*.part
+/data/local-visual-runtime/compile-diagnostics/
+/data/local-visual-runtime/pipeline-residency-diagnostics/
+/data/local-visual-runtime/probes/
+/external-training/*/output/
+
+# Generated source snapshots, asset listings, and contact sheets
+/assets-files.txt
+/assets-tree.txt
+/assets_list.txt
+/assets_structure.txt
+/brain_latest_full.txt
+/cartoonBuilder_latest_full.txt
+/cartoon_full.txt
+/cartoon_player*.txt
+/drawing*.txt
+/root_layout.txt
+/tabs_layout_full.txt
+/mascot_all_assets_contact_sheet.png
+/yimma_expression_audit_sheet.png
+
+# Ambiguous data, child records, and large manifests require explicit review.
+# Keep them visible; do not bulk-stage data/, docs/, or external-training/.

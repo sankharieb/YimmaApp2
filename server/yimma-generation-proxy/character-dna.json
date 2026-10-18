@@ -1,0 +1,37 @@
+{
+  "version": "yimma-character-dna-v1",
+  "characterId": "yimma_v1",
+  "characterName": "Yimma",
+  "speciesStyle": "pink axolotl-style 3D mascot",
+  "canonicalAssetBasePath": "assets/mascot/canonical",
+  "fallbackReferencePath": "assets/mascot/poses/mascot_idle.png",
+  "preferredReferenceOrder": [
+    "front",
+    "three_quarter_left",
+    "three_quarter_right",
+    "expression_neutral",
+    "expression_smile",
+    "color_reference"
+  ],
+  "canonicalAssets": {
+    "front": "front.png",
+    "three_quarter_left": "three_quarter_left.png",
+    "three_quarter_right": "three_quarter_right.png",
+    "side_left": "side_left.png",
+    "side_right": "side_right.png",
+    "expression_neutral": "expression_neutral.png",
+    "expression_smile": "expression_smile.png",
+    "expression_sheet": "expression_sheet.png",
+    "color_reference": "color_reference.png"
+  },
+  "immutableTraits": [
+    "pale pink body",
+    "large glossy purple/lavender eyes",
+    "forehead freckles",
+    "soft cheek blush",
+    "gentle closed-mouth smile",
+    "side gill frills with lavender/lilac tones",
+    "rounded baby-like proportions",
+    "soft polished 3D educational render style"
+  ]
+}

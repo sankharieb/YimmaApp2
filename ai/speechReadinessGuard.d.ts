@@ -1,0 +1,1 @@
+export function createSpeechReadinessGuard<T extends {getAvailableVoices:()=>Promise<any[]>;speak:(text:string,options:any)=>Promise<boolean>;stop:()=>Promise<void>}>(engine:T,options?:{schedule?:typeof setTimeout;cancel?:typeof clearTimeout}):T;

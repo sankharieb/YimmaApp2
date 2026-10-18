@@ -47,7 +47,11 @@ export function analyzeDoodle(d: Doodle): DoodleAnalysis {
   const avgStrokeLen = Math.round((lengths.reduce((a,b)=>a+b,0) / Math.max(1, lengths.length)) * 10) / 10;
   const strokeCount = d.strokes.length;
 
-  const density = strokeCount < 10 ? "sparse" : strokeCount < 30 ? "medium" : "dense";
+  const density =
+  strokeCount < 10 ? 0.3 :
+  strokeCount < 30 ? 0.6 :
+  0.9;
+;
   const bigShapes = detectShapes(d.strokes);
 
   return { dominantColor, palette, strokeCount, avgStrokeLen, density, bigShapes };
